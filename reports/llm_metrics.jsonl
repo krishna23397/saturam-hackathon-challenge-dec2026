@@ -1,0 +1,2 @@
+{"timestamp": "2026-11-30T10:23:11.692855+00:00", "provider": "bedrock", "model": "global.anthropic.claude-sonnet-5-5", "input_tokens": 25, "output_tokens": 125, "total_tokens": 150, "latency_seconds": 2.109, "stop_reason": "end_turn", "estimated_cost_usd": null, "status": "success"}
+{"timestamp": "2026-11-30T11:12:09.197248+00:00", "provider": "azure", "model": "gpt-6.2-sol", "input_tokens": 17, "output_tokens": 52, "total_tokens": 69, "latency_seconds": 4.658, "stop_reason": "completed", "estimated_cost_usd": null, "status": "success"}
