@@ -1,0 +1,4 @@
+From: Fictional Industrial Customer 09
+Subject: Customer request 6
+
+Please check order MS-99999 and quote 20 units of MS-PMP-0006.

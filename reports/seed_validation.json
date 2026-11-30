@@ -1,0 +1,14 @@
+{
+  "200 unique products": true,
+  "required valve": true,
+  "15 policies": true,
+  "30 emails": true,
+  "500 orders": true,
+  "foreign keys valid": true,
+  "order totals reconcile": true,
+  "exactly 10 known anomalies": true,
+  "required order": true,
+  "delayed Apex orders": true,
+  "two tenants": true,
+  "catalog matches database": true
+}

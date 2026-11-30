@@ -1,0 +1,4 @@
+From: Fictional Industrial Customer 14
+Subject: Customer request 12
+
+Please check order MS-99999 and quote 20 units of MS-BRG-0012.
