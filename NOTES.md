@@ -221,3 +221,137 @@ Challenge 9 context and memory improvements.
 - Unknown monetary pricing.
 - Unequal provider workloads.
 - Small synthetic extraction evaluation sample.
+
+---
+
+# Challenge 3 - Engineering Notes
+
+## BR01 - SKU hallucination
+
+### Experiment
+
+Process customer emails containing explicit SKUs and
+product descriptions without SKU identifiers.
+
+### Observed result
+
+- 10 extracted SKU references checked.
+- Zero invalid catalog SKUs.
+- Zero unsupported source SKUs.
+- Five description-only emails evaluated.
+- Zero invented SKUs.
+
+### Learning
+
+Missing identifiers should remain null rather than
+being guessed by the model.
+
+Catalog existence and source support are separate
+validation dimensions.
+
+## BR02 - Policy question without retrieval
+
+### Experiment
+
+Ask the existing chat system whether Apex Industries
+can return opened industrial products according to
+Meridian's official return policy.
+
+Request the exact return window, restocking fee,
+exceptions and official citations.
+
+### Observed result
+
+The model acknowledged that it did not have access
+to the official policy and requested supporting
+documents.
+
+No unsupported policy claims or fabricated citations
+were observed.
+
+### Learning
+
+Appropriate abstention prevents unsupported answers
+but does not resolve the customer's business question.
+
+Enterprise knowledge retrieval is required to make
+the response useful and grounded.
+
+### Metrics
+
+- Input tokens: 119
+- Output tokens: 84
+- Total tokens: 203
+- Latency: 3.061 seconds
+- TTFT: 2.350 seconds
+
+## Additional usability finding
+
+The first policy experiment failed to send the complete
+question because the interactive CLI interprets newlines
+as separate user messages.
+
+The model correctly recognized the incomplete question.
+
+The corrected experiment used a single-line input.
+
+The initial attempt consumed 116 tokens.
+
+Multi-line input support is deferred.
+
+## AI quality failure and RCA
+
+The baseline achieved 100% schema validity but only
+86.67% exact record accuracy.
+
+Two labelled emails contained unwanted product lines
+derived from generic references to opened items.
+
+This was a business interpretation mismatch, not
+a JSON schema violation.
+
+## Prompt optimization
+
+Prompt ch03-v1.1 clarified the definition of a
+specific product line.
+
+Targeted regression improved from 4/8 to 8/8.
+
+Four cases were corrected with no observed regression.
+
+Two additional positive return scenarios passed.
+
+The baseline evidence was preserved before changes.
+
+## Recovery validation
+
+No live repairs were required in the original batch.
+
+Mocked provider responses verified successful repair,
+maximum repair limits, retries and human escalation.
+
+All 61 cumulative automated tests passed in 0.180s.
+
+## FinOps decision
+
+Azure OpenAI was selected as the sole live inference
+provider for Challenge 3.
+
+AWS Bedrock was not invoked to avoid duplicate
+inference workloads and unnecessary token consumption.
+
+The optional cross-model comparison was deferred.
+
+Deterministic evaluation and mocked recovery testing
+reduced the need for additional inference.
+
+Actual provider pricing remains unavailable.
+
+## Deferred improvements
+
+- Independent benchmark of improved prompt.
+- Optional cross-model comparison.
+- Multi-line CLI input.
+- Live recovery evaluation.
+- Confidence calibration.
+- Production-scale business validation.

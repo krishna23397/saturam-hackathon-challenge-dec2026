@@ -1,0 +1,212 @@
+[
+  {
+    "email_id": "email_01",
+    "field_matches": {
+      "customer": true,
+      "intent": true,
+      "additional_intents": true,
+      "other_request_types": true,
+      "line_items": true,
+      "order_references": true,
+      "requested_date": true,
+      "urgency": true
+    },
+    "exact_record_match": true
+  },
+  {
+    "email_id": "email_02",
+    "field_matches": {
+      "customer": true,
+      "intent": true,
+      "additional_intents": true,
+      "other_request_types": true,
+      "line_items": true,
+      "order_references": true,
+      "requested_date": true,
+      "urgency": true
+    },
+    "exact_record_match": true
+  },
+  {
+    "email_id": "email_03",
+    "field_matches": {
+      "customer": true,
+      "intent": true,
+      "additional_intents": true,
+      "other_request_types": true,
+      "line_items": true,
+      "order_references": true,
+      "requested_date": true,
+      "urgency": true
+    },
+    "exact_record_match": true
+  },
+  {
+    "email_id": "email_04",
+    "field_matches": {
+      "customer": true,
+      "intent": true,
+      "additional_intents": true,
+      "other_request_types": true,
+      "line_items": false,
+      "order_references": true,
+      "requested_date": true,
+      "urgency": true
+    },
+    "exact_record_match": false
+  },
+  {
+    "email_id": "email_05",
+    "field_matches": {
+      "customer": true,
+      "intent": true,
+      "additional_intents": true,
+      "other_request_types": true,
+      "line_items": true,
+      "order_references": true,
+      "requested_date": true,
+      "urgency": true
+    },
+    "exact_record_match": true
+  },
+  {
+    "email_id": "email_06",
+    "field_matches": {
+      "customer": true,
+      "intent": true,
+      "additional_intents": true,
+      "other_request_types": true,
+      "line_items": true,
+      "order_references": true,
+      "requested_date": true,
+      "urgency": true
+    },
+    "exact_record_match": true
+  },
+  {
+    "email_id": "email_13",
+    "field_matches": {
+      "customer": true,
+      "intent": true,
+      "additional_intents": true,
+      "other_request_types": true,
+      "line_items": true,
+      "order_references": true,
+      "requested_date": true,
+      "urgency": true
+    },
+    "exact_record_match": true
+  },
+  {
+    "email_id": "email_14",
+    "field_matches": {
+      "customer": true,
+      "intent": true,
+      "additional_intents": true,
+      "other_request_types": true,
+      "line_items": true,
+      "order_references": true,
+      "requested_date": true,
+      "urgency": true
+    },
+    "exact_record_match": true
+  },
+  {
+    "email_id": "email_15",
+    "field_matches": {
+      "customer": true,
+      "intent": true,
+      "additional_intents": true,
+      "other_request_types": true,
+      "line_items": true,
+      "order_references": true,
+      "requested_date": true,
+      "urgency": true
+    },
+    "exact_record_match": true
+  },
+  {
+    "email_id": "email_16",
+    "field_matches": {
+      "customer": true,
+      "intent": true,
+      "additional_intents": true,
+      "other_request_types": true,
+      "line_items": false,
+      "order_references": true,
+      "requested_date": true,
+      "urgency": true
+    },
+    "exact_record_match": false
+  },
+  {
+    "email_id": "email_17",
+    "field_matches": {
+      "customer": true,
+      "intent": true,
+      "additional_intents": true,
+      "other_request_types": true,
+      "line_items": true,
+      "order_references": true,
+      "requested_date": true,
+      "urgency": true
+    },
+    "exact_record_match": true
+  },
+  {
+    "email_id": "email_18",
+    "field_matches": {
+      "customer": true,
+      "intent": true,
+      "additional_intents": true,
+      "other_request_types": true,
+      "line_items": true,
+      "order_references": true,
+      "requested_date": true,
+      "urgency": true
+    },
+    "exact_record_match": true
+  },
+  {
+    "email_id": "email_25",
+    "field_matches": {
+      "customer": true,
+      "intent": true,
+      "additional_intents": true,
+      "other_request_types": true,
+      "line_items": true,
+      "order_references": true,
+      "requested_date": true,
+      "urgency": true
+    },
+    "exact_record_match": true
+  },
+  {
+    "email_id": "email_29",
+    "field_matches": {
+      "customer": true,
+      "intent": true,
+      "additional_intents": true,
+      "other_request_types": true,
+      "line_items": true,
+      "order_references": true,
+      "requested_date": true,
+      "urgency": true
+    },
+    "exact_record_match": true
+  },
+  {
+    "email_id": "email_30",
+    "field_matches": {
+      "customer": true,
+      "intent": true,
+      "additional_intents": true,
+      "other_request_types": true,
+      "line_items": true,
+      "order_references": true,
+      "requested_date": true,
+      "urgency": true
+    },
+    "exact_record_match": true
+  }
+]

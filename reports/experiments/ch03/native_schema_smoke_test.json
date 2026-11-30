@@ -1,0 +1,40 @@
+{
+  "email_id": "email_05",
+  "prompt_version": "ch03-v1.0",
+  "provider": "azure",
+  "model": "gpt-6.2-sol",
+  "status": "valid",
+  "data": {
+    "customer": "Apex Industries",
+    "intent": "order",
+    "additional_intents": [
+      "status"
+    ],
+    "other_request_types": [],
+    "line_items": [
+      {
+        "sku": null,
+        "description": "2-inch brass valve",
+        "quantity": 3,
+        "unit": null,
+        "request_type": "order"
+      }
+    ],
+    "order_references": [
+      "MS-10004"
+    ],
+    "requested_date": null,
+    "urgency": "unspecified",
+    "confidence": 0.97
+  },
+  "first_pass_valid": true,
+  "repair_attempts": 0,
+  "api_attempts": 1,
+  "input_tokens": 756,
+  "output_tokens": 128,
+  "total_tokens": 884,
+  "usage_complete": true,
+  "estimated_cost_usd": null,
+  "latency_seconds": 2.952,
+  "errors": []
+}

@@ -298,3 +298,65 @@ a reduction in total model processing time.
 - [KPI report](reports/CH02_KPI_REPORT.md)
 - [KPI summary](reports/CH02_KPI_SUMMARY.json)
 - [Experiment results](reports/experiments/ch02/)
+
+---
+
+## CH03 - Structured Outputs Engineering Scorecard
+
+| Dimension | KPI | Actual |
+|---|---|---:|
+| Reliability | Batch completion | 100% |
+| Reliability | First-pass validity | 100% |
+| Reliability | Needs review | 0% |
+| AI Quality | Baseline field accuracy | 98.33% |
+| AI Quality | Exact record accuracy | 86.67% |
+| AI Quality | Multi-intent accuracy | 100% |
+| AI Quality | Line-item precision | 81.82% |
+| AI Quality | Line-item recall | 100% |
+| Responsible AI | Invalid catalog SKUs | 0 |
+| Responsible AI | Unsupported source SKUs | 0 |
+| Responsible AI | Description-only SKU inventions | 0 |
+| Responsible AI | Fabricated policy citations | 0 |
+| Prompt Engineering | Baseline targeted pass rate | 50% |
+| Prompt Engineering | Improved targeted pass rate | 100% |
+| Prompt Engineering | Corrected targeted cases | 4 |
+| Prompt Engineering | Observed targeted regressions | 0 |
+| Business Validation | Positive return scenarios | 2/2 |
+| Performance | Average batch latency | 2.693s |
+| Performance | P95 batch latency | 3.459s |
+| FinOps | Baseline batch tokens | 25,981 |
+| FinOps | Prompt regression tokens | 7,814 |
+| FinOps | Positive return test tokens | 1,992 |
+| FinOps | Policy experiment tokens | 319 |
+| FinOps | Confirmed experiment subtotal | 36,106 |
+| FinOps | Confirmed API attempts subtotal | 42 |
+| FinOps | AWS Bedrock live calls in CH03 | 0 |
+| FinOps | Evaluation LLM calls | 0 |
+| FinOps | Report generation LLM calls | 0 |
+| FinOps | Estimated monetary cost | Unknown |
+| Observability | Baseline usage visibility | 100% |
+| Engineering | CH03 automated tests | 29/29 |
+| Engineering | Cumulative automated tests | 61/61 |
+
+## Interpretation
+
+Schema validity and business accuracy are different
+quality dimensions.
+
+The 100% targeted regression result does not replace
+the original 98.33% baseline field accuracy.
+
+The token subtotal excludes any additional smoke-test
+requests. Refer to the consolidated KPI JSON for
+ledger-reconciled consumption.
+
+Repair tests are simulated recovery tests, not evidence
+of live model repair success.
+
+Azure-only execution avoids duplicate model workloads.
+No cross-provider cost superiority is claimed.
+
+## Evidence
+
+See reports/CH03_KPI_REPORT.md and
+reports/CH03_KPI_SUMMARY.json.

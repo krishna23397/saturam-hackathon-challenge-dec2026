@@ -74,6 +74,9 @@ def record_metrics(metrics):
         "running_output_tokens",
         "running_total_tokens",
         "unknown_usage_turns",
+        "email_id",
+        "repair_attempt",
+        "prompt_version",
     }
 
     record = {

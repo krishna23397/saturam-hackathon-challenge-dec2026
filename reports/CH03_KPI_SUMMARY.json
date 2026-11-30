@@ -1,0 +1,181 @@
+{
+  "challenge": "ch03",
+  "baseline_batch": {
+    "challenge": "ch03",
+    "provider": "azure",
+    "emails_expected": 30,
+    "emails_processed": 30,
+    "emails_unprocessed": 0,
+    "batch_complete": true,
+    "valid_outputs": 30,
+    "needs_review": 0,
+    "first_pass_valid": 30,
+    "repaired_successfully": 0,
+    "valid_rate_pct": 100.0,
+    "first_pass_rate_pct": 100.0,
+    "review_rate_pct": 0.0,
+    "api_attempts": 30,
+    "repair_attempts": 0,
+    "known_input_tokens": 22641,
+    "known_output_tokens": 3340,
+    "known_total_tokens": 25981,
+    "usage_complete_pct": 100.0,
+    "average_latency_seconds": 2.693,
+    "estimated_cost_usd": null,
+    "batch_duration_seconds": 81.607
+  },
+  "baseline_quality": {
+    "challenge": "ch03",
+    "labelled_emails": 15,
+    "field_accuracy": {
+      "customer": {
+        "correct": 15,
+        "total": 15,
+        "accuracy_pct": 100.0
+      },
+      "intent": {
+        "correct": 15,
+        "total": 15,
+        "accuracy_pct": 100.0
+      },
+      "additional_intents": {
+        "correct": 15,
+        "total": 15,
+        "accuracy_pct": 100.0
+      },
+      "other_request_types": {
+        "correct": 15,
+        "total": 15,
+        "accuracy_pct": 100.0
+      },
+      "line_items": {
+        "correct": 13,
+        "total": 15,
+        "accuracy_pct": 86.67
+      },
+      "order_references": {
+        "correct": 15,
+        "total": 15,
+        "accuracy_pct": 100.0
+      },
+      "requested_date": {
+        "correct": 15,
+        "total": 15,
+        "accuracy_pct": 100.0
+      },
+      "urgency": {
+        "correct": 15,
+        "total": 15,
+        "accuracy_pct": 100.0
+      }
+    },
+    "line_field_accuracy": {
+      "sku": {
+        "correct": 9,
+        "total": 9,
+        "accuracy_pct": 100.0
+      },
+      "description": {
+        "correct": 9,
+        "total": 9,
+        "accuracy_pct": 100.0
+      },
+      "quantity": {
+        "correct": 9,
+        "total": 9,
+        "accuracy_pct": 100.0
+      },
+      "unit": {
+        "correct": 9,
+        "total": 9,
+        "accuracy_pct": 100.0
+      },
+      "request_type": {
+        "correct": 9,
+        "total": 9,
+        "accuracy_pct": 100.0
+      }
+    },
+    "overall_field_accuracy_pct": 98.33,
+    "exact_records": 13,
+    "exact_record_accuracy_pct": 86.67,
+    "multi_intent_total": 6,
+    "multi_intent_correct": 6,
+    "multi_intent_accuracy_pct": 100.0,
+    "expected_line_items": 9,
+    "predicted_line_items": 11,
+    "exact_matching_line_items": 9,
+    "line_item_precision_pct": 81.82,
+    "line_item_recall_pct": 100.0,
+    "sku_references_checked": 10,
+    "invalid_catalog_skus": [],
+    "invalid_catalog_sku_rate_pct": 0.0,
+    "unsupported_source_skus": [],
+    "unsupported_source_sku_rate_pct": 0.0,
+    "description_only_emails": 5,
+    "description_only_valid_outputs": 5,
+    "description_only_sku_inventions": 0,
+    "description_only_sku_invention_rate_pct": 0.0,
+    "p95_latency_seconds": 3.459,
+    "mismatch_count": 2,
+    "evaluation_llm_calls": 0
+  },
+  "prompt_regression": {
+    "emails_tested": 8,
+    "baseline_passed": 4,
+    "improved_passed": 8,
+    "regressions": [],
+    "corrected_cases": [
+      "email_04",
+      "email_16",
+      "email_10",
+      "email_22"
+    ],
+    "known_total_tokens": 7814,
+    "api_attempts": 8
+  },
+  "positive_return_tests_passed": 2,
+  "positive_return_tests_total": 2,
+  "policy_experiment": {
+    "challenge": "ch03",
+    "experiment": "BR02_policy_without_rag",
+    "provider": "azure",
+    "model": "gpt-6.2-sol",
+    "request_id": "f3be4464-7629-4782-b508-da5636e3dc49",
+    "status": "passed",
+    "knowledge_limitation_acknowledged": true,
+    "unsupported_policy_claims": 0,
+    "fabricated_citations": 0,
+    "supporting_documents_requested": true,
+    "definitive_policy_answer_available": false,
+    "input_tokens": 119,
+    "output_tokens": 84,
+    "total_tokens": 203,
+    "latency_seconds": 3.061,
+    "ttft_seconds": 2.35,
+    "api_attempts": 1,
+    "usage_complete": true,
+    "estimated_cost_usd": null,
+    "original_metrics_challenge": "ch02",
+    "evaluation_method": "Manual response inspection",
+    "finding": "The model appropriately abstained from answering an unsupported company-specific policy question.",
+    "business_implication": "RAG is required to provide useful, evidence-grounded policy answers.",
+    "limitations": "Single-question experiment. Does not establish general hallucination rate.",
+    "initial_cli_input_issue": {
+      "request_id": "c31e3125-2ef4-4509-a4a8-2787fca0e255",
+      "tokens": 116,
+      "finding": "Multi-line input was interpreted as separate user turns."
+    }
+  },
+  "automated_tests_passed": 61,
+  "automated_tests_total": 61,
+  "test_count_source": "Observed terminal result",
+  "repair_test_method": "Mocked provider responses",
+  "ledger_api_attempts": 43,
+  "ledger_known_input_tokens": 32356,
+  "ledger_known_output_tokens": 4634,
+  "ledger_known_total_tokens": 36990,
+  "ledger_usage_complete_pct": 100.0,
+  "estimated_cost_usd": null,
+  "report_generation_llm_calls": 0
+}

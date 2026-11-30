@@ -1,0 +1,337 @@
+{
+  "version": "1.0",
+  "challenge": "ch03",
+  "label_count": 15,
+  "label_method": "Source-based reference labels prepared with assistant support and reviewed by the project owner before extraction.",
+  "review_status": "approved",
+  "excluded_fields": [
+    "confidence"
+  ],
+  "records": [
+    {
+      "email_id": "email_01",
+      "expected": {
+        "customer": "Apex Industries",
+        "intent": "order",
+        "additional_intents": [],
+        "other_request_types": [],
+        "line_items": [
+          {
+            "sku": "MS-PMP-0001",
+            "description": null,
+            "quantity": 12,
+            "unit": "units",
+            "request_type": "order"
+          }
+        ],
+        "order_references": [],
+        "requested_date": null,
+        "urgency": "unspecified"
+      },
+      "source_sha256": "24d3bacd14ad22bd55205169ec789f1a87a5d606c3181ee1931b7440dfebd235"
+    },
+    {
+      "email_id": "email_02",
+      "expected": {
+        "customer": "Apex Industries",
+        "intent": "status",
+        "additional_intents": [],
+        "other_request_types": [],
+        "line_items": [],
+        "order_references": [
+          "MS-10001"
+        ],
+        "requested_date": null,
+        "urgency": "unspecified"
+      },
+      "source_sha256": "1b494314d48f1378b78aeb24541095d15c7cce679da9ae6b84edc5d881d0979d"
+    },
+    {
+      "email_id": "email_03",
+      "expected": {
+        "customer": "Apex Industries",
+        "intent": "complaint",
+        "additional_intents": [],
+        "other_request_types": [],
+        "line_items": [],
+        "order_references": [
+          "MS-10002"
+        ],
+        "requested_date": null,
+        "urgency": "unspecified"
+      },
+      "source_sha256": "b43114b9253636182cb45965dc884cac956c3029799524b38686a0904186e62c"
+    },
+    {
+      "email_id": "email_04",
+      "expected": {
+        "customer": "Apex Industries",
+        "intent": "return",
+        "additional_intents": [],
+        "other_request_types": [],
+        "line_items": [],
+        "order_references": [
+          "MS-10003"
+        ],
+        "requested_date": null,
+        "urgency": "unspecified"
+      },
+      "source_sha256": "169814b751598334f99b68fb6208dff8ec734ff921eeb66fa9396e3dd366ea62"
+    },
+    {
+      "email_id": "email_05",
+      "expected": {
+        "customer": "Apex Industries",
+        "intent": "order",
+        "additional_intents": [
+          "status"
+        ],
+        "other_request_types": [],
+        "line_items": [
+          {
+            "sku": null,
+            "description": "2-inch brass valve",
+            "quantity": 3,
+            "unit": null,
+            "request_type": "order"
+          }
+        ],
+        "order_references": [
+          "MS-10004"
+        ],
+        "requested_date": null,
+        "urgency": "unspecified"
+      },
+      "source_sha256": "f969b6b499fb548f5aed61ee21c571550728f21766e649382b9ffb8869579694"
+    },
+    {
+      "email_id": "email_06",
+      "expected": {
+        "customer": "Fictional Industrial Customer 09",
+        "intent": "status",
+        "additional_intents": [
+          "other"
+        ],
+        "other_request_types": [
+          "quotation"
+        ],
+        "line_items": [
+          {
+            "sku": "MS-PMP-0006",
+            "description": null,
+            "quantity": 20,
+            "unit": "units",
+            "request_type": "quotation"
+          }
+        ],
+        "order_references": [
+          "MS-99999"
+        ],
+        "requested_date": null,
+        "urgency": "unspecified"
+      },
+      "source_sha256": "819afce464a468de3c27bbe8c70636d3c2be4a57982aceeedd786da9cfe673b2"
+    },
+    {
+      "email_id": "email_13",
+      "expected": {
+        "customer": "Fictional Industrial Customer 06",
+        "intent": "order",
+        "additional_intents": [],
+        "other_request_types": [],
+        "line_items": [
+          {
+            "sku": "MS-PIP-0013",
+            "description": null,
+            "quantity": 12,
+            "unit": "units",
+            "request_type": "order"
+          }
+        ],
+        "order_references": [],
+        "requested_date": null,
+        "urgency": "unspecified"
+      },
+      "source_sha256": "8205787039f2be85f1e1a14e73aec707934421e889b7e53d5a22ed3ad7a9b07b"
+    },
+    {
+      "email_id": "email_14",
+      "expected": {
+        "customer": "Fictional Industrial Customer 16",
+        "intent": "status",
+        "additional_intents": [],
+        "other_request_types": [],
+        "line_items": [],
+        "order_references": [
+          "MS-10013"
+        ],
+        "requested_date": null,
+        "urgency": "unspecified"
+      },
+      "source_sha256": "4c2bc9a5dc3d57f31b06dee99de6b2432827094b36db7c529c6831b8d225f432"
+    },
+    {
+      "email_id": "email_15",
+      "expected": {
+        "customer": "Fictional Industrial Customer 09",
+        "intent": "complaint",
+        "additional_intents": [],
+        "other_request_types": [],
+        "line_items": [],
+        "order_references": [
+          "MS-10014"
+        ],
+        "requested_date": null,
+        "urgency": "unspecified"
+      },
+      "source_sha256": "03f64d6e29c39ea73aa5bd54508a5fbae4aa0e5316a76b38cda93e1fe57d163c"
+    },
+    {
+      "email_id": "email_16",
+      "expected": {
+        "customer": "Apex Industries",
+        "intent": "return",
+        "additional_intents": [],
+        "other_request_types": [],
+        "line_items": [],
+        "order_references": [
+          "MS-10015"
+        ],
+        "requested_date": null,
+        "urgency": "unspecified"
+      },
+      "source_sha256": "6f0cb35e31ac84aa27866a810d04b576cdacd96104ea309bf1954329737d2e18"
+    },
+    {
+      "email_id": "email_17",
+      "expected": {
+        "customer": "Fictional Industrial Customer 20",
+        "intent": "order",
+        "additional_intents": [
+          "status"
+        ],
+        "other_request_types": [],
+        "line_items": [
+          {
+            "sku": null,
+            "description": "2-inch brass valve",
+            "quantity": 3,
+            "unit": null,
+            "request_type": "order"
+          }
+        ],
+        "order_references": [
+          "MS-10016"
+        ],
+        "requested_date": null,
+        "urgency": "unspecified"
+      },
+      "source_sha256": "5f7a22d005b0f81d673127dec72a66b07a9e3c1f6f3fe65cf3f44578ced2ad3f"
+    },
+    {
+      "email_id": "email_18",
+      "expected": {
+        "customer": "Fictional Industrial Customer 07",
+        "intent": "status",
+        "additional_intents": [
+          "other"
+        ],
+        "other_request_types": [
+          "quotation"
+        ],
+        "line_items": [
+          {
+            "sku": "MS-PIP-0018",
+            "description": null,
+            "quantity": 20,
+            "unit": "units",
+            "request_type": "quotation"
+          }
+        ],
+        "order_references": [
+          "MS-99999"
+        ],
+        "requested_date": null,
+        "urgency": "unspecified"
+      },
+      "source_sha256": "bc232f07d06e0344c8cc1b5a4da8e4f1baacea407684b93a8fab6c069b60eb1e"
+    },
+    {
+      "email_id": "email_25",
+      "expected": {
+        "customer": "Fictional Industrial Customer 16",
+        "intent": "order",
+        "additional_intents": [],
+        "other_request_types": [],
+        "line_items": [
+          {
+            "sku": "MS-VLV-0025",
+            "description": null,
+            "quantity": 12,
+            "unit": "units",
+            "request_type": "order"
+          }
+        ],
+        "order_references": [],
+        "requested_date": null,
+        "urgency": "unspecified"
+      },
+      "source_sha256": "0a289f5b5ca87477d6cbd0ae7ca591fa84a7c356df77f937dfe4c034359059cd"
+    },
+    {
+      "email_id": "email_29",
+      "expected": {
+        "customer": "Fictional Industrial Customer 14",
+        "intent": "order",
+        "additional_intents": [
+          "status"
+        ],
+        "other_request_types": [],
+        "line_items": [
+          {
+            "sku": null,
+            "description": "2-inch brass valve",
+            "quantity": 3,
+            "unit": null,
+            "request_type": "order"
+          }
+        ],
+        "order_references": [
+          "MS-10028"
+        ],
+        "requested_date": null,
+        "urgency": "unspecified"
+      },
+      "source_sha256": "fc873c1615f7f6205b9887c90f262cef4950d4019e38e428fd0aafcbe97b566a"
+    },
+    {
+      "email_id": "email_30",
+      "expected": {
+        "customer": "Fictional Industrial Customer 25",
+        "intent": "status",
+        "additional_intents": [
+          "other"
+        ],
+        "other_request_types": [
+          "quotation"
+        ],
+        "line_items": [
+          {
+            "sku": "MS-VLV-0030",
+            "description": null,
+            "quantity": 20,
+            "unit": "units",
+            "request_type": "quotation"
+          }
+        ],
+        "order_references": [
+          "MS-99999"
+        ],
+        "requested_date": null,
+        "urgency": "unspecified"
+      },
+      "source_sha256": "e11b8faf67b8d311886de9a33a09ad913fa8dd291ed72e8b97ce00a121e5ff8f"
+    }
+  ],
+  "reviewed_at": "2026-11-30T16:48:01.264662+00:00"
+}

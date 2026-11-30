@@ -103,3 +103,57 @@ its capabilities and limitations.
 - Preserve challenge-level evidence in Git.
 - Consolidate challenge KPIs into the final capstone dashboard.
 - Do not expose credentials or real customer information.
+
+---
+
+## CH03 - Product capability increment
+
+### Customer email intelligence
+
+Desk can transform unstructured customer requests
+into validated business data.
+
+This capability supports future workflows for:
+
+- Customer order processing.
+- Order status enquiries.
+- Complaint management.
+- Return request processing.
+- Quotation requests.
+
+### Product design principles
+
+1. Separate structural validity from business accuracy.
+2. Preserve missing information rather than invent it.
+3. Support multiple intents within one customer request.
+4. Bound automated recovery attempts.
+5. Escalate unresolved failures for human review.
+6. Preserve evaluation baselines.
+7. Measure prompt changes before promoting them.
+8. Track quality, latency and token consumption.
+9. Avoid unnecessary duplicate model workloads.
+10. Use deterministic evaluation wherever feasible.
+
+### Provider strategy
+
+Retain the dual-provider architecture while selecting
+one authorized provider for each workload when
+cross-model comparison is not required.
+
+Challenge 3 uses Azure OpenAI only for live inference.
+
+Provider selection should consider accuracy, latency,
+cost, authorization, availability and governance.
+
+### Business value hypothesis
+
+Structured extraction can reduce manual email
+interpretation and data-entry effort while improving
+consistency across downstream workflows.
+
+Actual savings remain subject to production validation.
+
+### Next capability
+
+Connect Desk to Meridian's enterprise policy documents
+using Retrieval-Augmented Generation.

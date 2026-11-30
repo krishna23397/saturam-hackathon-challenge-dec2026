@@ -1,0 +1,14 @@
+{
+  "emails_tested": 8,
+  "baseline_passed": 4,
+  "improved_passed": 8,
+  "regressions": [],
+  "corrected_cases": [
+    "email_04",
+    "email_16",
+    "email_10",
+    "email_22"
+  ],
+  "known_total_tokens": 7814,
+  "api_attempts": 8
+}

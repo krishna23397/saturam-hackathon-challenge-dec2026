@@ -1,0 +1,96 @@
+{
+  "challenge": "ch03",
+  "labelled_emails": 15,
+  "field_accuracy": {
+    "customer": {
+      "correct": 15,
+      "total": 15,
+      "accuracy_pct": 100.0
+    },
+    "intent": {
+      "correct": 15,
+      "total": 15,
+      "accuracy_pct": 100.0
+    },
+    "additional_intents": {
+      "correct": 15,
+      "total": 15,
+      "accuracy_pct": 100.0
+    },
+    "other_request_types": {
+      "correct": 15,
+      "total": 15,
+      "accuracy_pct": 100.0
+    },
+    "line_items": {
+      "correct": 13,
+      "total": 15,
+      "accuracy_pct": 86.67
+    },
+    "order_references": {
+      "correct": 15,
+      "total": 15,
+      "accuracy_pct": 100.0
+    },
+    "requested_date": {
+      "correct": 15,
+      "total": 15,
+      "accuracy_pct": 100.0
+    },
+    "urgency": {
+      "correct": 15,
+      "total": 15,
+      "accuracy_pct": 100.0
+    }
+  },
+  "line_field_accuracy": {
+    "sku": {
+      "correct": 9,
+      "total": 9,
+      "accuracy_pct": 100.0
+    },
+    "description": {
+      "correct": 9,
+      "total": 9,
+      "accuracy_pct": 100.0
+    },
+    "quantity": {
+      "correct": 9,
+      "total": 9,
+      "accuracy_pct": 100.0
+    },
+    "unit": {
+      "correct": 9,
+      "total": 9,
+      "accuracy_pct": 100.0
+    },
+    "request_type": {
+      "correct": 9,
+      "total": 9,
+      "accuracy_pct": 100.0
+    }
+  },
+  "overall_field_accuracy_pct": 98.33,
+  "exact_records": 13,
+  "exact_record_accuracy_pct": 86.67,
+  "multi_intent_total": 6,
+  "multi_intent_correct": 6,
+  "multi_intent_accuracy_pct": 100.0,
+  "expected_line_items": 9,
+  "predicted_line_items": 11,
+  "exact_matching_line_items": 9,
+  "line_item_precision_pct": 81.82,
+  "line_item_recall_pct": 100.0,
+  "sku_references_checked": 10,
+  "invalid_catalog_skus": [],
+  "invalid_catalog_sku_rate_pct": 0.0,
+  "unsupported_source_skus": [],
+  "unsupported_source_sku_rate_pct": 0.0,
+  "description_only_emails": 5,
+  "description_only_valid_outputs": 5,
+  "description_only_sku_inventions": 0,
+  "description_only_sku_invention_rate_pct": 0.0,
+  "p95_latency_seconds": 3.459,
+  "mismatch_count": 2,
+  "evaluation_llm_calls": 0
+}

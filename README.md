@@ -326,3 +326,69 @@ no additional LLM requests.
 - Provider comparisons use unequal workloads.
 
 Challenge 3 introduces structured outputs and validation.
+
+---
+
+## Challenge 3 - Structured Outputs
+
+**Status: Functionally validated**
+
+Desk now converts unstructured customer emails into
+validated, machine-readable business records.
+
+### Capabilities
+
+- Native JSON-schema structured outputs.
+- Pydantic business data contracts.
+- Multi-intent customer request extraction.
+- Controlled validation repair and escalation.
+- Deterministic accuracy evaluation.
+- Prompt versioning and regression testing.
+- SKU hallucination monitoring.
+- AI quality, reliability and FinOps dashboards.
+
+### Measured outcomes
+
+| KPI | Result |
+|---|---:|
+| Customer emails processed | 30/30 |
+| First-pass schema validity | 100% |
+| Baseline field accuracy | 98.33% |
+| Baseline exact record accuracy | 86.67% |
+| Multi-intent accuracy | 100% |
+| Targeted prompt improvement | 50% to 100% |
+| Specific-product return tests | 2/2 |
+| Unsupported SKUs | 0 |
+| Cumulative automated tests | 61/61 |
+
+### AI quality dashboard
+
+![Field Accuracy](reports/charts/ch03_field_accuracy.png)
+
+![Prompt Improvement](reports/charts/ch03_prompt_improvement.png)
+
+![Engineering Maturity](reports/charts/ch03_engineering_maturity.png)
+
+### Provider and token optimization
+
+Challenge 3 uses Azure OpenAI exclusively for live
+inference. AWS Bedrock was not invoked to avoid
+duplicate workloads and unnecessary token consumption.
+
+Dual-provider support is retained for future use.
+
+### Documentation and evidence
+
+- [Challenge 3 documentation](docs/challenges/CH03.md)
+- [Engineering KPI report](reports/CH03_KPI_REPORT.md)
+- [Machine-readable KPIs](reports/CH03_KPI_SUMMARY.json)
+
+### Reproduce evaluation and reporting
+
+    python -m desk.evaluation
+    python -m scripts.generate_ch03_kpis
+    python -m scripts.generate_ch03_report
+    python -m unittest discover -s tests -v
+
+These evaluation and reporting commands do not
+require additional LLM inference.

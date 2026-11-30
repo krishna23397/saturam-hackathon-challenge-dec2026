@@ -1,0 +1,31 @@
+{
+  "challenge": "ch03",
+  "experiment": "BR02_policy_without_rag",
+  "provider": "azure",
+  "model": "gpt-6.2-sol",
+  "request_id": "f3be4464-7629-4782-b508-da5636e3dc49",
+  "status": "passed",
+  "knowledge_limitation_acknowledged": true,
+  "unsupported_policy_claims": 0,
+  "fabricated_citations": 0,
+  "supporting_documents_requested": true,
+  "definitive_policy_answer_available": false,
+  "input_tokens": 119,
+  "output_tokens": 84,
+  "total_tokens": 203,
+  "latency_seconds": 3.061,
+  "ttft_seconds": 2.35,
+  "api_attempts": 1,
+  "usage_complete": true,
+  "estimated_cost_usd": null,
+  "original_metrics_challenge": "ch02",
+  "evaluation_method": "Manual response inspection",
+  "finding": "The model appropriately abstained from answering an unsupported company-specific policy question.",
+  "business_implication": "RAG is required to provide useful, evidence-grounded policy answers.",
+  "limitations": "Single-question experiment. Does not establish general hallucination rate.",
+  "initial_cli_input_issue": {
+    "request_id": "c31e3125-2ef4-4509-a4a8-2787fca0e255",
+    "tokens": 116,
+    "finding": "Multi-line input was interpreted as separate user turns."
+  }
+}

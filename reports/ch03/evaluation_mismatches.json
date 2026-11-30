@@ -1,0 +1,30 @@
+[
+  {
+    "email_id": "email_04",
+    "field": "line_items",
+    "expected": [],
+    "actual": [
+      {
+        "sku": null,
+        "description": "opened items",
+        "quantity": null,
+        "unit": null,
+        "request_type": "return"
+      }
+    ]
+  },
+  {
+    "email_id": "email_16",
+    "field": "line_items",
+    "expected": [],
+    "actual": [
+      {
+        "sku": null,
+        "description": "opened items",
+        "quantity": null,
+        "unit": null,
+        "request_type": "return"
+      }
+    ]
+  }
+]

@@ -1,0 +1,178 @@
+{
+  "$defs": {
+    "LineItem": {
+      "additionalProperties": false,
+      "description": "Product and quantity information from a request.",
+      "properties": {
+        "sku": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Sku"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Description"
+        },
+        "quantity": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Quantity"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Unit"
+        },
+        "request_type": {
+          "enum": [
+            "order",
+            "quotation",
+            "return",
+            "other"
+          ],
+          "title": "Request Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "sku",
+        "description",
+        "quantity",
+        "unit",
+        "request_type"
+      ],
+      "title": "LineItem",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Structured representation of a customer email.",
+  "properties": {
+    "customer": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Customer"
+    },
+    "intent": {
+      "enum": [
+        "order",
+        "status",
+        "complaint",
+        "return",
+        "other"
+      ],
+      "title": "Intent",
+      "type": "string"
+    },
+    "additional_intents": {
+      "items": {
+        "enum": [
+          "order",
+          "status",
+          "complaint",
+          "return",
+          "other"
+        ],
+        "type": "string"
+      },
+      "title": "Additional Intents",
+      "type": "array"
+    },
+    "other_request_types": {
+      "items": {
+        "enum": [
+          "quotation",
+          "general_enquiry"
+        ],
+        "type": "string"
+      },
+      "title": "Other Request Types",
+      "type": "array"
+    },
+    "line_items": {
+      "items": {
+        "$ref": "#/$defs/LineItem"
+      },
+      "title": "Line Items",
+      "type": "array"
+    },
+    "order_references": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Order References",
+      "type": "array"
+    },
+    "requested_date": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Requested Date"
+    },
+    "urgency": {
+      "enum": [
+        "low",
+        "normal",
+        "high",
+        "critical",
+        "unspecified"
+      ],
+      "title": "Urgency",
+      "type": "string"
+    },
+    "confidence": {
+      "description": "Model-reported confidence between 0 and 1. Not independently verified accuracy.",
+      "title": "Confidence",
+      "type": "number"
+    }
+  },
+  "required": [
+    "customer",
+    "intent",
+    "additional_intents",
+    "other_request_types",
+    "line_items",
+    "order_references",
+    "requested_date",
+    "urgency",
+    "confidence"
+  ],
+  "title": "OrderRequest",
+  "type": "object"
+}
