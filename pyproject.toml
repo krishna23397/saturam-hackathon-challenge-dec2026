@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "meridian-desk"
+version = "0.1.0"
+description = "Trusted AI for enterprise customer operations"
+requires-python = ">=3.10"
+dependencies = [
+    "boto3",
+    "openai",
+    "python-dotenv"
+]
+
+[project.scripts]
+desk = "desk.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["desk*"]
