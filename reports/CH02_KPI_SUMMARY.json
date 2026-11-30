@@ -1,0 +1,73 @@
+{
+  "challenge": "ch02",
+  "overall": {
+    "requests": 56,
+    "api_attempts": 56,
+    "complete": 55,
+    "incomplete": 1,
+    "failed": 0,
+    "completion_rate_pct": 98.21,
+    "input_tokens": 25023,
+    "output_tokens": 2669,
+    "known_total_tokens": 27692,
+    "usage_complete_pct": 100.0,
+    "average_latency_seconds": 2.373,
+    "average_ttft_seconds": 1.855,
+    "estimated_cost_usd": null
+  },
+  "providers": {
+    "azure": {
+      "requests": 49,
+      "api_attempts": 49,
+      "complete": 49,
+      "incomplete": 0,
+      "failed": 0,
+      "completion_rate_pct": 100.0,
+      "input_tokens": 22530,
+      "output_tokens": 1507,
+      "known_total_tokens": 24037,
+      "usage_complete_pct": 100.0,
+      "average_latency_seconds": 2.342,
+      "average_ttft_seconds": 1.84,
+      "estimated_cost_usd": null
+    },
+    "bedrock": {
+      "requests": 7,
+      "api_attempts": 7,
+      "complete": 6,
+      "incomplete": 1,
+      "failed": 0,
+      "completion_rate_pct": 85.71,
+      "input_tokens": 2493,
+      "output_tokens": 1162,
+      "known_total_tokens": 3655,
+      "usage_complete_pct": 100.0,
+      "average_latency_seconds": 2.589,
+      "average_ttft_seconds": 1.963,
+      "estimated_cost_usd": null
+    }
+  },
+  "format_experiment": {
+    "trials": 3,
+    "json_parseable": 0,
+    "json_parse_rate_pct": 0.0,
+    "observed_formats": {
+      "Possible Markdown table": 3
+    },
+    "known_total_tokens": 991,
+    "average_latency_seconds": 2.208
+  },
+  "memory_experiment": {
+    "completed_conversation_turns": 40,
+    "estimated_context_budget": 1024,
+    "total_request_turns": 42,
+    "known_total_tokens": 21803,
+    "unknown_total_usage_records": 0,
+    "maximum_dropped_turns": 28,
+    "turn_2_fact_available_at_recall": false,
+    "turn_2_recall_correct": false,
+    "stretch_status": "success",
+    "first_fact_available_when_pinned": true,
+    "pinned_first_turn_recall_correct": true
+  }
+}

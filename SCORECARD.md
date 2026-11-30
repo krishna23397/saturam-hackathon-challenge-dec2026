@@ -178,3 +178,123 @@ evaluation evidence is available.
 - reports/CH01_TEMPERATURE_EXPERIMENT.md
 - tests/test_ch01.py
 - NOTES.md
+
+---
+
+## Challenge 2 - Engineering Scorecard
+
+### Functional and engineering KPIs
+
+| Dimension | KPI | Result |
+|---|---|---:|
+| Reliability | Live requests | 56 |
+| Reliability | Complete responses | 55 |
+| Reliability | Incomplete responses | 1 |
+| Reliability | Failed responses | 0 |
+| Reliability | Completion rate | 98.21% |
+| Performance | Average latency | 2.373s |
+| Performance | Average TTFT | 1.855s |
+| FinOps | Input tokens | 25,023 |
+| FinOps | Output tokens | 2,669 |
+| FinOps | Total tokens | 27,692 |
+| FinOps | Input token share | 90.36% |
+| FinOps | Usage capture | 100% |
+| FinOps | Monetary cost | Unknown |
+| Engineering | Automated tests | 32/32 |
+| Engineering | CH01 regression | 14/14 |
+| Engineering | New CH02 tests | 18/18 |
+| Acceptance | Official criteria | 3/3 |
+| Acceptance | Break-it experiments | 2/2 |
+| Acceptance | Stretch | Passed |
+| Integration | Providers validated | 2/2 |
+| Observability | Generated charts | 6 |
+
+### AI quality and business usability
+
+| KPI | Result |
+|---|---:|
+| Unique source emails reviewed | 5 |
+| Extraction trials | 3 |
+| Expected order lines per trial | 2 |
+| Correct order lines per trial | 2 |
+| Order-line precision | 100% |
+| Order-line recall | 100% |
+| Direct JSON parse success | 0% |
+| Observed output format consistency | 100% |
+
+Extraction metrics are manually validated on five unique
+synthetic emails repeated across three trials.
+
+These results do not establish general model accuracy.
+Catalog SKU resolution and formal intent classification
+remain unvalidated.
+
+### Context engineering
+
+| KPI | Result |
+|---|---:|
+| Completed conversation turns | 40 |
+| Memory experiment requests | 42 |
+| Successful experiment requests | 42 |
+| Memory experiment tokens | 21,803 |
+| Estimated context budget | 1,024 |
+| First observed eviction | Turn 14 |
+| Maximum excluded turns | 28 |
+| Turn 2 fact available at recall | No |
+| Turn 2 recall correct | No |
+| Pinned first-turn fact available | Yes |
+| Pinned first-turn recall correct | Yes |
+
+### Streaming acceptance
+
+| KPI | Result |
+|---|---:|
+| Retest TTFT | 1.881s |
+| Retest total latency | 6.961s |
+| First output to completion | 5.080s |
+| Visual streaming confirmation | Passed |
+
+No separate non-streaming control was performed.
+The result demonstrates progressive delivery rather than
+a reduction in total model processing time.
+
+### Engineering maturity progression
+
+| Capability | CH01 | CH02 |
+|---|---|---|
+| Dual-provider connectivity | Yes | Yes |
+| Token accounting | Yes | Yes |
+| Retry mechanisms | Yes | Yes |
+| Conversation memory | No | Yes |
+| Persistent sessions | No | Yes |
+| Streaming | No | Yes |
+| TTFT measurement | No | Yes |
+| Context budgeting | No | Yes |
+| Context pinning | No | Yes |
+| Automated KPI reporting | No | Yes |
+| Permanent charts | No | Yes |
+| Automated tests passed | 14 | 32 |
+
+### Visual evidence
+
+![Reliability](reports/charts/ch02_reliability.png)
+
+![Token consumption](reports/charts/ch02_token_consumption.png)
+
+![Output usability](reports/charts/ch02_format_consistency.png)
+
+### KPI definitions
+
+- Completion rate = complete requests / live requests.
+- Usage capture = complete usage records / live requests.
+- Input token share = input tokens / total tokens.
+- Precision = correct extracted lines / extracted lines.
+- Recall = correct extracted lines / expected lines.
+- JSON parse rate = parseable responses / extraction trials.
+- TTFT = elapsed time until first visible text chunk.
+
+### Evidence
+
+- [KPI report](reports/CH02_KPI_REPORT.md)
+- [KPI summary](reports/CH02_KPI_SUMMARY.json)
+- [Experiment results](reports/experiments/ch02/)

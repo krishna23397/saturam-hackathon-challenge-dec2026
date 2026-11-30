@@ -50,7 +50,30 @@ def main():
         help="Simulate failure without making API calls",
     )
 
+
+    chat_parser = commands.add_parser("chat", help="Start a conversation")
+
+    chat_parser.add_argument(
+        "--provider", choices=["bedrock", "azure"]
+    )
+    chat_parser.add_argument("--model")
+    chat_parser.add_argument("--context-budget", type=int)
+    chat_parser.add_argument("--pin-first", action="store_true")
+    chat_parser.add_argument("--max-turns", type=int)
+
     args = parser.parse_args()
+
+
+    if args.command == "chat":
+        from desk.chat import chat
+
+        return chat(
+            provider=args.provider,
+            model=args.model,
+            context_budget=args.context_budget,
+            pin_first=args.pin_first,
+            max_turns=args.max_turns,
+        )
 
     if args.command == "ask":
         answer, metrics = ask(

@@ -1,0 +1,6 @@
+| Email | Customer | Product | Quantity |
+|---|---|---|---:|
+| 1 | Apex Industries | MS-PMP-0001 | 12 |
+| 5 | Apex Industries | 2-inch brass valve | 3 |
+
+Emails 2–4 contain only inquiries about existing orders. Email 5 also asks to check order MS-10004, which is separate from the valve request.

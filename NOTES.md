@@ -105,3 +105,119 @@ Policy retrieval and grounding in Challenge 4.
 - Full temperature comparison remains incomplete.
 
 See reports/CH01_TEMPERATURE_EXPERIMENT.md.
+
+---
+
+## Challenge 2 - Break-it Observations
+
+### BR01 - Unstructured output usability
+
+Five synthetic customer emails were submitted to Azure
+GPT in three independent extraction trials.
+
+Actual results:
+
+- All three requests completed successfully.
+- All three returned Markdown tables with commentary.
+- None could be parsed directly using Python json.loads.
+- JSON parse success: 0/3.
+- Total token consumption: 991.
+- Average latency: 2.208 seconds.
+
+Manual source verification confirmed two order lines:
+
+1. Apex Industries, MS-PMP-0001, quantity 12.
+2. Apex Industries, 2-inch brass valve, quantity 3.
+
+All three trials extracted both expected lines and did
+not create additional order lines.
+
+Email 5 also contained an existing-order status request,
+which the model recognized separately.
+
+The output format was consistent across these three
+trials. We did not observe format-category variation.
+
+However, the responses were not directly machine-readable
+JSON, and no formal schema was enforced.
+
+Business implication:
+
+Successful model execution does not guarantee successful
+downstream system integration.
+
+Challenge 3 will introduce structured outputs, schema
+validation and controlled repair.
+
+### BR02 - Long-conversation memory
+
+A 40-turn conversation was executed using an estimated
+context budget of 1,024 tokens.
+
+Synthetic facts:
+
+- Turn 1 customer reference: ORCHID-7319.
+- Turn 2 delivery reference: COBALT-4826.
+
+Actual observations:
+
+- All 40 conversation turns completed.
+- Context eviction began at turn 14.
+- Total tokens per request stabilized around 600.
+- Turn 40 excluded 27 historical turns.
+- Turn 41 excluded 28 historical turns.
+- The turn 2 delivery reference was absent from context.
+- The model responded "unknown" when asked to recall it.
+
+The model did not invent a replacement reference.
+
+This demonstrates the expected memory limitation of a
+sliding-window conversation architecture.
+
+### Stretch - First-turn context pinning
+
+The first conversation turn was pinned during request 42.
+
+Actual result:
+
+- First-turn customer reference available in context.
+- Model correctly returned ORCHID-7319.
+- Stretch validation passed.
+
+The recall tests targeted different facts, so this is
+not a controlled same-question accuracy comparison.
+
+### Memory experiment economics
+
+- Total requests: 42.
+- Successful requests: 42.
+- Total recorded tokens: 21,803.
+- Unknown usage records: 0.
+
+No unbounded-history control run was performed.
+No monetary savings are claimed.
+
+Preserve this experiment as baseline evidence for
+Challenge 9 context and memory improvements.
+
+### Additional engineering observations
+
+- One Bedrock response reached the output token limit.
+- Incomplete response detection worked.
+- Chat continued without adding the incomplete answer
+  to conversation history.
+- Session save and reload worked across providers.
+- Reset removed active conversation context.
+- Configured request limits prevented extra requests.
+- Visual streaming was confirmed in a live Azure retest.
+- All 32 automated tests passed.
+
+### Known limitations
+
+- Approximate token estimation.
+- Local unencrypted JSON sessions.
+- No production session ownership verification.
+- No automatic provider failover.
+- Unknown monetary pricing.
+- Unequal provider workloads.
+- Small synthetic extraction evaluation sample.

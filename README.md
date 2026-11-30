@@ -232,3 +232,97 @@ automated testing and evidence-based validation.
 |---|---|
 | seed-v1 | Synthetic data foundation |
 | ch01 | Single-call LLM assistant |
+
+---
+
+## Challenge 2 - Conversation and Context Engineering
+
+Status: Functionally validated
+
+### Capabilities delivered
+
+- Interactive multi-turn conversations.
+- Live response streaming across two LLM providers.
+- Conversation persistence using local JSON sessions.
+- Cross-provider conversation portability.
+- Reset, history and usage commands.
+- Estimated context budget and sliding-window management.
+- Optional first-turn context pinning.
+- Per-turn and cumulative token accounting.
+- Time to first visible text chunk (TTFT).
+- Configurable request limits.
+- Automated engineering KPI reports and charts.
+
+### Quick start
+
+    desk chat --provider azure
+
+    desk chat --provider bedrock
+
+    desk chat --provider azure --pin-first
+
+### Session commands
+
+| Command | Purpose |
+|---|---|
+| /save NAME | Save conversation locally |
+| /load NAME | Reload a saved conversation |
+| /reset | Clear active conversation |
+| /history | Show retained conversation turns |
+| /stats | Show cumulative usage |
+| /exit | Exit chat |
+
+### Engineering results
+
+| KPI | Result |
+|---|---:|
+| Live requests | 56 |
+| Complete responses | 55 |
+| Incomplete responses | 1 |
+| Failed requests | 0 |
+| Completion rate | 98.21% |
+| Total tokens | 27,692 |
+| Average latency | 2.373 seconds |
+| Average TTFT | 1.855 seconds |
+| Usage capture | 100% |
+| Automated tests | 32/32 |
+| Official acceptance criteria | 3/3 |
+| Break-it experiments | 2/2 |
+| Context pinning stretch | Passed |
+
+### Visual engineering evidence
+
+![Context growth](reports/charts/ch02_context_growth.png)
+
+![Context eviction](reports/charts/ch02_context_eviction.png)
+
+![Provider performance](reports/charts/ch02_model_performance.png)
+
+### Detailed evidence
+
+- [Challenge 2 documentation](docs/challenges/CH02.md)
+- [Engineering KPI report](reports/CH02_KPI_REPORT.md)
+- [Machine-readable KPIs](reports/CH02_KPI_SUMMARY.json)
+- [Experiment evidence](reports/experiments/ch02/)
+- [Engineering scorecard](SCORECARD.md)
+
+### Reproduce deterministic reports
+
+    python -m scripts.generate_kpi_report --challenge ch02
+
+    python -m unittest discover -s tests -v
+
+Report generation and automated mocked tests require
+no additional LLM requests.
+
+### Current limitations
+
+- Context token estimation is approximate.
+- Older information can be excluded from model context.
+- Session files are local JSON, not encrypted.
+- No production authentication or tenant isolation.
+- Monetary API pricing remains unavailable.
+- Unstructured responses are not guaranteed to be JSON.
+- Provider comparisons use unequal workloads.
+
+Challenge 3 introduces structured outputs and validation.

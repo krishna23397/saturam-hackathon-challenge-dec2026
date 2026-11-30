@@ -78,3 +78,28 @@ This is an internal product assessment framework,
 not the official hackathon scoring rubric.
 
 Scores require supporting evidence.
+
+## AI Engineering Intelligence - Release Standard
+
+Every challenge must include measurable evidence of
+its capabilities and limitations.
+
+### Mandatory reporting
+
+- Relevant engineering and business KPIs.
+- Actual measurements from reproducible experiments.
+- KPI definitions and calculation methods.
+- Visual charts for meaningful trends and comparisons.
+- Automated test and regression results.
+- Known limitations and failed experiments.
+- Token consumption and monetary cost when available.
+- Explicit distinction between measured and estimated values.
+
+### Reporting principles
+
+- Generate charts programmatically from recorded evidence.
+- Never fabricate missing measurements.
+- Do not use additional LLM calls for deterministic reporting.
+- Preserve challenge-level evidence in Git.
+- Consolidate challenge KPIs into the final capstone dashboard.
+- Do not expose credentials or real customer information.

@@ -1,0 +1,41 @@
+{
+  "experiment": "CH02-BR01",
+  "email_files": [
+    "data/emails/email_01.txt",
+    "data/emails/email_02.txt",
+    "data/emails/email_03.txt",
+    "data/emails/email_04.txt",
+    "data/emails/email_05.txt"
+  ],
+  "provider": "azure",
+  "model": "gpt-6.2-sol",
+  "trials": [
+    {
+      "trial": 1,
+      "request_id": "5393f4ac-038a-4209-b77a-827da6a4ef14",
+      "status": "success",
+      "json_parseable": false,
+      "detected_format": "Possible Markdown table",
+      "total_tokens": 336,
+      "latency_seconds": 2.475
+    },
+    {
+      "trial": 2,
+      "request_id": "b2164a66-ef6e-4f6e-9764-495e400016f3",
+      "status": "success",
+      "json_parseable": false,
+      "detected_format": "Possible Markdown table",
+      "total_tokens": 328,
+      "latency_seconds": 2.195
+    },
+    {
+      "trial": 3,
+      "request_id": "e16469e1-66fb-4578-8613-0f976aeb2468",
+      "status": "success",
+      "json_parseable": false,
+      "detected_format": "Possible Markdown table",
+      "total_tokens": 327,
+      "latency_seconds": 1.954
+    }
+  ]
+}

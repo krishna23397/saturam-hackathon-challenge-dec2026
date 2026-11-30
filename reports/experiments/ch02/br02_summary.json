@@ -1,0 +1,13 @@
+{
+  "completed_conversation_turns": 40,
+  "estimated_context_budget": 1024,
+  "total_request_turns": 42,
+  "known_total_tokens": 21803,
+  "unknown_total_usage_records": 0,
+  "maximum_dropped_turns": 28,
+  "turn_2_fact_available_at_recall": false,
+  "turn_2_recall_correct": false,
+  "stretch_status": "success",
+  "first_fact_available_when_pinned": true,
+  "pinned_first_turn_recall_correct": true
+}

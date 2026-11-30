@@ -65,6 +65,15 @@ def record_metrics(metrics):
         "stop_reason",
         "simulated",
         "usage_complete",
+        "ttft_seconds",
+        "session_id",
+        "turn",
+        "estimated_input_tokens",
+        "dropped_turns",
+        "running_input_tokens",
+        "running_output_tokens",
+        "running_total_tokens",
+        "unknown_usage_turns",
     }
 
     record = {
