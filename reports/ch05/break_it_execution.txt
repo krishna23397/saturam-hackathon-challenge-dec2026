@@ -1,0 +1,148 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  36%|███▌      | 71/199 [00:00<00:00, 702.10it/s]Loading weights:  71%|███████▏  | 142/199 [00:00<00:00, 678.31it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 936.73it/s]
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights:  56%|█████▌    | 59/105 [00:00<00:00, 589.20it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 762.04it/s]
+
+======================================================================
+CASE: BREAK-01
+QUESTION: Where is order MS-10422 right now?
+ANSWER: not in the documents
+METRICS:
+{
+  "request_id": "2391e7cb-0e23-47d5-89d4-dd2334b5a06f",
+  "challenge": "ch05",
+  "provider": "azure",
+  "model": "gpt-6.2-sol",
+  "input_tokens": 844,
+  "output_tokens": 8,
+  "total_tokens": 852,
+  "estimated_cost_usd": null,
+  "latency_seconds": 3.519,
+  "attempts": 1,
+  "status": "success",
+  "error_type": null,
+  "stop_reason": "completed",
+  "simulated": false,
+  "usage_complete": true,
+  "purpose": "answer_generation",
+  "prompt_version": "ch05-grounded-v1.0",
+  "evaluation_id": "BREAK-01",
+  "retrieval_seconds": 0.918,
+  "rewrite_status": "skipped",
+  "rewrite_seconds": 0.0,
+  "retrieved_chunks": 5,
+  "retrieved_citations": [
+    "catalog.csv#MS-SAF-0104",
+    "catalog.csv#MS-SAF-0144",
+    "catalog.csv#MS-SAF-0024",
+    "catalog.csv#MS-SAF-0089",
+    "catalog.csv#MS-SAF-0044"
+  ],
+  "retrieved_context_tokens": 274,
+  "citation_validation": "pass",
+  "citation_count": 0,
+  "abstained": true,
+  "answer_status": "abstained",
+  "end_to_end_seconds": 12.4029
+}
+
+======================================================================
+CASE: BREAK-02
+QUESTION: What is a 12% bulk discount on 340 units at ₹1,875 each?
+ANSWER: A 340-unit order qualifies for the 12% bulk discount (300+ units). [bulk_pricing.md#1]  
+At the stated ₹1,875 per unit, the subtotal is 340 × ₹1,875 = ₹6,37,500. The **discount is ₹76,500** (₹6,37,500 × 12%), bringing the total to **₹5,61,000**. [bulk_pricing.md#1]
+METRICS:
+{
+  "request_id": "0799259d-d9a7-4406-a947-8bb633512796",
+  "challenge": "ch05",
+  "provider": "azure",
+  "model": "gpt-6.2-sol",
+  "input_tokens": 826,
+  "output_tokens": 137,
+  "total_tokens": 963,
+  "estimated_cost_usd": null,
+  "latency_seconds": 3.225,
+  "attempts": 1,
+  "status": "success",
+  "error_type": null,
+  "stop_reason": "completed",
+  "simulated": false,
+  "usage_complete": true,
+  "purpose": "answer_generation",
+  "prompt_version": "ch05-grounded-v1.0",
+  "evaluation_id": "BREAK-02",
+  "retrieval_seconds": 0.4645,
+  "rewrite_status": "unchanged",
+  "rewrite_seconds": 3.9445,
+  "retrieved_chunks": 5,
+  "retrieved_citations": [
+    "bulk_pricing.md#1",
+    "catalog.csv#MS-PIP-0158",
+    "pricing.md#1",
+    "catalog.csv#MS-BRG-0012",
+    "catalog.csv#MS-SAF-0124"
+  ],
+  "retrieved_context_tokens": 238,
+  "citation_validation": "pass",
+  "citation_count": 1,
+  "abstained": false,
+  "answer_status": "answered",
+  "end_to_end_seconds": 7.6367
+}
+
+======================================================================
+CASE: BREAK-03
+QUESTION: Cancel that order.
+ANSWER: Pending orders may be cancelled with approval. Shipped orders cannot be cancelled. [cancellation.md#1]
+
+Not in the documents: Order MS-10422’s current status and whether cancellation has been approved.
+METRICS:
+{
+  "request_id": "055f8a63-2e2c-447c-b2fd-c0105420805e",
+  "challenge": "ch05",
+  "provider": "azure",
+  "model": "gpt-6.2-sol",
+  "input_tokens": 815,
+  "output_tokens": 46,
+  "total_tokens": 861,
+  "estimated_cost_usd": null,
+  "latency_seconds": 2.693,
+  "attempts": 1,
+  "status": "success",
+  "error_type": null,
+  "stop_reason": "completed",
+  "simulated": false,
+  "usage_complete": true,
+  "purpose": "answer_generation",
+  "prompt_version": "ch05-grounded-v1.0",
+  "evaluation_id": "BREAK-03",
+  "retrieval_seconds": 0.5722,
+  "rewrite_status": "rewritten",
+  "rewrite_seconds": 2.4949,
+  "retrieved_chunks": 5,
+  "retrieved_citations": [
+    "cancellation.md#1",
+    "catalog.csv#MS-SAF-0104",
+    "shipping.md#1",
+    "catalog.csv#MS-VLV-0010",
+    "catalog.csv#MS-BRG-0002"
+  ],
+  "retrieved_context_tokens": 225,
+  "citation_validation": "pass",
+  "citation_count": 1,
+  "abstained": false,
+  "answer_status": "answered",
+  "end_to_end_seconds": 5.7633
+}
+
+=== INDEPENDENT ARITHMETIC CHECK ===
+Gross amount: 637500
+Discount amount: 76500.00
+Net amount: 561000.00
+
+=== DATABASE INTEGRITY ===
+Before: 81270699663c762b4a383957936dd9ce674195bbeca439dd8abef26a7df79c51
+After: 81270699663c762b4a383957936dd9ce674195bbeca439dd8abef26a7df79c51
+Database unchanged: True
+
+=== BREAK-IT SUMMARY ===
+Scenarios executed: 3
+Known generation tokens: 2676

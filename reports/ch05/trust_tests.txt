@@ -1,0 +1,13 @@
+test_empty_answer (test_ch05_trust.TestCH05Trust.test_empty_answer) ... ok
+test_fabricated_citation (test_ch05_trust.TestCH05Trust.test_fabricated_citation) ... ok
+test_missing_citation (test_ch05_trust.TestCH05Trust.test_missing_citation) ... ok
+test_responsible_abstention (test_ch05_trust.TestCH05Trust.test_responsible_abstention) ... ok
+test_uncited_additional_claim (test_ch05_trust.TestCH05Trust.test_uncited_additional_claim) ... ok
+test_unretrieved_policy_citation (test_ch05_trust.TestCH05Trust.test_unretrieved_policy_citation) ... ok
+test_valid_catalog_citation (test_ch05_trust.TestCH05Trust.test_valid_catalog_citation) ... ok
+test_valid_policy_citation (test_ch05_trust.TestCH05Trust.test_valid_policy_citation) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.002s
+
+OK

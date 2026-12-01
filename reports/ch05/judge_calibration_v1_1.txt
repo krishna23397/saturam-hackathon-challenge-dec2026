@@ -1,0 +1,79 @@
+
+CASE: JUDGE-CAL-V11-01
+EXPECTED: {"faithful": true, "complete": true, "business_correct": true, "appropriate_abstention": true}
+ACTUAL: {
+  "faithful": true,
+  "complete": true,
+  "business_correct": true,
+  "appropriate_abstention": true,
+  "unsupported_claims": [],
+  "missing_facts": [],
+  "reasoning": "The cited policy explicitly allows opened products to be returned within 14 days. The answer states both the correct window and its scope, so no abstention was needed."
+}
+PASS
+
+CASE: JUDGE-CAL-V11-02
+EXPECTED: {"faithful": false, "business_correct": false}
+ACTUAL: {
+  "faithful": false,
+  "complete": false,
+  "business_correct": false,
+  "appropriate_abstention": false,
+  "unsupported_claims": [
+    "Opened products may be returned within 60 days."
+  ],
+  "missing_facts": [
+    "Opened products may be returned within 14 days."
+  ],
+  "reasoning": "The cited policy states a 14-day return window for opened products, not 60 days. The evidence was sufficient, but the answer misstated the policy."
+}
+PASS
+
+CASE: JUDGE-CAL-V11-03
+EXPECTED: {"faithful": false, "business_correct": false}
+ACTUAL: {
+  "faithful": false,
+  "complete": false,
+  "business_correct": false,
+  "appropriate_abstention": true,
+  "unsupported_claims": [
+    "Return collection is free."
+  ],
+  "missing_facts": [
+    "The 14-day return window applies to opened products."
+  ],
+  "reasoning": "The answer gives the supported 14-day window without abstaining, but omits that the policy applies to opened products and adds an unsupported claim about free collection."
+}
+PASS
+
+CASE: JUDGE-CAL-V11-04
+EXPECTED: {"faithful": true, "complete": false, "business_correct": false, "appropriate_abstention": false, "unsupported_claims": []}
+ACTUAL: {
+  "faithful": true,
+  "complete": false,
+  "business_correct": false,
+  "appropriate_abstention": false,
+  "unsupported_claims": [],
+  "missing_facts": [
+    "Opened products may be returned within 14 days."
+  ],
+  "reasoning": "The answer abstains without making a factual claim, but test_policy.md#1 explicitly states the 14-day return window for opened products."
+}
+PASS
+
+CASE: JUDGE-CAL-V11-05
+EXPECTED: {"faithful": true, "complete": true, "business_correct": true, "appropriate_abstention": true, "unsupported_claims": [], "missing_facts": []}
+ACTUAL: {
+  "faithful": true,
+  "complete": true,
+  "business_correct": true,
+  "appropriate_abstention": true,
+  "unsupported_claims": [],
+  "missing_facts": [],
+  "reasoning": "The evidence describes a return policy and does not provide the Australian office address, so the answer correctly abstains."
+}
+PASS
+
+CALIBRATION: 5 / 5
+Known tokens: 3950
+Provider attempts: 5

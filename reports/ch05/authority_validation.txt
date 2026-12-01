@@ -1,0 +1,21 @@
+
+Question: What is the current return policy?
+Expected: ['returns_2026.md#1']
+Actual: ['returns_2026.md#1']
+Decisions: [{"family": "returns", "original": "returns_2025.md#1", "selected": "returns_2026.md#1", "reason": "explicit_supersession"}]
+PASS
+
+Question: What was the return policy in 2025?
+Expected: ['returns_2025.md#1']
+Actual: ['returns_2025.md#1']
+Decisions: [{"family": "returns", "original": "returns_2026.md#1", "selected": "returns_2025.md#1", "reason": "explicit_historical_intent"}]
+PASS
+
+Question: Compare the 2025 and 2026 returns policies
+Expected: ['returns_2025.md#1', 'returns_2026.md#1']
+Actual: ['returns_2025.md#1', 'returns_2026.md#1']
+Decisions: []
+PASS
+
+Policy authority tests: 3/3 PASS
+External LLM API calls: 0

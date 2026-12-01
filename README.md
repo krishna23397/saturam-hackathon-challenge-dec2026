@@ -411,3 +411,62 @@ through `desk chat`.
 
 See [CH04 documentation](docs/challenges/CH04.md)
 and [KPI report](reports/CH04_KPI_REPORT.md).
+
+<!-- CH05-PRODUCT-INCREMENT -->
+## CH05 — Governed Knowledge Intelligence
+
+DESK combines hybrid retrieval, conversational rewriting,
+policy authority and adaptive reranking.
+
+### Executive Scorecard
+
+| Executive KPI | Result |
+|---|---:|
+| Retrieval configurations evaluated | 10 |
+| Golden evaluation questions | 40 |
+| Recall@5 | 100% |
+| Recall improvement | +23.75 percentage points |
+| MRR | 0.9875 |
+| Selective reranking latency reduction | 34.78% |
+| Original answer benchmark | 95% |
+| Targeted evaluator regression | 8/8 |
+| Automated regression tests | 96/96 |
+| Recorded token usage visibility | 100% |
+
+![CH05 architecture evolution](reports/charts/ch05_architecture_evolution.png)
+
+### Competitive Differentiators
+
+- Evidence-driven architecture selection.
+- Adaptive retrieval instead of unnecessary reranking.
+- Explicit business policy authority and supersession.
+- Complementary evidence protection.
+- Evaluation of the evaluator.
+- AI FinOps and component-level resource accountability.
+- Responsible abstention and progressive trust engineering.
+
+### Explore the Product
+
+- [Competitive differentiators](docs/DIFFERENTIATORS.md)
+- [CH05 product case study](docs/challenges/CH05.md)
+- [Machine-readable KPIs](reports/CH05_KPI_SUMMARY.json)
+
+### Demonstration
+
+    desk ask "What is the current return window for opened products?" --debug
+    desk ask "What is the price of MS-VLV-0200?"
+    desk chat --rag
+
+### AI FinOps
+
+![CH05 FinOps](reports/charts/ch05_finops_allocation.png)
+
+CH05 recorded 110,813 tokens across 124 requests.
+Approximately 60.22% of tokens were associated
+with faithfulness evaluation.
+
+The evaluator remains outside the default
+customer-facing request path.
+
+These results represent a controlled hackathon
+benchmark, not production performance guarantees.

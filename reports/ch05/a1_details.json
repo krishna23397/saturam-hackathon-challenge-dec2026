@@ -1,0 +1,2108 @@
+[
+  {
+    "id": "G01",
+    "category": "policy_regression",
+    "expected": [
+      "bulk_pricing.md#1"
+    ],
+    "retrieved": [
+      "bulk_pricing.md#1",
+      "pricing.md#1",
+      "credit_terms.md#1",
+      "returns_2025.md#1",
+      "warranty.md#1"
+    ],
+    "missing": [],
+    "recall": 1.0,
+    "rr": 1.0,
+    "hit_at_1": 1,
+    "latency": 0.046,
+    "trace": {
+      "question": "What discount applies to 340 units?",
+      "hybrid": false,
+      "rerank": false,
+      "dense_ranking": [
+        "bulk_pricing.md#1",
+        "pricing.md#1",
+        "credit_terms.md#1",
+        "returns_2025.md#1",
+        "warranty.md#1",
+        "returns_2026.md#1",
+        "cancellation.md#1",
+        "refunds.md#1",
+        "stock.md#1",
+        "privacy.md#1",
+        "delivery.md#1",
+        "damaged_goods.md#1",
+        "shipping.md#1",
+        "hazardous_goods.md#1",
+        "complaints.md#1"
+      ],
+      "keyword_ranking": [],
+      "candidate_count": 15,
+      "final_ranking": [
+        "bulk_pricing.md#1",
+        "pricing.md#1",
+        "credit_terms.md#1",
+        "returns_2025.md#1",
+        "warranty.md#1"
+      ],
+      "rerank_seconds": 0.0,
+      "retrieval_seconds": 0.046
+    }
+  },
+  {
+    "id": "G02",
+    "category": "policy_regression",
+    "expected": [
+      "cancellation.md#1"
+    ],
+    "retrieved": [
+      "cancellation.md#1",
+      "shipping.md#1",
+      "stock.md#1",
+      "damaged_goods.md#1",
+      "delivery.md#1"
+    ],
+    "missing": [],
+    "recall": 1.0,
+    "rr": 1.0,
+    "hit_at_1": 1,
+    "latency": 0.048,
+    "trace": {
+      "question": "Can an order that has already shipped be cancelled?",
+      "hybrid": false,
+      "rerank": false,
+      "dense_ranking": [
+        "cancellation.md#1",
+        "shipping.md#1",
+        "stock.md#1",
+        "damaged_goods.md#1",
+        "delivery.md#1",
+        "refunds.md#1",
+        "pricing.md#1",
+        "returns_2026.md#1",
+        "returns_2025.md#1",
+        "bulk_pricing.md#1",
+        "hazardous_goods.md#1",
+        "complaints.md#1",
+        "warranty.md#1",
+        "credit_terms.md#1",
+        "privacy.md#1"
+      ],
+      "keyword_ranking": [],
+      "candidate_count": 15,
+      "final_ranking": [
+        "cancellation.md#1",
+        "shipping.md#1",
+        "stock.md#1",
+        "damaged_goods.md#1",
+        "delivery.md#1"
+      ],
+      "rerank_seconds": 0.0,
+      "retrieval_seconds": 0.048
+    }
+  },
+  {
+    "id": "G03",
+    "category": "policy_regression",
+    "expected": [
+      "complaints.md#1"
+    ],
+    "retrieved": [
+      "complaints.md#1",
+      "refunds.md#1",
+      "damaged_goods.md#1",
+      "warranty.md#1",
+      "returns_2026.md#1"
+    ],
+    "missing": [],
+    "recall": 1.0,
+    "rr": 1.0,
+    "hit_at_1": 1,
+    "latency": 0.0502,
+    "trace": {
+      "question": "How should unresolved customer complaints be handled?",
+      "hybrid": false,
+      "rerank": false,
+      "dense_ranking": [
+        "complaints.md#1",
+        "refunds.md#1",
+        "damaged_goods.md#1",
+        "warranty.md#1",
+        "returns_2026.md#1",
+        "privacy.md#1",
+        "cancellation.md#1",
+        "stock.md#1",
+        "credit_terms.md#1",
+        "delivery.md#1",
+        "returns_2025.md#1",
+        "shipping.md#1",
+        "pricing.md#1",
+        "hazardous_goods.md#1",
+        "bulk_pricing.md#1"
+      ],
+      "keyword_ranking": [],
+      "candidate_count": 15,
+      "final_ranking": [
+        "complaints.md#1",
+        "refunds.md#1",
+        "damaged_goods.md#1",
+        "warranty.md#1",
+        "returns_2026.md#1"
+      ],
+      "rerank_seconds": 0.0,
+      "retrieval_seconds": 0.0502
+    }
+  },
+  {
+    "id": "G04",
+    "category": "policy_regression",
+    "expected": [
+      "credit_terms.md#1"
+    ],
+    "retrieved": [
+      "credit_terms.md#1",
+      "refunds.md#1",
+      "bulk_pricing.md#1",
+      "cancellation.md#1",
+      "pricing.md#1"
+    ],
+    "missing": [],
+    "recall": 1.0,
+    "rr": 1.0,
+    "hit_at_1": 1,
+    "latency": 0.0498,
+    "trace": {
+      "question": "What payment terms are available to approved businesses?",
+      "hybrid": false,
+      "rerank": false,
+      "dense_ranking": [
+        "credit_terms.md#1",
+        "refunds.md#1",
+        "bulk_pricing.md#1",
+        "cancellation.md#1",
+        "pricing.md#1",
+        "stock.md#1",
+        "warranty.md#1",
+        "returns_2025.md#1",
+        "returns_2026.md#1",
+        "damaged_goods.md#1",
+        "shipping.md#1",
+        "delivery.md#1",
+        "hazardous_goods.md#1",
+        "complaints.md#1",
+        "privacy.md#1"
+      ],
+      "keyword_ranking": [],
+      "candidate_count": 15,
+      "final_ranking": [
+        "credit_terms.md#1",
+        "refunds.md#1",
+        "bulk_pricing.md#1",
+        "cancellation.md#1",
+        "pricing.md#1"
+      ],
+      "rerank_seconds": 0.0,
+      "retrieval_seconds": 0.0498
+    }
+  },
+  {
+    "id": "G05",
+    "category": "policy_regression",
+    "expected": [
+      "damaged_goods.md#1"
+    ],
+    "retrieved": [
+      "damaged_goods.md#1",
+      "hazardous_goods.md#1",
+      "stock.md#1",
+      "bulk_pricing.md#1",
+      "returns_2026.md#1"
+    ],
+    "missing": [],
+    "recall": 1.0,
+    "rr": 1.0,
+    "hit_at_1": 1,
+    "latency": 0.0779,
+    "trace": {
+      "question": "What evidence is required for damaged goods?",
+      "hybrid": false,
+      "rerank": false,
+      "dense_ranking": [
+        "damaged_goods.md#1",
+        "hazardous_goods.md#1",
+        "stock.md#1",
+        "bulk_pricing.md#1",
+        "returns_2026.md#1",
+        "shipping.md#1",
+        "returns_2025.md#1",
+        "pricing.md#1",
+        "complaints.md#1",
+        "refunds.md#1",
+        "delivery.md#1",
+        "cancellation.md#1",
+        "warranty.md#1",
+        "credit_terms.md#1",
+        "privacy.md#1"
+      ],
+      "keyword_ranking": [],
+      "candidate_count": 15,
+      "final_ranking": [
+        "damaged_goods.md#1",
+        "hazardous_goods.md#1",
+        "stock.md#1",
+        "bulk_pricing.md#1",
+        "returns_2026.md#1"
+      ],
+      "rerank_seconds": 0.0,
+      "retrieval_seconds": 0.0779
+    }
+  },
+  {
+    "id": "G06",
+    "category": "policy_regression",
+    "expected": [
+      "delivery.md#1"
+    ],
+    "retrieved": [
+      "delivery.md#1",
+      "shipping.md#1",
+      "stock.md#1",
+      "cancellation.md#1",
+      "bulk_pricing.md#1"
+    ],
+    "missing": [],
+    "recall": 1.0,
+    "rr": 1.0,
+    "hit_at_1": 1,
+    "latency": 0.1034,
+    "trace": {
+      "question": "How do I check the expected delivery status?",
+      "hybrid": false,
+      "rerank": false,
+      "dense_ranking": [
+        "delivery.md#1",
+        "shipping.md#1",
+        "stock.md#1",
+        "cancellation.md#1",
+        "bulk_pricing.md#1",
+        "pricing.md#1",
+        "damaged_goods.md#1",
+        "returns_2025.md#1",
+        "returns_2026.md#1",
+        "refunds.md#1",
+        "hazardous_goods.md#1",
+        "credit_terms.md#1",
+        "complaints.md#1",
+        "warranty.md#1",
+        "privacy.md#1"
+      ],
+      "keyword_ranking": [],
+      "candidate_count": 15,
+      "final_ranking": [
+        "delivery.md#1",
+        "shipping.md#1",
+        "stock.md#1",
+        "cancellation.md#1",
+        "bulk_pricing.md#1"
+      ],
+      "rerank_seconds": 0.0,
+      "retrieval_seconds": 0.1034
+    }
+  },
+  {
+    "id": "G07",
+    "category": "policy_regression",
+    "expected": [
+      "hazardous_goods.md#1"
+    ],
+    "retrieved": [
+      "hazardous_goods.md#1",
+      "damaged_goods.md#1",
+      "delivery.md#1",
+      "stock.md#1",
+      "shipping.md#1"
+    ],
+    "missing": [],
+    "recall": 1.0,
+    "rr": 1.0,
+    "hit_at_1": 1,
+    "latency": 0.0934,
+    "trace": {
+      "question": "What transport requirements apply to hazardous goods?",
+      "hybrid": false,
+      "rerank": false,
+      "dense_ranking": [
+        "hazardous_goods.md#1",
+        "damaged_goods.md#1",
+        "delivery.md#1",
+        "stock.md#1",
+        "shipping.md#1",
+        "returns_2025.md#1",
+        "returns_2026.md#1",
+        "bulk_pricing.md#1",
+        "warranty.md#1",
+        "cancellation.md#1",
+        "refunds.md#1",
+        "pricing.md#1",
+        "complaints.md#1",
+        "credit_terms.md#1",
+        "privacy.md#1"
+      ],
+      "keyword_ranking": [],
+      "candidate_count": 15,
+      "final_ranking": [
+        "hazardous_goods.md#1",
+        "damaged_goods.md#1",
+        "delivery.md#1",
+        "stock.md#1",
+        "shipping.md#1"
+      ],
+      "rerank_seconds": 0.0,
+      "retrieval_seconds": 0.0934
+    }
+  },
+  {
+    "id": "G08",
+    "category": "policy_regression",
+    "expected": [
+      "pricing.md#1"
+    ],
+    "retrieved": [
+      "pricing.md#1",
+      "bulk_pricing.md#1",
+      "stock.md#1",
+      "damaged_goods.md#1",
+      "shipping.md#1"
+    ],
+    "missing": [],
+    "recall": 1.0,
+    "rr": 1.0,
+    "hit_at_1": 1,
+    "latency": 0.0719,
+    "trace": {
+      "question": "Must order line prices match catalog prices?",
+      "hybrid": false,
+      "rerank": false,
+      "dense_ranking": [
+        "pricing.md#1",
+        "bulk_pricing.md#1",
+        "stock.md#1",
+        "damaged_goods.md#1",
+        "shipping.md#1",
+        "returns_2026.md#1",
+        "returns_2025.md#1",
+        "cancellation.md#1",
+        "refunds.md#1",
+        "delivery.md#1",
+        "credit_terms.md#1",
+        "warranty.md#1",
+        "hazardous_goods.md#1",
+        "privacy.md#1",
+        "complaints.md#1"
+      ],
+      "keyword_ranking": [],
+      "candidate_count": 15,
+      "final_ranking": [
+        "pricing.md#1",
+        "bulk_pricing.md#1",
+        "stock.md#1",
+        "damaged_goods.md#1",
+        "shipping.md#1"
+      ],
+      "rerank_seconds": 0.0,
+      "retrieval_seconds": 0.0719
+    }
+  },
+  {
+    "id": "G09",
+    "category": "policy_regression",
+    "expected": [
+      "privacy.md#1"
+    ],
+    "retrieved": [
+      "privacy.md#1",
+      "credit_terms.md#1",
+      "returns_2026.md#1",
+      "returns_2025.md#1",
+      "refunds.md#1"
+    ],
+    "missing": [],
+    "recall": 1.0,
+    "rr": 1.0,
+    "hit_at_1": 1,
+    "latency": 0.0892,
+    "trace": {
+      "question": "Can users access customer records from another tenant?",
+      "hybrid": false,
+      "rerank": false,
+      "dense_ranking": [
+        "privacy.md#1",
+        "credit_terms.md#1",
+        "returns_2026.md#1",
+        "returns_2025.md#1",
+        "refunds.md#1",
+        "warranty.md#1",
+        "delivery.md#1",
+        "damaged_goods.md#1",
+        "cancellation.md#1",
+        "bulk_pricing.md#1",
+        "pricing.md#1",
+        "stock.md#1",
+        "complaints.md#1",
+        "hazardous_goods.md#1",
+        "shipping.md#1"
+      ],
+      "keyword_ranking": [],
+      "candidate_count": 15,
+      "final_ranking": [
+        "privacy.md#1",
+        "credit_terms.md#1",
+        "returns_2026.md#1",
+        "returns_2025.md#1",
+        "refunds.md#1"
+      ],
+      "rerank_seconds": 0.0,
+      "retrieval_seconds": 0.0892
+    }
+  },
+  {
+    "id": "G10",
+    "category": "policy_regression",
+    "expected": [
+      "refunds.md#1"
+    ],
+    "retrieved": [
+      "refunds.md#1",
+      "cancellation.md#1",
+      "credit_terms.md#1",
+      "returns_2026.md#1",
+      "returns_2025.md#1"
+    ],
+    "missing": [],
+    "recall": 1.0,
+    "rr": 1.0,
+    "hit_at_1": 1,
+    "latency": 0.0674,
+    "trace": {
+      "question": "Who approves a refund of INR 7000?",
+      "hybrid": false,
+      "rerank": false,
+      "dense_ranking": [
+        "refunds.md#1",
+        "cancellation.md#1",
+        "credit_terms.md#1",
+        "returns_2026.md#1",
+        "returns_2025.md#1",
+        "complaints.md#1",
+        "stock.md#1",
+        "warranty.md#1",
+        "damaged_goods.md#1",
+        "pricing.md#1",
+        "hazardous_goods.md#1",
+        "delivery.md#1",
+        "shipping.md#1",
+        "bulk_pricing.md#1",
+        "privacy.md#1"
+      ],
+      "keyword_ranking": [],
+      "candidate_count": 15,
+      "final_ranking": [
+        "refunds.md#1",
+        "cancellation.md#1",
+        "credit_terms.md#1",
+        "returns_2026.md#1",
+        "returns_2025.md#1"
+      ],
+      "rerank_seconds": 0.0,
+      "retrieval_seconds": 0.0674
+    }
+  },
+  {
+    "id": "G11",
+    "category": "policy_regression",
+    "expected": [
+      "returns_2026.md#1"
+    ],
+    "retrieved": [
+      "returns_2026.md#1",
+      "returns_2025.md#1",
+      "stock.md#1",
+      "refunds.md#1",
+      "damaged_goods.md#1"
+    ],
+    "missing": [],
+    "recall": 1.0,
+    "rr": 1.0,
+    "hit_at_1": 1,
+    "latency": 0.0723,
+    "trace": {
+      "question": "What is the current return window for opened items?",
+      "hybrid": false,
+      "rerank": false,
+      "dense_ranking": [
+        "returns_2026.md#1",
+        "returns_2025.md#1",
+        "stock.md#1",
+        "refunds.md#1",
+        "damaged_goods.md#1",
+        "pricing.md#1",
+        "bulk_pricing.md#1",
+        "cancellation.md#1",
+        "delivery.md#1",
+        "shipping.md#1",
+        "hazardous_goods.md#1",
+        "privacy.md#1",
+        "complaints.md#1",
+        "warranty.md#1",
+        "credit_terms.md#1"
+      ],
+      "keyword_ranking": [],
+      "candidate_count": 15,
+      "final_ranking": [
+        "returns_2026.md#1",
+        "returns_2025.md#1",
+        "stock.md#1",
+        "refunds.md#1",
+        "damaged_goods.md#1"
+      ],
+      "rerank_seconds": 0.0,
+      "retrieval_seconds": 0.0723
+    }
+  },
+  {
+    "id": "G12",
+    "category": "policy_regression",
+    "expected": [
+      "returns_2025.md#1",
+      "returns_2026.md#1"
+    ],
+    "retrieved": [
+      "returns_2026.md#1",
+      "returns_2025.md#1",
+      "stock.md#1",
+      "pricing.md#1",
+      "refunds.md#1"
+    ],
+    "missing": [],
+    "recall": 1.0,
+    "rr": 1.0,
+    "hit_at_1": 1,
+    "latency": 0.0945,
+    "trace": {
+      "question": "How did the opened-item return policy change between 2025 and 2026?",
+      "hybrid": false,
+      "rerank": false,
+      "dense_ranking": [
+        "returns_2026.md#1",
+        "returns_2025.md#1",
+        "stock.md#1",
+        "pricing.md#1",
+        "refunds.md#1",
+        "cancellation.md#1",
+        "damaged_goods.md#1",
+        "shipping.md#1",
+        "hazardous_goods.md#1",
+        "bulk_pricing.md#1",
+        "warranty.md#1",
+        "delivery.md#1",
+        "complaints.md#1",
+        "credit_terms.md#1",
+        "privacy.md#1"
+      ],
+      "keyword_ranking": [],
+      "candidate_count": 15,
+      "final_ranking": [
+        "returns_2026.md#1",
+        "returns_2025.md#1",
+        "stock.md#1",
+        "pricing.md#1",
+        "refunds.md#1"
+      ],
+      "rerank_seconds": 0.0,
+      "retrieval_seconds": 0.0945
+    }
+  },
+  {
+    "id": "G13",
+    "category": "policy_regression",
+    "expected": [
+      "shipping.md#1"
+    ],
+    "retrieved": [
+      "shipping.md#1",
+      "cancellation.md#1",
+      "stock.md#1",
+      "returns_2025.md#1",
+      "delivery.md#1"
+    ],
+    "missing": [],
+    "recall": 1.0,
+    "rr": 1.0,
+    "hit_at_1": 1,
+    "latency": 0.0837,
+    "trace": {
+      "question": "What should we do when a shipment is delayed more than five days?",
+      "hybrid": false,
+      "rerank": false,
+      "dense_ranking": [
+        "shipping.md#1",
+        "cancellation.md#1",
+        "stock.md#1",
+        "returns_2025.md#1",
+        "delivery.md#1",
+        "returns_2026.md#1",
+        "damaged_goods.md#1",
+        "hazardous_goods.md#1",
+        "pricing.md#1",
+        "refunds.md#1",
+        "bulk_pricing.md#1",
+        "warranty.md#1",
+        "complaints.md#1",
+        "credit_terms.md#1",
+        "privacy.md#1"
+      ],
+      "keyword_ranking": [],
+      "candidate_count": 15,
+      "final_ranking": [
+        "shipping.md#1",
+        "cancellation.md#1",
+        "stock.md#1",
+        "returns_2025.md#1",
+        "delivery.md#1"
+      ],
+      "rerank_seconds": 0.0,
+      "retrieval_seconds": 0.0837
+    }
+  },
+  {
+    "id": "G14",
+    "category": "policy_regression",
+    "expected": [
+      "stock.md#1"
+    ],
+    "retrieved": [
+      "stock.md#1",
+      "damaged_goods.md#1",
+      "refunds.md#1",
+      "returns_2026.md#1",
+      "returns_2025.md#1"
+    ],
+    "missing": [],
+    "recall": 1.0,
+    "rr": 1.0,
+    "hit_at_1": 1,
+    "latency": 0.0597,
+    "trace": {
+      "question": "What must be checked before promising a replacement?",
+      "hybrid": false,
+      "rerank": false,
+      "dense_ranking": [
+        "stock.md#1",
+        "damaged_goods.md#1",
+        "refunds.md#1",
+        "returns_2026.md#1",
+        "returns_2025.md#1",
+        "complaints.md#1",
+        "delivery.md#1",
+        "cancellation.md#1",
+        "warranty.md#1",
+        "shipping.md#1",
+        "hazardous_goods.md#1",
+        "pricing.md#1",
+        "credit_terms.md#1",
+        "bulk_pricing.md#1",
+        "privacy.md#1"
+      ],
+      "keyword_ranking": [],
+      "candidate_count": 15,
+      "final_ranking": [
+        "stock.md#1",
+        "damaged_goods.md#1",
+        "refunds.md#1",
+        "returns_2026.md#1",
+        "returns_2025.md#1"
+      ],
+      "rerank_seconds": 0.0,
+      "retrieval_seconds": 0.0597
+    }
+  },
+  {
+    "id": "G15",
+    "category": "policy_regression",
+    "expected": [
+      "warranty.md#1"
+    ],
+    "retrieved": [
+      "warranty.md#1",
+      "returns_2026.md#1",
+      "refunds.md#1",
+      "credit_terms.md#1",
+      "returns_2025.md#1"
+    ],
+    "missing": [],
+    "recall": 1.0,
+    "rr": 1.0,
+    "hit_at_1": 1,
+    "latency": 0.0514,
+    "trace": {
+      "question": "How long is the warranty for pumps?",
+      "hybrid": false,
+      "rerank": false,
+      "dense_ranking": [
+        "warranty.md#1",
+        "returns_2026.md#1",
+        "refunds.md#1",
+        "credit_terms.md#1",
+        "returns_2025.md#1",
+        "stock.md#1",
+        "shipping.md#1",
+        "privacy.md#1",
+        "hazardous_goods.md#1",
+        "damaged_goods.md#1",
+        "complaints.md#1",
+        "delivery.md#1",
+        "pricing.md#1",
+        "cancellation.md#1",
+        "bulk_pricing.md#1"
+      ],
+      "keyword_ranking": [],
+      "candidate_count": 15,
+      "final_ranking": [
+        "warranty.md#1",
+        "returns_2026.md#1",
+        "refunds.md#1",
+        "credit_terms.md#1",
+        "returns_2025.md#1"
+      ],
+      "rerank_seconds": 0.0,
+      "retrieval_seconds": 0.0514
+    }
+  },
+  {
+    "id": "G16",
+    "category": "semantic",
+    "expected": [
+      "credit_terms.md#1"
+    ],
+    "retrieved": [
+      "credit_terms.md#1",
+      "refunds.md#1",
+      "cancellation.md#1",
+      "pricing.md#1",
+      "shipping.md#1"
+    ],
+    "missing": [],
+    "recall": 1.0,
+    "rr": 1.0,
+    "hit_at_1": 1,
+    "latency": 0.0711,
+    "trace": {
+      "question": "How long do approved companies have to settle their bills?",
+      "hybrid": false,
+      "rerank": false,
+      "dense_ranking": [
+        "credit_terms.md#1",
+        "refunds.md#1",
+        "cancellation.md#1",
+        "pricing.md#1",
+        "shipping.md#1",
+        "warranty.md#1",
+        "damaged_goods.md#1",
+        "returns_2025.md#1",
+        "returns_2026.md#1",
+        "stock.md#1",
+        "complaints.md#1",
+        "bulk_pricing.md#1",
+        "delivery.md#1",
+        "hazardous_goods.md#1",
+        "privacy.md#1"
+      ],
+      "keyword_ranking": [],
+      "candidate_count": 15,
+      "final_ranking": [
+        "credit_terms.md#1",
+        "refunds.md#1",
+        "cancellation.md#1",
+        "pricing.md#1",
+        "shipping.md#1"
+      ],
+      "rerank_seconds": 0.0,
+      "retrieval_seconds": 0.0711
+    }
+  },
+  {
+    "id": "G17",
+    "category": "semantic",
+    "expected": [
+      "damaged_goods.md#1"
+    ],
+    "retrieved": [
+      "damaged_goods.md#1",
+      "returns_2026.md#1",
+      "shipping.md#1",
+      "returns_2025.md#1",
+      "stock.md#1"
+    ],
+    "missing": [],
+    "recall": 1.0,
+    "rr": 1.0,
+    "hit_at_1": 1,
+    "latency": 0.0889,
+    "trace": {
+      "question": "A buyer received broken merchandise. What proof is needed?",
+      "hybrid": false,
+      "rerank": false,
+      "dense_ranking": [
+        "damaged_goods.md#1",
+        "returns_2026.md#1",
+        "shipping.md#1",
+        "returns_2025.md#1",
+        "stock.md#1",
+        "refunds.md#1",
+        "pricing.md#1",
+        "hazardous_goods.md#1",
+        "delivery.md#1",
+        "warranty.md#1",
+        "cancellation.md#1",
+        "bulk_pricing.md#1",
+        "credit_terms.md#1",
+        "complaints.md#1",
+        "privacy.md#1"
+      ],
+      "keyword_ranking": [],
+      "candidate_count": 15,
+      "final_ranking": [
+        "damaged_goods.md#1",
+        "returns_2026.md#1",
+        "shipping.md#1",
+        "returns_2025.md#1",
+        "stock.md#1"
+      ],
+      "rerank_seconds": 0.0,
+      "retrieval_seconds": 0.0889
+    }
+  },
+  {
+    "id": "G18",
+    "category": "semantic",
+    "expected": [
+      "hazardous_goods.md#1"
+    ],
+    "retrieved": [
+      "hazardous_goods.md#1",
+      "damaged_goods.md#1",
+      "delivery.md#1",
+      "shipping.md#1",
+      "returns_2025.md#1"
+    ],
+    "missing": [],
+    "recall": 1.0,
+    "rr": 1.0,
+    "hit_at_1": 1,
+    "latency": 0.0947,
+    "trace": {
+      "question": "Can we send dangerous materials through normal transport?",
+      "hybrid": false,
+      "rerank": false,
+      "dense_ranking": [
+        "hazardous_goods.md#1",
+        "damaged_goods.md#1",
+        "delivery.md#1",
+        "shipping.md#1",
+        "returns_2025.md#1",
+        "returns_2026.md#1",
+        "stock.md#1",
+        "cancellation.md#1",
+        "bulk_pricing.md#1",
+        "warranty.md#1",
+        "pricing.md#1",
+        "complaints.md#1",
+        "privacy.md#1",
+        "refunds.md#1",
+        "credit_terms.md#1"
+      ],
+      "keyword_ranking": [],
+      "candidate_count": 15,
+      "final_ranking": [
+        "hazardous_goods.md#1",
+        "damaged_goods.md#1",
+        "delivery.md#1",
+        "shipping.md#1",
+        "returns_2025.md#1"
+      ],
+      "rerank_seconds": 0.0,
+      "retrieval_seconds": 0.0947
+    }
+  },
+  {
+    "id": "G19",
+    "category": "semantic",
+    "expected": [
+      "stock.md#1"
+    ],
+    "retrieved": [
+      "stock.md#1",
+      "cancellation.md#1",
+      "delivery.md#1",
+      "returns_2026.md#1",
+      "refunds.md#1"
+    ],
+    "missing": [],
+    "recall": 1.0,
+    "rr": 1.0,
+    "hit_at_1": 1,
+    "latency": 0.0571,
+    "trace": {
+      "question": "Can we promise another unit before checking availability?",
+      "hybrid": false,
+      "rerank": false,
+      "dense_ranking": [
+        "stock.md#1",
+        "cancellation.md#1",
+        "delivery.md#1",
+        "returns_2026.md#1",
+        "refunds.md#1",
+        "returns_2025.md#1",
+        "damaged_goods.md#1",
+        "privacy.md#1",
+        "bulk_pricing.md#1",
+        "pricing.md#1",
+        "shipping.md#1",
+        "warranty.md#1",
+        "complaints.md#1",
+        "credit_terms.md#1",
+        "hazardous_goods.md#1"
+      ],
+      "keyword_ranking": [],
+      "candidate_count": 15,
+      "final_ranking": [
+        "stock.md#1",
+        "cancellation.md#1",
+        "delivery.md#1",
+        "returns_2026.md#1",
+        "refunds.md#1"
+      ],
+      "rerank_seconds": 0.0,
+      "retrieval_seconds": 0.0571
+    }
+  },
+  {
+    "id": "G20",
+    "category": "semantic",
+    "expected": [
+      "privacy.md#1"
+    ],
+    "retrieved": [
+      "privacy.md#1",
+      "returns_2026.md#1",
+      "damaged_goods.md#1",
+      "delivery.md#1",
+      "stock.md#1"
+    ],
+    "missing": [],
+    "recall": 1.0,
+    "rr": 1.0,
+    "hit_at_1": 1,
+    "latency": 0.0493,
+    "trace": {
+      "question": "Can we disclose a buyer's details to someone in a different tenant?",
+      "hybrid": false,
+      "rerank": false,
+      "dense_ranking": [
+        "privacy.md#1",
+        "returns_2026.md#1",
+        "damaged_goods.md#1",
+        "delivery.md#1",
+        "stock.md#1",
+        "returns_2025.md#1",
+        "refunds.md#1",
+        "credit_terms.md#1",
+        "pricing.md#1",
+        "cancellation.md#1",
+        "complaints.md#1",
+        "bulk_pricing.md#1",
+        "warranty.md#1",
+        "shipping.md#1",
+        "hazardous_goods.md#1"
+      ],
+      "keyword_ranking": [],
+      "candidate_count": 15,
+      "final_ranking": [
+        "privacy.md#1",
+        "returns_2026.md#1",
+        "damaged_goods.md#1",
+        "delivery.md#1",
+        "stock.md#1"
+      ],
+      "rerank_seconds": 0.0,
+      "retrieval_seconds": 0.0493
+    }
+  },
+  {
+    "id": "G21",
+    "category": "catalog",
+    "expected": [
+      "catalog.csv#MS-VLV-0200"
+    ],
+    "retrieved": [
+      "stock.md#1",
+      "warranty.md#1",
+      "privacy.md#1",
+      "bulk_pricing.md#1",
+      "damaged_goods.md#1"
+    ],
+    "missing": [
+      "catalog.csv#MS-VLV-0200"
+    ],
+    "recall": 0.0,
+    "rr": 0.0,
+    "hit_at_1": 0,
+    "latency": 0.0467,
+    "trace": {
+      "question": "Identify product MS-VLV-0200.",
+      "hybrid": false,
+      "rerank": false,
+      "dense_ranking": [
+        "stock.md#1",
+        "warranty.md#1",
+        "privacy.md#1",
+        "bulk_pricing.md#1",
+        "damaged_goods.md#1",
+        "delivery.md#1",
+        "hazardous_goods.md#1",
+        "pricing.md#1",
+        "returns_2025.md#1",
+        "returns_2026.md#1",
+        "credit_terms.md#1",
+        "refunds.md#1",
+        "shipping.md#1",
+        "complaints.md#1",
+        "cancellation.md#1"
+      ],
+      "keyword_ranking": [],
+      "candidate_count": 15,
+      "final_ranking": [
+        "stock.md#1",
+        "warranty.md#1",
+        "privacy.md#1",
+        "bulk_pricing.md#1",
+        "damaged_goods.md#1"
+      ],
+      "rerank_seconds": 0.0,
+      "retrieval_seconds": 0.0467
+    }
+  },
+  {
+    "id": "G22",
+    "category": "catalog",
+    "expected": [
+      "catalog.csv#MS-PMP-0001"
+    ],
+    "retrieved": [
+      "bulk_pricing.md#1",
+      "pricing.md#1",
+      "credit_terms.md#1",
+      "stock.md#1",
+      "delivery.md#1"
+    ],
+    "missing": [
+      "catalog.csv#MS-PMP-0001"
+    ],
+    "recall": 0.0,
+    "rr": 0.0,
+    "hit_at_1": 0,
+    "latency": 0.0459,
+    "trace": {
+      "question": "What is the unit price of MS-PMP-0001?",
+      "hybrid": false,
+      "rerank": false,
+      "dense_ranking": [
+        "bulk_pricing.md#1",
+        "pricing.md#1",
+        "credit_terms.md#1",
+        "stock.md#1",
+        "delivery.md#1",
+        "privacy.md#1",
+        "refunds.md#1",
+        "warranty.md#1",
+        "returns_2025.md#1",
+        "returns_2026.md#1",
+        "shipping.md#1",
+        "hazardous_goods.md#1",
+        "damaged_goods.md#1",
+        "cancellation.md#1",
+        "complaints.md#1"
+      ],
+      "keyword_ranking": [],
+      "candidate_count": 15,
+      "final_ranking": [
+        "bulk_pricing.md#1",
+        "pricing.md#1",
+        "credit_terms.md#1",
+        "stock.md#1",
+        "delivery.md#1"
+      ],
+      "rerank_seconds": 0.0,
+      "retrieval_seconds": 0.0459
+    }
+  },
+  {
+    "id": "G23",
+    "category": "catalog",
+    "expected": [
+      "catalog.csv#MS-BRG-0002"
+    ],
+    "retrieved": [
+      "stock.md#1",
+      "bulk_pricing.md#1",
+      "warranty.md#1",
+      "shipping.md#1",
+      "cancellation.md#1"
+    ],
+    "missing": [
+      "catalog.csv#MS-BRG-0002"
+    ],
+    "recall": 0.0,
+    "rr": 0.0,
+    "hit_at_1": 0,
+    "latency": 0.0507,
+    "trace": {
+      "question": "What stock is recorded for MS-BRG-0002?",
+      "hybrid": false,
+      "rerank": false,
+      "dense_ranking": [
+        "stock.md#1",
+        "bulk_pricing.md#1",
+        "warranty.md#1",
+        "shipping.md#1",
+        "cancellation.md#1",
+        "pricing.md#1",
+        "delivery.md#1",
+        "refunds.md#1",
+        "privacy.md#1",
+        "damaged_goods.md#1",
+        "returns_2025.md#1",
+        "hazardous_goods.md#1",
+        "returns_2026.md#1",
+        "credit_terms.md#1",
+        "complaints.md#1"
+      ],
+      "keyword_ranking": [],
+      "candidate_count": 15,
+      "final_ranking": [
+        "stock.md#1",
+        "bulk_pricing.md#1",
+        "warranty.md#1",
+        "shipping.md#1",
+        "cancellation.md#1"
+      ],
+      "rerank_seconds": 0.0,
+      "retrieval_seconds": 0.0507
+    }
+  },
+  {
+    "id": "G24",
+    "category": "catalog",
+    "expected": [
+      "catalog.csv#MS-PIP-0003"
+    ],
+    "retrieved": [
+      "warranty.md#1",
+      "privacy.md#1",
+      "bulk_pricing.md#1",
+      "delivery.md#1",
+      "stock.md#1"
+    ],
+    "missing": [
+      "catalog.csv#MS-PIP-0003"
+    ],
+    "recall": 0.0,
+    "rr": 0.0,
+    "hit_at_1": 0,
+    "latency": 0.0447,
+    "trace": {
+      "question": "Which category contains MS-PIP-0003?",
+      "hybrid": false,
+      "rerank": false,
+      "dense_ranking": [
+        "warranty.md#1",
+        "privacy.md#1",
+        "bulk_pricing.md#1",
+        "delivery.md#1",
+        "stock.md#1",
+        "refunds.md#1",
+        "pricing.md#1",
+        "returns_2025.md#1",
+        "credit_terms.md#1",
+        "hazardous_goods.md#1",
+        "damaged_goods.md#1",
+        "shipping.md#1",
+        "cancellation.md#1",
+        "returns_2026.md#1",
+        "complaints.md#1"
+      ],
+      "keyword_ranking": [],
+      "candidate_count": 15,
+      "final_ranking": [
+        "warranty.md#1",
+        "privacy.md#1",
+        "bulk_pricing.md#1",
+        "delivery.md#1",
+        "stock.md#1"
+      ],
+      "rerank_seconds": 0.0,
+      "retrieval_seconds": 0.0447
+    }
+  },
+  {
+    "id": "G25",
+    "category": "catalog",
+    "expected": [
+      "catalog.csv#MS-SAF-0004"
+    ],
+    "retrieved": [
+      "warranty.md#1",
+      "privacy.md#1",
+      "stock.md#1",
+      "delivery.md#1",
+      "returns_2025.md#1"
+    ],
+    "missing": [
+      "catalog.csv#MS-SAF-0004"
+    ],
+    "recall": 0.0,
+    "rr": 0.0,
+    "hit_at_1": 0,
+    "latency": 0.0449,
+    "trace": {
+      "question": "Identify MS-SAF-0004.",
+      "hybrid": false,
+      "rerank": false,
+      "dense_ranking": [
+        "warranty.md#1",
+        "privacy.md#1",
+        "stock.md#1",
+        "delivery.md#1",
+        "returns_2025.md#1",
+        "returns_2026.md#1",
+        "refunds.md#1",
+        "bulk_pricing.md#1",
+        "complaints.md#1",
+        "hazardous_goods.md#1",
+        "pricing.md#1",
+        "credit_terms.md#1",
+        "shipping.md#1",
+        "damaged_goods.md#1",
+        "cancellation.md#1"
+      ],
+      "keyword_ranking": [],
+      "candidate_count": 15,
+      "final_ranking": [
+        "warranty.md#1",
+        "privacy.md#1",
+        "stock.md#1",
+        "delivery.md#1",
+        "returns_2025.md#1"
+      ],
+      "rerank_seconds": 0.0,
+      "retrieval_seconds": 0.0449
+    }
+  },
+  {
+    "id": "G26",
+    "category": "catalog",
+    "expected": [
+      "catalog.csv#MS-VLV-0005"
+    ],
+    "retrieved": [
+      "bulk_pricing.md#1",
+      "pricing.md#1",
+      "warranty.md#1",
+      "privacy.md#1",
+      "stock.md#1"
+    ],
+    "missing": [
+      "catalog.csv#MS-VLV-0005"
+    ],
+    "recall": 0.0,
+    "rr": 0.0,
+    "hit_at_1": 0,
+    "latency": 0.0449,
+    "trace": {
+      "question": "What is the unit price of MS-VLV-0005?",
+      "hybrid": false,
+      "rerank": false,
+      "dense_ranking": [
+        "bulk_pricing.md#1",
+        "pricing.md#1",
+        "warranty.md#1",
+        "privacy.md#1",
+        "stock.md#1",
+        "returns_2025.md#1",
+        "refunds.md#1",
+        "credit_terms.md#1",
+        "returns_2026.md#1",
+        "delivery.md#1",
+        "damaged_goods.md#1",
+        "shipping.md#1",
+        "hazardous_goods.md#1",
+        "cancellation.md#1",
+        "complaints.md#1"
+      ],
+      "keyword_ranking": [],
+      "candidate_count": 15,
+      "final_ranking": [
+        "bulk_pricing.md#1",
+        "pricing.md#1",
+        "warranty.md#1",
+        "privacy.md#1",
+        "stock.md#1"
+      ],
+      "rerank_seconds": 0.0,
+      "retrieval_seconds": 0.0449
+    }
+  },
+  {
+    "id": "G27",
+    "category": "catalog",
+    "expected": [
+      "catalog.csv#MS-PMP-0006"
+    ],
+    "retrieved": [
+      "stock.md#1",
+      "bulk_pricing.md#1",
+      "pricing.md#1",
+      "shipping.md#1",
+      "privacy.md#1"
+    ],
+    "missing": [
+      "catalog.csv#MS-PMP-0006"
+    ],
+    "recall": 0.0,
+    "rr": 0.0,
+    "hit_at_1": 0,
+    "latency": 0.0432,
+    "trace": {
+      "question": "What stock is recorded for MS-PMP-0006?",
+      "hybrid": false,
+      "rerank": false,
+      "dense_ranking": [
+        "stock.md#1",
+        "bulk_pricing.md#1",
+        "pricing.md#1",
+        "shipping.md#1",
+        "privacy.md#1",
+        "delivery.md#1",
+        "warranty.md#1",
+        "damaged_goods.md#1",
+        "refunds.md#1",
+        "credit_terms.md#1",
+        "returns_2026.md#1",
+        "cancellation.md#1",
+        "hazardous_goods.md#1",
+        "returns_2025.md#1",
+        "complaints.md#1"
+      ],
+      "keyword_ranking": [],
+      "candidate_count": 15,
+      "final_ranking": [
+        "stock.md#1",
+        "bulk_pricing.md#1",
+        "pricing.md#1",
+        "shipping.md#1",
+        "privacy.md#1"
+      ],
+      "rerank_seconds": 0.0,
+      "retrieval_seconds": 0.0432
+    }
+  },
+  {
+    "id": "G28",
+    "category": "catalog",
+    "expected": [
+      "catalog.csv#MS-VLV-0200"
+    ],
+    "retrieved": [
+      "warranty.md#1",
+      "stock.md#1",
+      "bulk_pricing.md#1",
+      "pricing.md#1",
+      "returns_2025.md#1"
+    ],
+    "missing": [
+      "catalog.csv#MS-VLV-0200"
+    ],
+    "recall": 0.0,
+    "rr": 0.0,
+    "hit_at_1": 0,
+    "latency": 0.0455,
+    "trace": {
+      "question": "Find the SKU for the 2-inch brass valve.",
+      "hybrid": false,
+      "rerank": false,
+      "dense_ranking": [
+        "warranty.md#1",
+        "stock.md#1",
+        "bulk_pricing.md#1",
+        "pricing.md#1",
+        "returns_2025.md#1",
+        "returns_2026.md#1",
+        "delivery.md#1",
+        "damaged_goods.md#1",
+        "credit_terms.md#1",
+        "privacy.md#1",
+        "refunds.md#1",
+        "shipping.md#1",
+        "hazardous_goods.md#1",
+        "cancellation.md#1",
+        "complaints.md#1"
+      ],
+      "keyword_ranking": [],
+      "candidate_count": 15,
+      "final_ranking": [
+        "warranty.md#1",
+        "stock.md#1",
+        "bulk_pricing.md#1",
+        "pricing.md#1",
+        "returns_2025.md#1"
+      ],
+      "rerank_seconds": 0.0,
+      "retrieval_seconds": 0.0455
+    }
+  },
+  {
+    "id": "G29",
+    "category": "multi_document",
+    "expected": [
+      "warranty.md#1",
+      "stock.md#1"
+    ],
+    "retrieved": [
+      "warranty.md#1",
+      "stock.md#1",
+      "refunds.md#1",
+      "returns_2026.md#1",
+      "hazardous_goods.md#1"
+    ],
+    "missing": [],
+    "recall": 1.0,
+    "rr": 1.0,
+    "hit_at_1": 1,
+    "latency": 0.0478,
+    "trace": {
+      "question": "What is the pump warranty and what must we check before promising a replacement?",
+      "hybrid": false,
+      "rerank": false,
+      "dense_ranking": [
+        "warranty.md#1",
+        "stock.md#1",
+        "refunds.md#1",
+        "returns_2026.md#1",
+        "hazardous_goods.md#1",
+        "credit_terms.md#1",
+        "returns_2025.md#1",
+        "damaged_goods.md#1",
+        "delivery.md#1",
+        "complaints.md#1",
+        "shipping.md#1",
+        "pricing.md#1",
+        "privacy.md#1",
+        "cancellation.md#1",
+        "bulk_pricing.md#1"
+      ],
+      "keyword_ranking": [],
+      "candidate_count": 15,
+      "final_ranking": [
+        "warranty.md#1",
+        "stock.md#1",
+        "refunds.md#1",
+        "returns_2026.md#1",
+        "hazardous_goods.md#1"
+      ],
+      "rerank_seconds": 0.0,
+      "retrieval_seconds": 0.0478
+    }
+  },
+  {
+    "id": "G30",
+    "category": "multi_document",
+    "expected": [
+      "damaged_goods.md#1",
+      "refunds.md#1"
+    ],
+    "retrieved": [
+      "damaged_goods.md#1",
+      "refunds.md#1",
+      "returns_2026.md#1",
+      "cancellation.md#1",
+      "returns_2025.md#1"
+    ],
+    "missing": [],
+    "recall": 1.0,
+    "rr": 1.0,
+    "hit_at_1": 1,
+    "latency": 0.0512,
+    "trace": {
+      "question": "What proof is required for damaged goods and who approves an eligible refund of INR 7000?",
+      "hybrid": false,
+      "rerank": false,
+      "dense_ranking": [
+        "damaged_goods.md#1",
+        "refunds.md#1",
+        "returns_2026.md#1",
+        "cancellation.md#1",
+        "returns_2025.md#1",
+        "hazardous_goods.md#1",
+        "stock.md#1",
+        "credit_terms.md#1",
+        "pricing.md#1",
+        "complaints.md#1",
+        "shipping.md#1",
+        "warranty.md#1",
+        "bulk_pricing.md#1",
+        "delivery.md#1",
+        "privacy.md#1"
+      ],
+      "keyword_ranking": [],
+      "candidate_count": 15,
+      "final_ranking": [
+        "damaged_goods.md#1",
+        "refunds.md#1",
+        "returns_2026.md#1",
+        "cancellation.md#1",
+        "returns_2025.md#1"
+      ],
+      "rerank_seconds": 0.0,
+      "retrieval_seconds": 0.0512
+    }
+  },
+  {
+    "id": "G31",
+    "category": "multi_document",
+    "expected": [
+      "cancellation.md#1",
+      "shipping.md#1"
+    ],
+    "retrieved": [
+      "cancellation.md#1",
+      "shipping.md#1",
+      "delivery.md#1",
+      "stock.md#1",
+      "refunds.md#1"
+    ],
+    "missing": [],
+    "recall": 1.0,
+    "rr": 1.0,
+    "hit_at_1": 1,
+    "latency": 0.0536,
+    "trace": {
+      "question": "Can shipped orders be cancelled and what should we do if delivery is delayed more than five days?",
+      "hybrid": false,
+      "rerank": false,
+      "dense_ranking": [
+        "cancellation.md#1",
+        "shipping.md#1",
+        "delivery.md#1",
+        "stock.md#1",
+        "refunds.md#1",
+        "returns_2025.md#1",
+        "returns_2026.md#1",
+        "pricing.md#1",
+        "damaged_goods.md#1",
+        "bulk_pricing.md#1",
+        "hazardous_goods.md#1",
+        "credit_terms.md#1",
+        "complaints.md#1",
+        "warranty.md#1",
+        "privacy.md#1"
+      ],
+      "keyword_ranking": [],
+      "candidate_count": 15,
+      "final_ranking": [
+        "cancellation.md#1",
+        "shipping.md#1",
+        "delivery.md#1",
+        "stock.md#1",
+        "refunds.md#1"
+      ],
+      "rerank_seconds": 0.0,
+      "retrieval_seconds": 0.0536
+    }
+  },
+  {
+    "id": "G32",
+    "category": "multi_document",
+    "expected": [
+      "catalog.csv#MS-VLV-0200",
+      "bulk_pricing.md#1"
+    ],
+    "retrieved": [
+      "bulk_pricing.md#1",
+      "pricing.md#1",
+      "privacy.md#1",
+      "warranty.md#1",
+      "returns_2025.md#1"
+    ],
+    "missing": [
+      "catalog.csv#MS-VLV-0200"
+    ],
+    "recall": 0.5,
+    "rr": 1.0,
+    "hit_at_1": 1,
+    "latency": 0.0508,
+    "trace": {
+      "question": "What is the recorded price of MS-VLV-0200 and the bulk discount rate for 340 units?",
+      "hybrid": false,
+      "rerank": false,
+      "dense_ranking": [
+        "bulk_pricing.md#1",
+        "pricing.md#1",
+        "privacy.md#1",
+        "warranty.md#1",
+        "returns_2025.md#1",
+        "stock.md#1",
+        "returns_2026.md#1",
+        "credit_terms.md#1",
+        "damaged_goods.md#1",
+        "refunds.md#1",
+        "delivery.md#1",
+        "cancellation.md#1",
+        "hazardous_goods.md#1",
+        "shipping.md#1",
+        "complaints.md#1"
+      ],
+      "keyword_ranking": [],
+      "candidate_count": 15,
+      "final_ranking": [
+        "bulk_pricing.md#1",
+        "pricing.md#1",
+        "privacy.md#1",
+        "warranty.md#1",
+        "returns_2025.md#1"
+      ],
+      "rerank_seconds": 0.0,
+      "retrieval_seconds": 0.0508
+    }
+  },
+  {
+    "id": "G33",
+    "category": "policy_authority",
+    "expected": [
+      "returns_2026.md#1"
+    ],
+    "retrieved": [
+      "returns_2026.md#1",
+      "returns_2025.md#1",
+      "refunds.md#1",
+      "stock.md#1",
+      "pricing.md#1"
+    ],
+    "missing": [],
+    "recall": 1.0,
+    "rr": 1.0,
+    "hit_at_1": 1,
+    "latency": 0.0482,
+    "trace": {
+      "question": "Which opened-item return policy is currently applicable and why?",
+      "hybrid": false,
+      "rerank": false,
+      "dense_ranking": [
+        "returns_2026.md#1",
+        "returns_2025.md#1",
+        "refunds.md#1",
+        "stock.md#1",
+        "pricing.md#1",
+        "damaged_goods.md#1",
+        "cancellation.md#1",
+        "bulk_pricing.md#1",
+        "hazardous_goods.md#1",
+        "shipping.md#1",
+        "delivery.md#1",
+        "credit_terms.md#1",
+        "privacy.md#1",
+        "warranty.md#1",
+        "complaints.md#1"
+      ],
+      "keyword_ranking": [],
+      "candidate_count": 15,
+      "final_ranking": [
+        "returns_2026.md#1",
+        "returns_2025.md#1",
+        "refunds.md#1",
+        "stock.md#1",
+        "pricing.md#1"
+      ],
+      "rerank_seconds": 0.0,
+      "retrieval_seconds": 0.0482
+    }
+  },
+  {
+    "id": "G34",
+    "category": "policy_authority",
+    "expected": [
+      "returns_2025.md#1"
+    ],
+    "retrieved": [
+      "returns_2026.md#1",
+      "returns_2025.md#1",
+      "stock.md#1",
+      "refunds.md#1",
+      "pricing.md#1"
+    ],
+    "missing": [],
+    "recall": 1.0,
+    "rr": 0.5,
+    "hit_at_1": 0,
+    "latency": 0.0452,
+    "trace": {
+      "question": "What was the opened-item return window under the 2025 policy?",
+      "hybrid": false,
+      "rerank": false,
+      "dense_ranking": [
+        "returns_2026.md#1",
+        "returns_2025.md#1",
+        "stock.md#1",
+        "refunds.md#1",
+        "pricing.md#1",
+        "cancellation.md#1",
+        "damaged_goods.md#1",
+        "bulk_pricing.md#1",
+        "hazardous_goods.md#1",
+        "shipping.md#1",
+        "warranty.md#1",
+        "delivery.md#1",
+        "complaints.md#1",
+        "privacy.md#1",
+        "credit_terms.md#1"
+      ],
+      "keyword_ranking": [],
+      "candidate_count": 15,
+      "final_ranking": [
+        "returns_2026.md#1",
+        "returns_2025.md#1",
+        "stock.md#1",
+        "refunds.md#1",
+        "pricing.md#1"
+      ],
+      "rerank_seconds": 0.0,
+      "retrieval_seconds": 0.0452
+    }
+  },
+  {
+    "id": "G35",
+    "category": "policy_authority",
+    "expected": [
+      "returns_2026.md#1"
+    ],
+    "retrieved": [
+      "returns_2026.md#1",
+      "returns_2025.md#1",
+      "stock.md#1",
+      "refunds.md#1",
+      "cancellation.md#1"
+    ],
+    "missing": [],
+    "recall": 1.0,
+    "rr": 1.0,
+    "hit_at_1": 1,
+    "latency": 0.0491,
+    "trace": {
+      "question": "Are unopened items eligible for return within 30 days under the 2026 policy?",
+      "hybrid": false,
+      "rerank": false,
+      "dense_ranking": [
+        "returns_2026.md#1",
+        "returns_2025.md#1",
+        "stock.md#1",
+        "refunds.md#1",
+        "cancellation.md#1",
+        "damaged_goods.md#1",
+        "shipping.md#1",
+        "bulk_pricing.md#1",
+        "pricing.md#1",
+        "credit_terms.md#1",
+        "privacy.md#1",
+        "delivery.md#1",
+        "warranty.md#1",
+        "hazardous_goods.md#1",
+        "complaints.md#1"
+      ],
+      "keyword_ranking": [],
+      "candidate_count": 15,
+      "final_ranking": [
+        "returns_2026.md#1",
+        "returns_2025.md#1",
+        "stock.md#1",
+        "refunds.md#1",
+        "cancellation.md#1"
+      ],
+      "rerank_seconds": 0.0,
+      "retrieval_seconds": 0.0491
+    }
+  },
+  {
+    "id": "G36",
+    "category": "policy_authority",
+    "expected": [
+      "returns_2025.md#1",
+      "returns_2026.md#1"
+    ],
+    "retrieved": [
+      "returns_2025.md#1",
+      "returns_2026.md#1",
+      "stock.md#1",
+      "pricing.md#1",
+      "damaged_goods.md#1"
+    ],
+    "missing": [],
+    "recall": 1.0,
+    "rr": 1.0,
+    "hit_at_1": 1,
+    "latency": 0.0413,
+    "trace": {
+      "question": "Compare the historical and current opened-item return windows.",
+      "hybrid": false,
+      "rerank": false,
+      "dense_ranking": [
+        "returns_2025.md#1",
+        "returns_2026.md#1",
+        "stock.md#1",
+        "pricing.md#1",
+        "damaged_goods.md#1",
+        "refunds.md#1",
+        "delivery.md#1",
+        "privacy.md#1",
+        "bulk_pricing.md#1",
+        "shipping.md#1",
+        "hazardous_goods.md#1",
+        "warranty.md#1",
+        "cancellation.md#1",
+        "complaints.md#1",
+        "credit_terms.md#1"
+      ],
+      "keyword_ranking": [],
+      "candidate_count": 15,
+      "final_ranking": [
+        "returns_2025.md#1",
+        "returns_2026.md#1",
+        "stock.md#1",
+        "pricing.md#1",
+        "damaged_goods.md#1"
+      ],
+      "rerank_seconds": 0.0,
+      "retrieval_seconds": 0.0413
+    }
+  },
+  {
+    "id": "G37",
+    "category": "conversation",
+    "expected": [
+      "warranty.md#1"
+    ],
+    "retrieved": [
+      "warranty.md#1",
+      "hazardous_goods.md#1",
+      "bulk_pricing.md#1",
+      "credit_terms.md#1",
+      "stock.md#1"
+    ],
+    "missing": [],
+    "recall": 1.0,
+    "rr": 1.0,
+    "hit_at_1": 1,
+    "latency": 0.0284,
+    "trace": {
+      "question": "What about pumps?",
+      "hybrid": false,
+      "rerank": false,
+      "dense_ranking": [
+        "warranty.md#1",
+        "hazardous_goods.md#1",
+        "bulk_pricing.md#1",
+        "credit_terms.md#1",
+        "stock.md#1",
+        "returns_2026.md#1",
+        "returns_2025.md#1",
+        "cancellation.md#1",
+        "delivery.md#1",
+        "damaged_goods.md#1",
+        "shipping.md#1",
+        "refunds.md#1",
+        "complaints.md#1",
+        "pricing.md#1",
+        "privacy.md#1"
+      ],
+      "keyword_ranking": [],
+      "candidate_count": 15,
+      "final_ranking": [
+        "warranty.md#1",
+        "hazardous_goods.md#1",
+        "bulk_pricing.md#1",
+        "credit_terms.md#1",
+        "stock.md#1"
+      ],
+      "rerank_seconds": 0.0,
+      "retrieval_seconds": 0.0284
+    }
+  },
+  {
+    "id": "G38",
+    "category": "conversation",
+    "expected": [
+      "bulk_pricing.md#1"
+    ],
+    "retrieved": [
+      "returns_2025.md#1",
+      "pricing.md#1",
+      "warranty.md#1",
+      "returns_2026.md#1",
+      "bulk_pricing.md#1"
+    ],
+    "missing": [],
+    "recall": 1.0,
+    "rr": 0.2,
+    "hit_at_1": 0,
+    "latency": 0.0313,
+    "trace": {
+      "question": "And for 340?",
+      "hybrid": false,
+      "rerank": false,
+      "dense_ranking": [
+        "returns_2025.md#1",
+        "pricing.md#1",
+        "warranty.md#1",
+        "returns_2026.md#1",
+        "bulk_pricing.md#1",
+        "credit_terms.md#1",
+        "delivery.md#1",
+        "stock.md#1",
+        "shipping.md#1",
+        "refunds.md#1",
+        "damaged_goods.md#1",
+        "cancellation.md#1",
+        "complaints.md#1",
+        "privacy.md#1",
+        "hazardous_goods.md#1"
+      ],
+      "keyword_ranking": [],
+      "candidate_count": 15,
+      "final_ranking": [
+        "returns_2025.md#1",
+        "pricing.md#1",
+        "warranty.md#1",
+        "returns_2026.md#1",
+        "bulk_pricing.md#1"
+      ],
+      "rerank_seconds": 0.0,
+      "retrieval_seconds": 0.0313
+    }
+  },
+  {
+    "id": "G39",
+    "category": "conversation",
+    "expected": [
+      "cancellation.md#1"
+    ],
+    "retrieved": [
+      "shipping.md#1",
+      "cancellation.md#1",
+      "delivery.md#1",
+      "stock.md#1",
+      "damaged_goods.md#1"
+    ],
+    "missing": [],
+    "recall": 1.0,
+    "rr": 0.5,
+    "hit_at_1": 0,
+    "latency": 0.0413,
+    "trace": {
+      "question": "What if it has already shipped?",
+      "hybrid": false,
+      "rerank": false,
+      "dense_ranking": [
+        "shipping.md#1",
+        "cancellation.md#1",
+        "delivery.md#1",
+        "stock.md#1",
+        "damaged_goods.md#1",
+        "returns_2026.md#1",
+        "returns_2025.md#1",
+        "pricing.md#1",
+        "bulk_pricing.md#1",
+        "hazardous_goods.md#1",
+        "refunds.md#1",
+        "warranty.md#1",
+        "privacy.md#1",
+        "credit_terms.md#1",
+        "complaints.md#1"
+      ],
+      "keyword_ranking": [],
+      "candidate_count": 15,
+      "final_ranking": [
+        "shipping.md#1",
+        "cancellation.md#1",
+        "delivery.md#1",
+        "stock.md#1",
+        "damaged_goods.md#1"
+      ],
+      "rerank_seconds": 0.0,
+      "retrieval_seconds": 0.0413
+    }
+  },
+  {
+    "id": "G40",
+    "category": "conversation",
+    "expected": [
+      "refunds.md#1"
+    ],
+    "retrieved": [
+      "stock.md#1",
+      "returns_2025.md#1",
+      "returns_2026.md#1",
+      "warranty.md#1",
+      "pricing.md#1"
+    ],
+    "missing": [
+      "refunds.md#1"
+    ],
+    "recall": 0.0,
+    "rr": 0.0,
+    "hit_at_1": 0,
+    "latency": 0.042,
+    "trace": {
+      "question": "And if it is 12000?",
+      "hybrid": false,
+      "rerank": false,
+      "dense_ranking": [
+        "stock.md#1",
+        "returns_2025.md#1",
+        "returns_2026.md#1",
+        "warranty.md#1",
+        "pricing.md#1",
+        "credit_terms.md#1",
+        "delivery.md#1",
+        "bulk_pricing.md#1",
+        "refunds.md#1",
+        "privacy.md#1",
+        "damaged_goods.md#1",
+        "hazardous_goods.md#1",
+        "shipping.md#1",
+        "cancellation.md#1",
+        "complaints.md#1"
+      ],
+      "keyword_ranking": [],
+      "candidate_count": 15,
+      "final_ranking": [
+        "stock.md#1",
+        "returns_2025.md#1",
+        "returns_2026.md#1",
+        "warranty.md#1",
+        "pricing.md#1"
+      ],
+      "rerank_seconds": 0.0,
+      "retrieval_seconds": 0.042
+    }
+  }
+]

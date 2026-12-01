@@ -1,0 +1,908 @@
+[
+  {
+    "id": "G01",
+    "category": "policy_regression",
+    "question": "What discount applies to 340 units?",
+    "expected": [
+      "bulk_pricing.md#1"
+    ],
+    "retrieved": [
+      "bulk_pricing.md#1",
+      "pricing.md#1",
+      "credit_terms.md#1",
+      "warranty.md#1",
+      "returns_2025.md#1"
+    ],
+    "missing": [],
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit_at_1": 1,
+    "hit_at_5": 1,
+    "complete_coverage": 1,
+    "retrieval_seconds": 1.2176
+  },
+  {
+    "id": "G02",
+    "category": "policy_regression",
+    "question": "Can an order that has already shipped be cancelled?",
+    "expected": [
+      "cancellation.md#1"
+    ],
+    "retrieved": [
+      "cancellation.md#1",
+      "shipping.md#1",
+      "delivery.md#1",
+      "damaged_goods.md#1",
+      "stock.md#1"
+    ],
+    "missing": [],
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit_at_1": 1,
+    "hit_at_5": 1,
+    "complete_coverage": 1,
+    "retrieval_seconds": 0.0651
+  },
+  {
+    "id": "G03",
+    "category": "policy_regression",
+    "question": "How should unresolved customer complaints be handled?",
+    "expected": [
+      "complaints.md#1"
+    ],
+    "retrieved": [
+      "complaints.md#1",
+      "damaged_goods.md#1",
+      "refunds.md#1",
+      "credit_terms.md#1",
+      "warranty.md#1"
+    ],
+    "missing": [],
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit_at_1": 1,
+    "hit_at_5": 1,
+    "complete_coverage": 1,
+    "retrieval_seconds": 0.0545
+  },
+  {
+    "id": "G04",
+    "category": "policy_regression",
+    "question": "What payment terms are available to approved businesses?",
+    "expected": [
+      "credit_terms.md#1"
+    ],
+    "retrieved": [
+      "credit_terms.md#1",
+      "refunds.md#1",
+      "pricing.md#1",
+      "bulk_pricing.md#1",
+      "cancellation.md#1"
+    ],
+    "missing": [],
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit_at_1": 1,
+    "hit_at_5": 1,
+    "complete_coverage": 1,
+    "retrieval_seconds": 0.049
+  },
+  {
+    "id": "G05",
+    "category": "policy_regression",
+    "question": "What evidence is required for damaged goods?",
+    "expected": [
+      "damaged_goods.md#1"
+    ],
+    "retrieved": [
+      "damaged_goods.md#1",
+      "hazardous_goods.md#1",
+      "stock.md#1",
+      "bulk_pricing.md#1",
+      "pricing.md#1"
+    ],
+    "missing": [],
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit_at_1": 1,
+    "hit_at_5": 1,
+    "complete_coverage": 1,
+    "retrieval_seconds": 0.0413
+  },
+  {
+    "id": "G06",
+    "category": "policy_regression",
+    "question": "How do I check the expected delivery status?",
+    "expected": [
+      "delivery.md#1"
+    ],
+    "retrieved": [
+      "delivery.md#1",
+      "shipping.md#1",
+      "stock.md#1",
+      "pricing.md#1",
+      "damaged_goods.md#1"
+    ],
+    "missing": [],
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit_at_1": 1,
+    "hit_at_5": 1,
+    "complete_coverage": 1,
+    "retrieval_seconds": 0.0502
+  },
+  {
+    "id": "G07",
+    "category": "policy_regression",
+    "question": "What transport requirements apply to hazardous goods?",
+    "expected": [
+      "hazardous_goods.md#1"
+    ],
+    "retrieved": [
+      "hazardous_goods.md#1",
+      "damaged_goods.md#1",
+      "delivery.md#1",
+      "shipping.md#1",
+      "stock.md#1"
+    ],
+    "missing": [],
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit_at_1": 1,
+    "hit_at_5": 1,
+    "complete_coverage": 1,
+    "retrieval_seconds": 0.0614
+  },
+  {
+    "id": "G08",
+    "category": "policy_regression",
+    "question": "Must order line prices match catalog prices?",
+    "expected": [
+      "pricing.md#1"
+    ],
+    "retrieved": [
+      "pricing.md#1",
+      "bulk_pricing.md#1",
+      "damaged_goods.md#1",
+      "shipping.md#1",
+      "stock.md#1"
+    ],
+    "missing": [],
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit_at_1": 1,
+    "hit_at_5": 1,
+    "complete_coverage": 1,
+    "retrieval_seconds": 0.0459
+  },
+  {
+    "id": "G09",
+    "category": "policy_regression",
+    "question": "Can users access customer records from another tenant?",
+    "expected": [
+      "privacy.md#1"
+    ],
+    "retrieved": [
+      "privacy.md#1",
+      "credit_terms.md#1",
+      "returns_2026.md#1",
+      "returns_2025.md#1",
+      "refunds.md#1"
+    ],
+    "missing": [],
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit_at_1": 1,
+    "hit_at_5": 1,
+    "complete_coverage": 1,
+    "retrieval_seconds": 0.0506
+  },
+  {
+    "id": "G10",
+    "category": "policy_regression",
+    "question": "Who approves a refund of INR 7000?",
+    "expected": [
+      "refunds.md#1"
+    ],
+    "retrieved": [
+      "refunds.md#1",
+      "credit_terms.md#1",
+      "cancellation.md#1",
+      "returns_2025.md#1",
+      "returns_2026.md#1"
+    ],
+    "missing": [],
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit_at_1": 1,
+    "hit_at_5": 1,
+    "complete_coverage": 1,
+    "retrieval_seconds": 0.0575
+  },
+  {
+    "id": "G11",
+    "category": "policy_regression",
+    "question": "What is the current return window for opened items?",
+    "expected": [
+      "returns_2026.md#1"
+    ],
+    "retrieved": [
+      "returns_2025.md#1",
+      "returns_2026.md#1",
+      "refunds.md#1",
+      "stock.md#1",
+      "damaged_goods.md#1"
+    ],
+    "missing": [],
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 0.5,
+    "hit_at_1": 0,
+    "hit_at_5": 1,
+    "complete_coverage": 1,
+    "retrieval_seconds": 0.0442
+  },
+  {
+    "id": "G12",
+    "category": "policy_regression",
+    "question": "How did the opened-item return policy change between 2025 and 2026?",
+    "expected": [
+      "returns_2025.md#1",
+      "returns_2026.md#1"
+    ],
+    "retrieved": [
+      "returns_2026.md#1",
+      "returns_2025.md#1",
+      "stock.md#1",
+      "pricing.md#1",
+      "refunds.md#1"
+    ],
+    "missing": [],
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit_at_1": 1,
+    "hit_at_5": 1,
+    "complete_coverage": 1,
+    "retrieval_seconds": 0.0574
+  },
+  {
+    "id": "G13",
+    "category": "policy_regression",
+    "question": "What should we do when a shipment is delayed more than five days?",
+    "expected": [
+      "shipping.md#1"
+    ],
+    "retrieved": [
+      "shipping.md#1",
+      "cancellation.md#1",
+      "returns_2025.md#1",
+      "returns_2026.md#1",
+      "delivery.md#1"
+    ],
+    "missing": [],
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit_at_1": 1,
+    "hit_at_5": 1,
+    "complete_coverage": 1,
+    "retrieval_seconds": 0.0495
+  },
+  {
+    "id": "G14",
+    "category": "policy_regression",
+    "question": "What must be checked before promising a replacement?",
+    "expected": [
+      "stock.md#1"
+    ],
+    "retrieved": [
+      "stock.md#1",
+      "damaged_goods.md#1",
+      "returns_2026.md#1",
+      "refunds.md#1",
+      "returns_2025.md#1"
+    ],
+    "missing": [],
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit_at_1": 1,
+    "hit_at_5": 1,
+    "complete_coverage": 1,
+    "retrieval_seconds": 0.042
+  },
+  {
+    "id": "G15",
+    "category": "policy_regression",
+    "question": "How long is the warranty for pumps?",
+    "expected": [
+      "warranty.md#1"
+    ],
+    "retrieved": [
+      "warranty.md#1",
+      "returns_2026.md#1",
+      "returns_2025.md#1",
+      "refunds.md#1",
+      "credit_terms.md#1"
+    ],
+    "missing": [],
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit_at_1": 1,
+    "hit_at_5": 1,
+    "complete_coverage": 1,
+    "retrieval_seconds": 0.042
+  },
+  {
+    "id": "G16",
+    "category": "semantic",
+    "question": "How long do approved companies have to settle their bills?",
+    "expected": [
+      "credit_terms.md#1"
+    ],
+    "retrieved": [
+      "credit_terms.md#1",
+      "refunds.md#1",
+      "pricing.md#1",
+      "cancellation.md#1",
+      "damaged_goods.md#1"
+    ],
+    "missing": [],
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit_at_1": 1,
+    "hit_at_5": 1,
+    "complete_coverage": 1,
+    "retrieval_seconds": 0.0508
+  },
+  {
+    "id": "G17",
+    "category": "semantic",
+    "question": "A buyer received broken merchandise. What proof is needed?",
+    "expected": [
+      "damaged_goods.md#1"
+    ],
+    "retrieved": [
+      "damaged_goods.md#1",
+      "returns_2026.md#1",
+      "shipping.md#1",
+      "returns_2025.md#1",
+      "pricing.md#1"
+    ],
+    "missing": [],
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit_at_1": 1,
+    "hit_at_5": 1,
+    "complete_coverage": 1,
+    "retrieval_seconds": 0.0499
+  },
+  {
+    "id": "G18",
+    "category": "semantic",
+    "question": "Can we send dangerous materials through normal transport?",
+    "expected": [
+      "hazardous_goods.md#1"
+    ],
+    "retrieved": [
+      "hazardous_goods.md#1",
+      "damaged_goods.md#1",
+      "shipping.md#1",
+      "delivery.md#1",
+      "returns_2025.md#1"
+    ],
+    "missing": [],
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit_at_1": 1,
+    "hit_at_5": 1,
+    "complete_coverage": 1,
+    "retrieval_seconds": 0.0461
+  },
+  {
+    "id": "G19",
+    "category": "semantic",
+    "question": "Can we promise another unit before checking availability?",
+    "expected": [
+      "stock.md#1"
+    ],
+    "retrieved": [
+      "stock.md#1",
+      "delivery.md#1",
+      "cancellation.md#1",
+      "returns_2025.md#1",
+      "damaged_goods.md#1"
+    ],
+    "missing": [],
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit_at_1": 1,
+    "hit_at_5": 1,
+    "complete_coverage": 1,
+    "retrieval_seconds": 0.043
+  },
+  {
+    "id": "G20",
+    "category": "semantic",
+    "question": "Can we disclose a buyer's details to someone in a different tenant?",
+    "expected": [
+      "privacy.md#1"
+    ],
+    "retrieved": [
+      "privacy.md#1",
+      "damaged_goods.md#1",
+      "returns_2026.md#1",
+      "returns_2025.md#1",
+      "delivery.md#1"
+    ],
+    "missing": [],
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit_at_1": 1,
+    "hit_at_5": 1,
+    "complete_coverage": 1,
+    "retrieval_seconds": 0.0482
+  },
+  {
+    "id": "G21",
+    "category": "catalog",
+    "question": "Identify product MS-VLV-0200.",
+    "expected": [
+      "catalog.csv#MS-VLV-0200"
+    ],
+    "retrieved": [
+      "warranty.md#1",
+      "bulk_pricing.md#1",
+      "stock.md#1",
+      "damaged_goods.md#1",
+      "privacy.md#1"
+    ],
+    "missing": [
+      "catalog.csv#MS-VLV-0200"
+    ],
+    "recall_at_5": 0.0,
+    "reciprocal_rank": 0.0,
+    "hit_at_1": 0,
+    "hit_at_5": 0,
+    "complete_coverage": 0,
+    "retrieval_seconds": 0.0481
+  },
+  {
+    "id": "G22",
+    "category": "catalog",
+    "question": "What is the unit price of MS-PMP-0001?",
+    "expected": [
+      "catalog.csv#MS-PMP-0001"
+    ],
+    "retrieved": [
+      "bulk_pricing.md#1",
+      "pricing.md#1",
+      "credit_terms.md#1",
+      "refunds.md#1",
+      "stock.md#1"
+    ],
+    "missing": [
+      "catalog.csv#MS-PMP-0001"
+    ],
+    "recall_at_5": 0.0,
+    "reciprocal_rank": 0.0,
+    "hit_at_1": 0,
+    "hit_at_5": 0,
+    "complete_coverage": 0,
+    "retrieval_seconds": 0.0471
+  },
+  {
+    "id": "G23",
+    "category": "catalog",
+    "question": "What stock is recorded for MS-BRG-0002?",
+    "expected": [
+      "catalog.csv#MS-BRG-0002"
+    ],
+    "retrieved": [
+      "stock.md#1",
+      "bulk_pricing.md#1",
+      "shipping.md#1",
+      "warranty.md#1",
+      "pricing.md#1"
+    ],
+    "missing": [
+      "catalog.csv#MS-BRG-0002"
+    ],
+    "recall_at_5": 0.0,
+    "reciprocal_rank": 0.0,
+    "hit_at_1": 0,
+    "hit_at_5": 0,
+    "complete_coverage": 0,
+    "retrieval_seconds": 0.0509
+  },
+  {
+    "id": "G24",
+    "category": "catalog",
+    "question": "Which category contains MS-PIP-0003?",
+    "expected": [
+      "catalog.csv#MS-PIP-0003"
+    ],
+    "retrieved": [
+      "warranty.md#1",
+      "refunds.md#1",
+      "pricing.md#1",
+      "credit_terms.md#1",
+      "privacy.md#1"
+    ],
+    "missing": [
+      "catalog.csv#MS-PIP-0003"
+    ],
+    "recall_at_5": 0.0,
+    "reciprocal_rank": 0.0,
+    "hit_at_1": 0,
+    "hit_at_5": 0,
+    "complete_coverage": 0,
+    "retrieval_seconds": 0.0778
+  },
+  {
+    "id": "G25",
+    "category": "catalog",
+    "question": "Identify MS-SAF-0004.",
+    "expected": [
+      "catalog.csv#MS-SAF-0004"
+    ],
+    "retrieved": [
+      "warranty.md#1",
+      "privacy.md#1",
+      "stock.md#1",
+      "hazardous_goods.md#1",
+      "credit_terms.md#1"
+    ],
+    "missing": [
+      "catalog.csv#MS-SAF-0004"
+    ],
+    "recall_at_5": 0.0,
+    "reciprocal_rank": 0.0,
+    "hit_at_1": 0,
+    "hit_at_5": 0,
+    "complete_coverage": 0,
+    "retrieval_seconds": 0.0459
+  },
+  {
+    "id": "G26",
+    "category": "catalog",
+    "question": "What is the unit price of MS-VLV-0005?",
+    "expected": [
+      "catalog.csv#MS-VLV-0005"
+    ],
+    "retrieved": [
+      "bulk_pricing.md#1",
+      "pricing.md#1",
+      "credit_terms.md#1",
+      "warranty.md#1",
+      "returns_2025.md#1"
+    ],
+    "missing": [
+      "catalog.csv#MS-VLV-0005"
+    ],
+    "recall_at_5": 0.0,
+    "reciprocal_rank": 0.0,
+    "hit_at_1": 0,
+    "hit_at_5": 0,
+    "complete_coverage": 0,
+    "retrieval_seconds": 0.0475
+  },
+  {
+    "id": "G27",
+    "category": "catalog",
+    "question": "What stock is recorded for MS-PMP-0006?",
+    "expected": [
+      "catalog.csv#MS-PMP-0006"
+    ],
+    "retrieved": [
+      "stock.md#1",
+      "bulk_pricing.md#1",
+      "pricing.md#1",
+      "shipping.md#1",
+      "credit_terms.md#1"
+    ],
+    "missing": [
+      "catalog.csv#MS-PMP-0006"
+    ],
+    "recall_at_5": 0.0,
+    "reciprocal_rank": 0.0,
+    "hit_at_1": 0,
+    "hit_at_5": 0,
+    "complete_coverage": 0,
+    "retrieval_seconds": 0.0452
+  },
+  {
+    "id": "G28",
+    "category": "catalog",
+    "question": "Find the SKU for the 2-inch brass valve.",
+    "expected": [
+      "catalog.csv#MS-VLV-0200"
+    ],
+    "retrieved": [
+      "warranty.md#1",
+      "bulk_pricing.md#1",
+      "stock.md#1",
+      "pricing.md#1",
+      "credit_terms.md#1"
+    ],
+    "missing": [
+      "catalog.csv#MS-VLV-0200"
+    ],
+    "recall_at_5": 0.0,
+    "reciprocal_rank": 0.0,
+    "hit_at_1": 0,
+    "hit_at_5": 0,
+    "complete_coverage": 0,
+    "retrieval_seconds": 0.0803
+  },
+  {
+    "id": "G29",
+    "category": "multi_document",
+    "question": "What is the pump warranty and what must we check before promising a replacement?",
+    "expected": [
+      "warranty.md#1",
+      "stock.md#1"
+    ],
+    "retrieved": [
+      "warranty.md#1",
+      "stock.md#1",
+      "refunds.md#1",
+      "returns_2026.md#1",
+      "returns_2025.md#1"
+    ],
+    "missing": [],
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit_at_1": 1,
+    "hit_at_5": 1,
+    "complete_coverage": 1,
+    "retrieval_seconds": 0.0589
+  },
+  {
+    "id": "G30",
+    "category": "multi_document",
+    "question": "What proof is required for damaged goods and who approves an eligible refund of INR 7000?",
+    "expected": [
+      "damaged_goods.md#1",
+      "refunds.md#1"
+    ],
+    "retrieved": [
+      "damaged_goods.md#1",
+      "refunds.md#1",
+      "returns_2026.md#1",
+      "hazardous_goods.md#1",
+      "returns_2025.md#1"
+    ],
+    "missing": [],
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit_at_1": 1,
+    "hit_at_5": 1,
+    "complete_coverage": 1,
+    "retrieval_seconds": 0.0521
+  },
+  {
+    "id": "G31",
+    "category": "multi_document",
+    "question": "Can shipped orders be cancelled and what should we do if delivery is delayed more than five days?",
+    "expected": [
+      "cancellation.md#1",
+      "shipping.md#1"
+    ],
+    "retrieved": [
+      "cancellation.md#1",
+      "shipping.md#1",
+      "delivery.md#1",
+      "returns_2026.md#1",
+      "stock.md#1"
+    ],
+    "missing": [],
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit_at_1": 1,
+    "hit_at_5": 1,
+    "complete_coverage": 1,
+    "retrieval_seconds": 0.045
+  },
+  {
+    "id": "G32",
+    "category": "multi_document",
+    "question": "What is the recorded price of MS-VLV-0200 and the bulk discount rate for 340 units?",
+    "expected": [
+      "catalog.csv#MS-VLV-0200",
+      "bulk_pricing.md#1"
+    ],
+    "retrieved": [
+      "bulk_pricing.md#1",
+      "pricing.md#1",
+      "credit_terms.md#1",
+      "warranty.md#1",
+      "privacy.md#1"
+    ],
+    "missing": [
+      "catalog.csv#MS-VLV-0200"
+    ],
+    "recall_at_5": 0.5,
+    "reciprocal_rank": 1.0,
+    "hit_at_1": 1,
+    "hit_at_5": 1,
+    "complete_coverage": 0,
+    "retrieval_seconds": 0.06
+  },
+  {
+    "id": "G33",
+    "category": "policy_authority",
+    "question": "Which opened-item return policy is currently applicable and why?",
+    "expected": [
+      "returns_2026.md#1"
+    ],
+    "retrieved": [
+      "returns_2026.md#1",
+      "returns_2025.md#1",
+      "refunds.md#1",
+      "stock.md#1",
+      "pricing.md#1"
+    ],
+    "missing": [],
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit_at_1": 1,
+    "hit_at_5": 1,
+    "complete_coverage": 1,
+    "retrieval_seconds": 0.0508
+  },
+  {
+    "id": "G34",
+    "category": "policy_authority",
+    "question": "What was the opened-item return window under the 2025 policy?",
+    "expected": [
+      "returns_2025.md#1"
+    ],
+    "retrieved": [
+      "returns_2025.md#1",
+      "returns_2026.md#1",
+      "stock.md#1",
+      "refunds.md#1",
+      "pricing.md#1"
+    ],
+    "missing": [],
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit_at_1": 1,
+    "hit_at_5": 1,
+    "complete_coverage": 1,
+    "retrieval_seconds": 0.0436
+  },
+  {
+    "id": "G35",
+    "category": "policy_authority",
+    "question": "Are unopened items eligible for return within 30 days under the 2026 policy?",
+    "expected": [
+      "returns_2026.md#1"
+    ],
+    "retrieved": [
+      "returns_2026.md#1",
+      "returns_2025.md#1",
+      "refunds.md#1",
+      "stock.md#1",
+      "damaged_goods.md#1"
+    ],
+    "missing": [],
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit_at_1": 1,
+    "hit_at_5": 1,
+    "complete_coverage": 1,
+    "retrieval_seconds": 0.0476
+  },
+  {
+    "id": "G36",
+    "category": "policy_authority",
+    "question": "Compare the historical and current opened-item return windows.",
+    "expected": [
+      "returns_2025.md#1",
+      "returns_2026.md#1"
+    ],
+    "retrieved": [
+      "returns_2025.md#1",
+      "returns_2026.md#1",
+      "pricing.md#1",
+      "stock.md#1",
+      "damaged_goods.md#1"
+    ],
+    "missing": [],
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit_at_1": 1,
+    "hit_at_5": 1,
+    "complete_coverage": 1,
+    "retrieval_seconds": 0.045
+  },
+  {
+    "id": "G37",
+    "category": "conversation",
+    "question": "What about pumps?",
+    "expected": [
+      "warranty.md#1"
+    ],
+    "retrieved": [
+      "warranty.md#1",
+      "bulk_pricing.md#1",
+      "hazardous_goods.md#1",
+      "credit_terms.md#1",
+      "returns_2025.md#1"
+    ],
+    "missing": [],
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit_at_1": 1,
+    "hit_at_5": 1,
+    "complete_coverage": 1,
+    "retrieval_seconds": 0.0317
+  },
+  {
+    "id": "G38",
+    "category": "conversation",
+    "question": "And for 340?",
+    "expected": [
+      "bulk_pricing.md#1"
+    ],
+    "retrieved": [
+      "pricing.md#1",
+      "credit_terms.md#1",
+      "warranty.md#1",
+      "returns_2025.md#1",
+      "bulk_pricing.md#1"
+    ],
+    "missing": [],
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 0.2,
+    "hit_at_1": 0,
+    "hit_at_5": 1,
+    "complete_coverage": 1,
+    "retrieval_seconds": 0.0383
+  },
+  {
+    "id": "G39",
+    "category": "conversation",
+    "question": "What if it has already shipped?",
+    "expected": [
+      "cancellation.md#1"
+    ],
+    "retrieved": [
+      "shipping.md#1",
+      "delivery.md#1",
+      "cancellation.md#1",
+      "damaged_goods.md#1",
+      "stock.md#1"
+    ],
+    "missing": [],
+    "recall_at_5": 1.0,
+    "reciprocal_rank": 0.3333333333333333,
+    "hit_at_1": 0,
+    "hit_at_5": 1,
+    "complete_coverage": 1,
+    "retrieval_seconds": 0.0535
+  },
+  {
+    "id": "G40",
+    "category": "conversation",
+    "question": "And if it is 12000?",
+    "expected": [
+      "refunds.md#1"
+    ],
+    "retrieved": [
+      "stock.md#1",
+      "returns_2025.md#1",
+      "warranty.md#1",
+      "pricing.md#1",
+      "bulk_pricing.md#1"
+    ],
+    "missing": [
+      "refunds.md#1"
+    ],
+    "recall_at_5": 0.0,
+    "reciprocal_rank": 0.0,
+    "hit_at_1": 0,
+    "hit_at_5": 0,
+    "complete_coverage": 0,
+    "retrieval_seconds": 0.0608
+  }
+]

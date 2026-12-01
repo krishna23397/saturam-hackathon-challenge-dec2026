@@ -1,0 +1,5 @@
+Relevant score: 9.036497116088867
+Unrelated score: -10.765190124511719
+Ranking validation: PASS
+Validation seconds: 12.114
+External LLM API calls: 0

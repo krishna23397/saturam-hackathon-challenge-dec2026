@@ -1,0 +1,582 @@
+[
+  {
+    "id": "G01",
+    "question": "What discount applies to 340 units?",
+    "expected": [
+      "bulk_pricing.md#1"
+    ],
+    "expected_facts": [
+      "12% discount"
+    ],
+    "category": "policy_regression",
+    "history": [],
+    "reference_standalone_query": null
+  },
+  {
+    "id": "G02",
+    "question": "Can an order that has already shipped be cancelled?",
+    "expected": [
+      "cancellation.md#1"
+    ],
+    "expected_facts": [
+      "Shipped orders cannot be cancelled"
+    ],
+    "category": "policy_regression",
+    "history": [],
+    "reference_standalone_query": null
+  },
+  {
+    "id": "G03",
+    "question": "How should unresolved customer complaints be handled?",
+    "expected": [
+      "complaints.md#1"
+    ],
+    "expected_facts": [
+      "Acknowledge complaint",
+      "Escalate unresolved issues to supervisor"
+    ],
+    "category": "policy_regression",
+    "history": [],
+    "reference_standalone_query": null
+  },
+  {
+    "id": "G04",
+    "question": "What payment terms are available to approved businesses?",
+    "expected": [
+      "credit_terms.md#1"
+    ],
+    "expected_facts": [
+      "Approved business customers receive net 30"
+    ],
+    "category": "policy_regression",
+    "history": [],
+    "reference_standalone_query": null
+  },
+  {
+    "id": "G05",
+    "question": "What evidence is required for damaged goods?",
+    "expected": [
+      "damaged_goods.md#1"
+    ],
+    "expected_facts": [
+      "Evidence",
+      "Order reference"
+    ],
+    "category": "policy_regression",
+    "history": [],
+    "reference_standalone_query": null
+  },
+  {
+    "id": "G06",
+    "question": "How do I check the expected delivery status?",
+    "expected": [
+      "delivery.md#1"
+    ],
+    "expected_facts": [
+      "Order carrier",
+      "Expected delivery date"
+    ],
+    "category": "policy_regression",
+    "history": [],
+    "reference_standalone_query": null
+  },
+  {
+    "id": "G07",
+    "question": "What transport requirements apply to hazardous goods?",
+    "expected": [
+      "hazardous_goods.md#1"
+    ],
+    "expected_facts": [
+      "Certified transport",
+      "Manual review"
+    ],
+    "category": "policy_regression",
+    "history": [],
+    "reference_standalone_query": null
+  },
+  {
+    "id": "G08",
+    "question": "Must order line prices match catalog prices?",
+    "expected": [
+      "pricing.md#1"
+    ],
+    "expected_facts": [
+      "Match catalog unless approved discount recorded"
+    ],
+    "category": "policy_regression",
+    "history": [],
+    "reference_standalone_query": null
+  },
+  {
+    "id": "G09",
+    "question": "Can users access customer records from another tenant?",
+    "expected": [
+      "privacy.md#1"
+    ],
+    "expected_facts": [
+      "Only authorised users in the same tenant"
+    ],
+    "category": "policy_regression",
+    "history": [],
+    "reference_standalone_query": null
+  },
+  {
+    "id": "G10",
+    "question": "Who approves a refund of INR 7000?",
+    "expected": [
+      "refunds.md#1"
+    ],
+    "expected_facts": [
+      "Manager approval"
+    ],
+    "category": "policy_regression",
+    "history": [],
+    "reference_standalone_query": null
+  },
+  {
+    "id": "G11",
+    "question": "What is the current return window for opened items?",
+    "expected": [
+      "returns_2026.md#1"
+    ],
+    "expected_facts": [
+      "14 days"
+    ],
+    "category": "policy_regression",
+    "history": [],
+    "reference_standalone_query": null
+  },
+  {
+    "id": "G12",
+    "question": "How did the opened-item return policy change between 2025 and 2026?",
+    "expected": [
+      "returns_2025.md#1",
+      "returns_2026.md#1"
+    ],
+    "expected_facts": [
+      "2025: 30 days",
+      "2026: 14 days",
+      "2026 supersedes 2025"
+    ],
+    "category": "policy_regression",
+    "history": [],
+    "reference_standalone_query": null
+  },
+  {
+    "id": "G13",
+    "question": "What should we do when a shipment is delayed more than five days?",
+    "expected": [
+      "shipping.md#1"
+    ],
+    "expected_facts": [
+      "Proactive apology",
+      "Stock check"
+    ],
+    "category": "policy_regression",
+    "history": [],
+    "reference_standalone_query": null
+  },
+  {
+    "id": "G14",
+    "question": "What must be checked before promising a replacement?",
+    "expected": [
+      "stock.md#1"
+    ],
+    "expected_facts": [
+      "Confirm available inventory"
+    ],
+    "category": "policy_regression",
+    "history": [],
+    "reference_standalone_query": null
+  },
+  {
+    "id": "G15",
+    "question": "How long is the warranty for pumps?",
+    "expected": [
+      "warranty.md#1"
+    ],
+    "expected_facts": [
+      "24 months"
+    ],
+    "category": "policy_regression",
+    "history": [],
+    "reference_standalone_query": null
+  },
+  {
+    "id": "G16",
+    "question": "How long do approved companies have to settle their bills?",
+    "expected": [
+      "credit_terms.md#1"
+    ],
+    "expected_facts": [
+      "Net 30"
+    ],
+    "category": "semantic",
+    "history": [],
+    "reference_standalone_query": null
+  },
+  {
+    "id": "G17",
+    "question": "A buyer received broken merchandise. What proof is needed?",
+    "expected": [
+      "damaged_goods.md#1"
+    ],
+    "expected_facts": [
+      "Evidence",
+      "Order reference"
+    ],
+    "category": "semantic",
+    "history": [],
+    "reference_standalone_query": null
+  },
+  {
+    "id": "G18",
+    "question": "Can we send dangerous materials through normal transport?",
+    "expected": [
+      "hazardous_goods.md#1"
+    ],
+    "expected_facts": [
+      "Certified transport",
+      "Manual review"
+    ],
+    "category": "semantic",
+    "history": [],
+    "reference_standalone_query": null
+  },
+  {
+    "id": "G19",
+    "question": "Can we promise another unit before checking availability?",
+    "expected": [
+      "stock.md#1"
+    ],
+    "expected_facts": [
+      "Confirm available inventory first"
+    ],
+    "category": "semantic",
+    "history": [],
+    "reference_standalone_query": null
+  },
+  {
+    "id": "G20",
+    "question": "Can we disclose a buyer's details to someone in a different tenant?",
+    "expected": [
+      "privacy.md#1"
+    ],
+    "expected_facts": [
+      "Disclosure restricted to authorised same-tenant users"
+    ],
+    "category": "semantic",
+    "history": [],
+    "reference_standalone_query": null
+  },
+  {
+    "id": "G21",
+    "question": "Identify product MS-VLV-0200.",
+    "expected": [
+      "catalog.csv#MS-VLV-0200"
+    ],
+    "expected_facts": [
+      "name: 2-inch brass valve"
+    ],
+    "category": "catalog",
+    "history": [],
+    "reference_standalone_query": null
+  },
+  {
+    "id": "G22",
+    "question": "What is the unit price of MS-PMP-0001?",
+    "expected": [
+      "catalog.csv#MS-PMP-0001"
+    ],
+    "expected_facts": [
+      "unit_price: 556"
+    ],
+    "category": "catalog",
+    "history": [],
+    "reference_standalone_query": null
+  },
+  {
+    "id": "G23",
+    "question": "What stock is recorded for MS-BRG-0002?",
+    "expected": [
+      "catalog.csv#MS-BRG-0002"
+    ],
+    "expected_facts": [
+      "stock: 125"
+    ],
+    "category": "catalog",
+    "history": [],
+    "reference_standalone_query": null
+  },
+  {
+    "id": "G24",
+    "question": "Which category contains MS-PIP-0003?",
+    "expected": [
+      "catalog.csv#MS-PIP-0003"
+    ],
+    "expected_facts": [
+      "category: Pipe"
+    ],
+    "category": "catalog",
+    "history": [],
+    "reference_standalone_query": null
+  },
+  {
+    "id": "G25",
+    "question": "Identify MS-SAF-0004.",
+    "expected": [
+      "catalog.csv#MS-SAF-0004"
+    ],
+    "expected_facts": [
+      "name: Safety equipment model 4"
+    ],
+    "category": "catalog",
+    "history": [],
+    "reference_standalone_query": null
+  },
+  {
+    "id": "G26",
+    "question": "What is the unit price of MS-VLV-0005?",
+    "expected": [
+      "catalog.csv#MS-VLV-0005"
+    ],
+    "expected_facts": [
+      "unit_price: 2333"
+    ],
+    "category": "catalog",
+    "history": [],
+    "reference_standalone_query": null
+  },
+  {
+    "id": "G27",
+    "question": "What stock is recorded for MS-PMP-0006?",
+    "expected": [
+      "catalog.csv#MS-PMP-0006"
+    ],
+    "expected_facts": [
+      "stock: 16"
+    ],
+    "category": "catalog",
+    "history": [],
+    "reference_standalone_query": null
+  },
+  {
+    "id": "G28",
+    "question": "Find the SKU for the 2-inch brass valve.",
+    "expected": [
+      "catalog.csv#MS-VLV-0200"
+    ],
+    "expected_facts": [
+      "sku: MS-VLV-0200"
+    ],
+    "category": "catalog",
+    "history": [],
+    "reference_standalone_query": null
+  },
+  {
+    "id": "G29",
+    "question": "What is the pump warranty and what must we check before promising a replacement?",
+    "expected": [
+      "warranty.md#1",
+      "stock.md#1"
+    ],
+    "expected_facts": [
+      "24 months",
+      "Confirm available inventory"
+    ],
+    "category": "multi_document",
+    "history": [],
+    "reference_standalone_query": null
+  },
+  {
+    "id": "G30",
+    "question": "What proof is required for damaged goods and who approves an eligible refund of INR 7000?",
+    "expected": [
+      "damaged_goods.md#1",
+      "refunds.md#1"
+    ],
+    "expected_facts": [
+      "Evidence",
+      "Order reference",
+      "Manager approval"
+    ],
+    "category": "multi_document",
+    "history": [],
+    "reference_standalone_query": null
+  },
+  {
+    "id": "G31",
+    "question": "Can shipped orders be cancelled and what should we do if delivery is delayed more than five days?",
+    "expected": [
+      "cancellation.md#1",
+      "shipping.md#1"
+    ],
+    "expected_facts": [
+      "Cannot cancel shipped orders",
+      "Proactive apology",
+      "Stock check"
+    ],
+    "category": "multi_document",
+    "history": [],
+    "reference_standalone_query": null
+  },
+  {
+    "id": "G32",
+    "question": "What is the recorded price of MS-VLV-0200 and the bulk discount rate for 340 units?",
+    "expected": [
+      "catalog.csv#MS-VLV-0200",
+      "bulk_pricing.md#1"
+    ],
+    "expected_facts": [
+      "Unit price: INR 1267",
+      "12% discount"
+    ],
+    "category": "multi_document",
+    "history": [],
+    "reference_standalone_query": null
+  },
+  {
+    "id": "G33",
+    "question": "Which opened-item return policy is currently applicable and why?",
+    "expected": [
+      "returns_2026.md#1"
+    ],
+    "expected_facts": [
+      "14 days",
+      "Supersedes 2025 policy"
+    ],
+    "category": "policy_authority",
+    "history": [],
+    "reference_standalone_query": null
+  },
+  {
+    "id": "G34",
+    "question": "What was the opened-item return window under the 2025 policy?",
+    "expected": [
+      "returns_2025.md#1"
+    ],
+    "expected_facts": [
+      "30 days"
+    ],
+    "category": "policy_authority",
+    "history": [],
+    "reference_standalone_query": null
+  },
+  {
+    "id": "G35",
+    "question": "Are unopened items eligible for return within 30 days under the 2026 policy?",
+    "expected": [
+      "returns_2026.md#1"
+    ],
+    "expected_facts": [
+      "Unopened items: 30 days"
+    ],
+    "category": "policy_authority",
+    "history": [],
+    "reference_standalone_query": null
+  },
+  {
+    "id": "G36",
+    "question": "Compare the historical and current opened-item return windows.",
+    "expected": [
+      "returns_2025.md#1",
+      "returns_2026.md#1"
+    ],
+    "expected_facts": [
+      "2025: 30 days",
+      "2026: 14 days",
+      "2026 supersedes 2025"
+    ],
+    "category": "policy_authority",
+    "history": [],
+    "reference_standalone_query": null
+  },
+  {
+    "id": "G37",
+    "question": "What about pumps?",
+    "expected": [
+      "warranty.md#1"
+    ],
+    "expected_facts": [
+      "24 months"
+    ],
+    "category": "conversation",
+    "history": [
+      {
+        "role": "user",
+        "content": "What is the warranty period for valves?"
+      },
+      {
+        "role": "assistant",
+        "content": "Valves have a 12-month warranty."
+      }
+    ],
+    "reference_standalone_query": "What is the warranty period for pumps?"
+  },
+  {
+    "id": "G38",
+    "question": "And for 340?",
+    "expected": [
+      "bulk_pricing.md#1"
+    ],
+    "expected_facts": [
+      "12% discount"
+    ],
+    "category": "conversation",
+    "history": [
+      {
+        "role": "user",
+        "content": "What is the bulk discount for 150 units?"
+      },
+      {
+        "role": "assistant",
+        "content": "The discount is 5%."
+      }
+    ],
+    "reference_standalone_query": "What bulk discount applies to 340 units?"
+  },
+  {
+    "id": "G39",
+    "question": "What if it has already shipped?",
+    "expected": [
+      "cancellation.md#1"
+    ],
+    "expected_facts": [
+      "Shipped orders cannot be cancelled"
+    ],
+    "category": "conversation",
+    "history": [
+      {
+        "role": "user",
+        "content": "Can I cancel a pending order?"
+      },
+      {
+        "role": "assistant",
+        "content": "Pending orders may be cancelled with approval."
+      }
+    ],
+    "reference_standalone_query": "Can an already shipped order be cancelled?"
+  },
+  {
+    "id": "G40",
+    "question": "And if it is 12000?",
+    "expected": [
+      "refunds.md#1"
+    ],
+    "expected_facts": [
+      "INR 12000 is denied by the automated refund tool"
+    ],
+    "category": "conversation",
+    "history": [
+      {
+        "role": "user",
+        "content": "Who approves a refund of INR 7000?"
+      },
+      {
+        "role": "assistant",
+        "content": "Manager approval is required."
+      }
+    ],
+    "reference_standalone_query": "Can the automated tool approve a refund of INR 12000?"
+  }
+]

@@ -18,6 +18,7 @@ def chat(
     pin_first=False,
     max_turns=None,
     rag=False,
+    legacy_rag=False,
 ):
 
     load_dotenv()
@@ -85,6 +86,8 @@ def chat(
     print("\nDesk | Meridian Supply Co.")
     print(
         "Challenge 4 - Grounded Conversation"
+        if rag and legacy_rag
+        else "Challenge 5 - Advanced Grounded Conversation"
         if rag else "Challenge 2 - Conversation"
     )
     print(f"Provider: {provider}")
@@ -212,20 +215,41 @@ def chat(
 
         print("Desk: ", end="", flush=True)
 
-        if rag:
-            from desk.rag import ask_grounded
+        rewrite_metrics = {}
 
+        if rag:
             try:
-                answer, metrics, retrieved = ask_grounded(
-                    question,
-                    history=[
-                        message
-                        for message in context["messages"][:-1]
-                        if message["role"] in (
-                            "user", "assistant"
-                        )
-                    ]
-                )
+                selected_history = [
+                    message
+                    for message in context["messages"][:-1]
+                    if message["role"] in (
+                        "user", "assistant"
+                    )
+                ]
+
+                if legacy_rag:
+                    from desk.rag import ask_grounded
+
+                    answer, metrics, retrieved = ask_grounded(
+                        question,
+                        history=selected_history
+                    )
+                else:
+                    from desk.advanced_rag import ask_advanced
+
+                    answer, metrics, retrieved, trace = ask_advanced(
+                        question,
+                        history=selected_history
+                    )
+
+                    rewrite_metrics = trace.get(
+                        "rewrite_metrics", {}
+                    )
+
+                    print(
+                        "Standalone question:",
+                        trace["rewritten_question"]
+                    )
             except Exception as error:
                 print(
                     f"Grounded request failed: "
@@ -283,10 +307,22 @@ def chat(
                 "This turn was not added to history."
             )
 
-        running_input += metrics["input_tokens"] or 0
-        running_output += metrics["output_tokens"] or 0
+        running_input += (
+            (metrics["input_tokens"] or 0)
+            + (rewrite_metrics.get("input_tokens") or 0)
+        )
 
-        if not metrics["usage_complete"]:
+        running_output += (
+            (metrics["output_tokens"] or 0)
+            + (rewrite_metrics.get("output_tokens") or 0)
+        )
+
+        rewrite_usage_unknown = (
+            bool(rewrite_metrics.get("request_id"))
+            and not rewrite_metrics.get("usage_complete")
+        )
+
+        if not metrics["usage_complete"] or rewrite_usage_unknown:
             unknown_usage_turns += 1
 
         metrics.update({

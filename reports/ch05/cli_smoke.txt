@@ -1,0 +1,100 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  47%|████▋     | 93/199 [00:00<00:00, 917.14it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1028.21it/s]
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights:  66%|██████▌   | 69/105 [00:00<00:00, 683.32it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 967.69it/s]
+
+--- RETRIEVED EVIDENCE ---
+Rank 1: [returns_2026.md#1]
+Similarity: 0.7453188896179199
+Document: Returns 2026
+Section: Returns 2026
+Effective date: 2026-01-01
+
+Opened items may be returned within 14 days. This supersedes the 2025 returns policy. Unopened items may be returned within 30 days.
+RRF score: 0.03278688524590164
+Rerank score: 2.7581779956817627
+Rank 2: [refunds.md#1]
+Similarity: 0.6510890126228333
+Document: Refunds
+Section: Refunds
+Effective date: 2026-01-01
+
+Eligible refunds up to INR 5,000 may be auto-approved. Above INR 5,000 requires manager approval. Above INR 10,000 is denied by the automated tool. Refunds must go to the original customer.
+RRF score: 0.03200204813108039
+Rerank score: -10.608185768127441
+Rank 3: [stock.md#1]
+Similarity: 0.6292919516563416
+Document: Stock
+Section: Stock
+Effective date: 2026-01-01
+
+Confirm available inventory before promising a replacement.
+RRF score: 0.015625
+Rerank score: -10.932405471801758
+Rank 4: [shipping.md#1]
+Similarity: None
+Document: Shipping
+Section: Shipping
+Effective date: 2026-01-01
+
+Orders delayed more than 5 days require a proactive apology and stock check. Standard delivery is 5 days.
+RRF score: 0.014925373134328358
+Rerank score: -11.111428260803223
+Rank 5: [pricing.md#1]
+Similarity: 0.5761381387710571
+Document: Pricing
+Section: Pricing
+Effective date: 2026-01-01
+
+Order line prices must match the catalog unless an approved discount is recorded.
+RRF score: 0.031024531024531024
+Rerank score: -11.231109619140625
+\n--- RETRIEVAL DECISIONS ---
+{
+  "configuration": "A7-alt",
+  "as_of": "2026-12-01",
+  "reranking_applied": true,
+  "authority_decisions": [
+    {
+      "family": "returns",
+      "original": "returns_2025.md#1",
+      "selected": "returns_2026.md#1",
+      "reason": "explicit_supersession"
+    }
+  ],
+  "coverage_decisions": [],
+  "rewritten_question": "What is the current return window for opened products?"
+}
+
+Desk | Meridian Supply Co.
+========================================
+Opened products may be returned within 14 days under the policy effective January 1, 2026, which supersedes the 2025 returns policy. [returns_2026.md#1]
+
+--- DESK ENGINEERING METRICS ---
+request_id: 3ef74ea9-bb10-4a9b-a296-32539aaafff3
+challenge: ch05
+provider: azure
+model: gpt-6.2-sol
+input_tokens: 786
+output_tokens: 44
+total_tokens: 830
+estimated_cost_usd: Unknown - pricing or usage unavailable
+latency_seconds: 4.729
+attempts: 1
+status: success
+error_type: Unknown
+stop_reason: completed
+simulated: False
+usage_complete: True
+purpose: answer_generation
+prompt_version: ch05-grounded-v1.0
+evaluation_id: Unknown
+retrieval_seconds: 0.7082
+rewrite_status: skipped
+rewrite_seconds: 0.0
+retrieved_chunks: 5
+retrieved_citations: ['returns_2026.md#1', 'refunds.md#1', 'stock.md#1', 'shipping.md#1', 'pricing.md#1']
+retrieved_context_tokens: 202
+citation_validation: pass
+citation_count: 1
+abstained: False
+answer_status: answered
+end_to_end_seconds: 12.0037

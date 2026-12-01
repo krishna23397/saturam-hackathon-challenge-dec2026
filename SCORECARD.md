@@ -389,3 +389,45 @@ Final measured usage:
 - Output tokens: 517
 - Total tokens: 5058
 - Monetary cost: Unknown
+
+<!-- CH05-PRODUCT-INCREMENT -->
+## CH05 — Advanced RAG Scorecard
+
+| Acceptance criterion | Result |
+|---|---|
+| Structure-aware chunking | Implemented |
+| Hybrid retrieval | Implemented |
+| Cross-encoder reranking | Implemented |
+| Query rewriting | Implemented |
+| Policy effective-date governance | Implemented |
+| Golden evaluation dataset | 40 questions |
+| Retrieval configurations | 10 evaluated |
+| Recall@5 >= 85% | 100% |
+| Exact SKU retrieval | Catalog benchmark passed |
+| Complete evidence coverage | 40/40 |
+| Full answer evaluation | 38/40 |
+| Targeted evaluator regression | 8/8 |
+| Mandatory Break-it scenarios | 3 executed |
+| Database integrity | Unchanged |
+| Regression suite | 96/96 |
+| KPI charts | 9 generated |
+| Recorded token visibility | 124/124 |
+
+### Quality Interpretation
+
+Original answer benchmark remains 95%.
+
+Targeted evaluator regression does not replace
+the original full benchmark.
+
+The benchmark is source-derived and informed
+architecture optimisation.
+
+Independent production generalisation has
+not been established.
+
+Assistant-led evidence review: 40/40 answers reviewed.
+Visual verification: all nine charts accepted.
+Final release verification: pending Git push.
+
+[Supporting KPIs](reports/CH05_KPI_SUMMARY.json)

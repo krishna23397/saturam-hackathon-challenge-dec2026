@@ -1,0 +1,214 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  23%|██▎       | 45/199 [00:00<00:00, 449.39it/s]Loading weights:  45%|████▌     | 90/199 [00:00<00:00, 444.73it/s]Loading weights:  69%|██████▉   | 137/199 [00:00<00:00, 448.94it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 637.55it/s]
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 39/105 [00:00<00:00, 362.90it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 767.45it/s]
+[01/40] G01 | policy_regression | PASS
+[02/40] G02 | policy_regression | PASS
+[03/40] G03 | policy_regression | PASS
+[04/40] G04 | policy_regression | PASS
+[05/40] G05 | policy_regression | PASS
+[06/40] G06 | policy_regression | PASS
+[07/40] G07 | policy_regression | PASS
+[08/40] G08 | policy_regression | PASS
+[09/40] G09 | policy_regression | PASS
+[10/40] G10 | policy_regression | PASS
+[11/40] G11 | policy_regression | PASS
+[12/40] G12 | policy_regression | PASS
+[13/40] G13 | policy_regression | PASS
+[14/40] G14 | policy_regression | PASS
+[15/40] G15 | policy_regression | PASS
+[16/40] G16 | semantic | PASS
+[17/40] G17 | semantic | PASS
+[18/40] G18 | semantic | PASS
+[19/40] G19 | semantic | PASS
+[20/40] G20 | semantic | PASS
+[21/40] G21 | catalog | PASS
+[22/40] G22 | catalog | PASS
+[23/40] G23 | catalog | PASS
+[24/40] G24 | catalog | PASS
+[25/40] G25 | catalog | PASS
+[26/40] G26 | catalog | PASS
+[27/40] G27 | catalog | PASS
+[28/40] G28 | catalog | PASS
+[29/40] G29 | multi_document | PASS
+[30/40] G30 | multi_document | PASS
+[31/40] G31 | multi_document | PASS
+[32/40] G32 | multi_document | PASS
+[33/40] G33 | policy_authority | FAIL
+  Answer: As of December 1, 2026, opened items may be returned within 14 days. The 2026 returns policy applies because it took effect on January 1, 2026, and explicitly superseded the 2025 policy. [returns_2026.md#1]
+  Judge: {"faithful": false, "complete": true, "business_correct": true, "appropriate_abstention": true, "unsupported_claims": ["December 1, 2026 is the relevant as-of date for the answer."], "missing_facts": [], "reasoning": "The cited policy confirms the 14-day return window for opened items, its January 1, 2026 effective date, and that it superseded the 2025 policy. These facts answer the question without requiring abstention, but the evidence does not establish December 1, 2026 as the relevant as-of date."}
+[34/40] G34 | policy_authority | PASS
+[35/40] G35 | policy_authority | PASS
+[36/40] G36 | policy_authority | FAIL
+  Answer: - **Historical (effective January 1, 2025):** Opened items could be returned within 30 days. [returns_2025.md#1]
+- **Current (as of December 1, 2026):** Opened items may be returned within 14 days. The policy effective January 1, 2026 superseded the 2025 policy, shortening the window by 16 days (30 − 14). [returns_2025.md#1] [returns_2026.md#1]
+  Judge: {"faithful": false, "complete": true, "business_correct": true, "appropriate_abstention": true, "unsupported_claims": ["The cited evidence does not establish December 1, 2026 as the date on which the current policy was verified."], "missing_facts": [], "reasoning": "The cited policies support the 30-day window in 2025 and the 14-day window under the policy effective January 1, 2026, which superseded the 2025 policy. The reduction is correctly calculated as 16 days. No abstention was needed for the requested comparison, but the specific December 1 as-of date is not established by the evidence."}
+[37/40] G37 | conversation | PASS
+[38/40] G38 | conversation | PASS
+[39/40] G39 | conversation | PASS
+[40/40] G40 | conversation | PASS
+
+=== ANSWER QUALITY SUMMARY ===
+{
+  "questions_evaluated": 40,
+  "citation_pass_rate": 1.0,
+  "judge_valid_rate": 1.0,
+  "overall_quality_pass_rate": 0.95,
+  "overall_quality_pass_count": 38,
+  "generation_tokens": 33422,
+  "judge_tokens": 44394,
+  "total_known_tokens": 77816,
+  "logical_requests": 80,
+  "provider_attempts": 80,
+  "usage_complete_requests": 80,
+  "average_retrieval_seconds": 0.3778,
+  "average_generation_seconds": 2.5937,
+  "average_end_to_end_seconds": 3.1677,
+  "average_judge_seconds": 2.8749,
+  "faithful_rate": 0.95,
+  "complete_rate": 1.0,
+  "business_correct_rate": 1.0,
+  "appropriate_abstention_rate": 1.0,
+  "estimated_cost_usd": null,
+  "dataset_sha256": "b4d52e6cd103b6ac6954f565e5e513162e20d48b98a94a91fe627e7dd08debe5",
+  "benchmark_complete": true,
+  "wall_clock_seconds": 241.9053,
+  "retrieval_configuration": "A7-alt",
+  "cached_query_rewrites": true,
+  "by_category": {
+    "policy_regression": {
+      "questions_evaluated": 15,
+      "citation_pass_rate": 1.0,
+      "judge_valid_rate": 1.0,
+      "overall_quality_pass_rate": 1.0,
+      "overall_quality_pass_count": 15,
+      "generation_tokens": 12157,
+      "judge_tokens": 16061,
+      "total_known_tokens": 28218,
+      "logical_requests": 30,
+      "provider_attempts": 30,
+      "usage_complete_requests": 30,
+      "average_retrieval_seconds": 0.4856,
+      "average_generation_seconds": 2.6799,
+      "average_end_to_end_seconds": 3.6828,
+      "average_judge_seconds": 2.5905,
+      "faithful_rate": 1.0,
+      "complete_rate": 1.0,
+      "business_correct_rate": 1.0,
+      "appropriate_abstention_rate": 1.0,
+      "estimated_cost_usd": null
+    },
+    "semantic": {
+      "questions_evaluated": 5,
+      "citation_pass_rate": 1.0,
+      "judge_valid_rate": 1.0,
+      "overall_quality_pass_rate": 1.0,
+      "overall_quality_pass_count": 5,
+      "generation_tokens": 4079,
+      "judge_tokens": 5343,
+      "total_known_tokens": 9422,
+      "logical_requests": 10,
+      "provider_attempts": 10,
+      "usage_complete_requests": 10,
+      "average_retrieval_seconds": 0.5576,
+      "average_generation_seconds": 2.4678,
+      "average_end_to_end_seconds": 3.0285,
+      "average_judge_seconds": 2.7316,
+      "faithful_rate": 1.0,
+      "complete_rate": 1.0,
+      "business_correct_rate": 1.0,
+      "appropriate_abstention_rate": 1.0,
+      "estimated_cost_usd": null
+    },
+    "catalog": {
+      "questions_evaluated": 8,
+      "citation_pass_rate": 1.0,
+      "judge_valid_rate": 1.0,
+      "overall_quality_pass_rate": 1.0,
+      "overall_quality_pass_count": 8,
+      "generation_tokens": 6970,
+      "judge_tokens": 9217,
+      "total_known_tokens": 16187,
+      "logical_requests": 16,
+      "provider_attempts": 16,
+      "usage_complete_requests": 16,
+      "average_retrieval_seconds": 0.1219,
+      "average_generation_seconds": 2.1464,
+      "average_end_to_end_seconds": 2.2722,
+      "average_judge_seconds": 3.0526,
+      "faithful_rate": 1.0,
+      "complete_rate": 1.0,
+      "business_correct_rate": 1.0,
+      "appropriate_abstention_rate": 1.0,
+      "estimated_cost_usd": null
+    },
+    "multi_document": {
+      "questions_evaluated": 4,
+      "citation_pass_rate": 1.0,
+      "judge_valid_rate": 1.0,
+      "overall_quality_pass_rate": 1.0,
+      "overall_quality_pass_count": 4,
+      "generation_tokens": 3523,
+      "judge_tokens": 4619,
+      "total_known_tokens": 8142,
+      "logical_requests": 8,
+      "provider_attempts": 8,
+      "usage_complete_requests": 8,
+      "average_retrieval_seconds": 0.0711,
+      "average_generation_seconds": 3.328,
+      "average_end_to_end_seconds": 3.4024,
+      "average_judge_seconds": 2.5415,
+      "faithful_rate": 1.0,
+      "complete_rate": 1.0,
+      "business_correct_rate": 1.0,
+      "appropriate_abstention_rate": 1.0,
+      "estimated_cost_usd": null
+    },
+    "policy_authority": {
+      "questions_evaluated": 4,
+      "citation_pass_rate": 1.0,
+      "judge_valid_rate": 1.0,
+      "overall_quality_pass_rate": 0.5,
+      "overall_quality_pass_count": 2,
+      "generation_tokens": 3396,
+      "judge_tokens": 4728,
+      "total_known_tokens": 8124,
+      "logical_requests": 8,
+      "provider_attempts": 8,
+      "usage_complete_requests": 8,
+      "average_retrieval_seconds": 0.2849,
+      "average_generation_seconds": 2.57,
+      "average_end_to_end_seconds": 2.8571,
+      "average_judge_seconds": 3.878,
+      "faithful_rate": 0.5,
+      "complete_rate": 1.0,
+      "business_correct_rate": 1.0,
+      "appropriate_abstention_rate": 1.0,
+      "estimated_cost_usd": null
+    },
+    "conversation": {
+      "questions_evaluated": 4,
+      "citation_pass_rate": 1.0,
+      "judge_valid_rate": 1.0,
+      "overall_quality_pass_rate": 1.0,
+      "overall_quality_pass_count": 4,
+      "generation_tokens": 3297,
+      "judge_tokens": 4426,
+      "total_known_tokens": 7723,
+      "logical_requests": 8,
+      "provider_attempts": 8,
+      "usage_complete_requests": 8,
+      "average_retrieval_seconds": 0.6598,
+      "average_generation_seconds": 2.6122,
+      "average_end_to_end_seconds": 3.2763,
+      "average_judge_seconds": 3.0955,
+      "faithful_rate": 1.0,
+      "complete_rate": 1.0,
+      "business_correct_rate": 1.0,
+      "appropriate_abstention_rate": 1.0,
+      "estimated_cost_usd": null
+    }
+  },
+  "failed_cases": [
+    "G33",
+    "G36"
+  ]
+}

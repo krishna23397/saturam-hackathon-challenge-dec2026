@@ -1,0 +1,75 @@
+{
+  "configuration": "A5-alt",
+  "questions": 40,
+  "recall_at_5": 1.0,
+  "mrr_at_5": 0.9625,
+  "hit_at_1": 0.925,
+  "complete_coverage": 40,
+  "average_retrieval_seconds": 0.0473,
+  "average_rewrite_seconds": 0.2462,
+  "average_combined_seconds": 0.2935,
+  "categories": {
+    "policy_regression": {
+      "questions": 15,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "hit_at_1": 1,
+      "complete_coverage": 15,
+      "average_retrieval_seconds": 0.0455,
+      "average_rewrite_seconds": 0.0,
+      "average_combined_seconds": 0.0455
+    },
+    "semantic": {
+      "questions": 5,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.8,
+      "hit_at_1": 0.6,
+      "complete_coverage": 5,
+      "average_retrieval_seconds": 0.0468,
+      "average_rewrite_seconds": 0.0,
+      "average_combined_seconds": 0.0468
+    },
+    "catalog": {
+      "questions": 8,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "hit_at_1": 1,
+      "complete_coverage": 8,
+      "average_retrieval_seconds": 0.0485,
+      "average_rewrite_seconds": 0.0,
+      "average_combined_seconds": 0.0485
+    },
+    "multi_document": {
+      "questions": 4,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "hit_at_1": 1,
+      "complete_coverage": 4,
+      "average_retrieval_seconds": 0.0522,
+      "average_rewrite_seconds": 0.0,
+      "average_combined_seconds": 0.0522
+    },
+    "policy_authority": {
+      "questions": 4,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.875,
+      "hit_at_1": 0.75,
+      "complete_coverage": 4,
+      "average_retrieval_seconds": 0.0463,
+      "average_rewrite_seconds": 0.0,
+      "average_combined_seconds": 0.0463
+    },
+    "conversation": {
+      "questions": 4,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "hit_at_1": 1,
+      "complete_coverage": 4,
+      "average_retrieval_seconds": 0.0486,
+      "average_rewrite_seconds": 2.4619,
+      "average_combined_seconds": 2.5104
+    }
+  },
+  "new_external_llm_api_calls": 0,
+  "rewrite_source": "Cached actual model outputs"
+}

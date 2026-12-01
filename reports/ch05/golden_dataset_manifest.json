@@ -1,0 +1,33 @@
+{
+  "questions": 40,
+  "categories": {
+    "policy_regression": 15,
+    "semantic": 5,
+    "catalog": 8,
+    "multi_document": 4,
+    "policy_authority": 4,
+    "conversation": 4
+  },
+  "dataset_sha256": "b4d52e6cd103b6ac6954f565e5e513162e20d48b98a94a91fe627e7dd08debe5",
+  "source_hashes": {
+    "data/policies/bulk_pricing.md": "29d356b8d470e44e8a512234d4cbc9151fe88c40f372c9e51539018a09063ae0",
+    "data/policies/cancellation.md": "a098753f578f3ea7a5c8ea1a2903dd9d3a253ccf8eafec027d8033f86df26581",
+    "data/policies/complaints.md": "0cb24312c56b87be27277e08c7cb89158d40ebe8f1793c4163b819d804e8d17c",
+    "data/policies/credit_terms.md": "2a038804bfdcecffd85fd5dee12d7bc0623847db47418fe950da3b6e61e3793e",
+    "data/policies/damaged_goods.md": "56b290610e34e6c5fa5a57fc29a76e7dd078b6d13a63fa03fd593857c0d488e9",
+    "data/policies/delivery.md": "fba66417a7c3c4052e4c77683502367d306459c7b597e3f78da2d8eba2ff87b8",
+    "data/policies/hazardous_goods.md": "d53d056c6f3f7f375c4aa0ea31df6f93307b7a49827990f1cda2fcd44638ece1",
+    "data/policies/pricing.md": "340cd21ee31df1d4178455e4e386104a163b432753e21b48a8f549dd7dfcadf1",
+    "data/policies/privacy.md": "94b6aa5eca27e9bd06c089fed74c11f276c09fbbc39656cacfd55ed0116dc134",
+    "data/policies/refunds.md": "ef34565b0155bdb075f5325326e0e6e60ecbba8e0d9783c03ea3aa3e6bab0290",
+    "data/policies/returns_2025.md": "d56a75a1f1207244b3eb1f0c2d69b6c8ac46d34befce8a9bfa469bcd01155153",
+    "data/policies/returns_2026.md": "c6bfb560739828dc9fb49bf28d22d64d8b32d7fb881c817170287863a997ffa5",
+    "data/policies/shipping.md": "0e2d978962627d33d8d249d2bd27abef94adacec99e5addd6baef0148028f06a",
+    "data/policies/stock.md": "1c578c3159f768970b9b6c3b91b31287a3c8542c21b52ff0cdc98d1ff052bd9b",
+    "data/policies/warranty.md": "a0667e02d4a9dc07aec4693066c3912cd72978648d58ed2ba5e8ce7342680558",
+    "data/catalog.csv": "8b08034cef38efe3d1b89fd6bf60f41f29c58348c4f6bb32019c6bd07cb7c4da"
+  },
+  "label_origin": "Source-derived benchmark",
+  "independent_human_validation": false,
+  "external_llm_api_calls": 0
+}

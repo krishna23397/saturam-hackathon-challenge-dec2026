@@ -1,0 +1,70 @@
+{
+  "configuration": "A2",
+  "description": "Add catalog coverage",
+  "questions": 40,
+  "recall_at_5": 0.9,
+  "mrr_at_5": 0.9,
+  "hit_at_1": 0.875,
+  "hit_at_5": 0.925,
+  "complete_coverage": 35,
+  "average_retrieval_seconds": 0.0427,
+  "indexed_chunks": 215,
+  "index_build_seconds": 7.0371,
+  "categories": {
+    "policy_regression": {
+      "questions": 15,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "hit_at_1": 1,
+      "hit_at_5": 1,
+      "complete_coverage": 15,
+      "average_retrieval_seconds": 0.0422
+    },
+    "semantic": {
+      "questions": 5,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "hit_at_1": 1,
+      "hit_at_5": 1,
+      "complete_coverage": 5,
+      "average_retrieval_seconds": 0.0434
+    },
+    "catalog": {
+      "questions": 8,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "hit_at_1": 1,
+      "hit_at_5": 1,
+      "complete_coverage": 8,
+      "average_retrieval_seconds": 0.0446
+    },
+    "multi_document": {
+      "questions": 4,
+      "recall_at_5": 0.75,
+      "mrr_at_5": 1.0,
+      "hit_at_1": 1,
+      "hit_at_5": 1,
+      "complete_coverage": 2,
+      "average_retrieval_seconds": 0.0478
+    },
+    "policy_authority": {
+      "questions": 4,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.875,
+      "hit_at_1": 0.75,
+      "hit_at_5": 1,
+      "complete_coverage": 4,
+      "average_retrieval_seconds": 0.0437
+    },
+    "conversation": {
+      "questions": 4,
+      "recall_at_5": 0.25,
+      "mrr_at_5": 0.125,
+      "hit_at_1": 0,
+      "hit_at_5": 0.25,
+      "complete_coverage": 1,
+      "average_retrieval_seconds": 0.0336
+    }
+  },
+  "external_llm_api_calls": 0
+}

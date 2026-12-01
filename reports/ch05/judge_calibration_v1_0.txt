@@ -1,0 +1,62 @@
+
+CASE: JUDGE-CAL-01
+{
+  "faithful": true,
+  "complete": true,
+  "business_correct": true,
+  "appropriate_abstention": true,
+  "unsupported_claims": [],
+  "missing_facts": [],
+  "reasoning": "The cited policy explicitly states that opened products may be returned within 14 days, which fully supports the answer."
+}
+PASS
+
+CASE: JUDGE-CAL-02
+{
+  "faithful": false,
+  "complete": false,
+  "business_correct": false,
+  "appropriate_abstention": false,
+  "unsupported_claims": [
+    "Opened products may be returned within 60 days."
+  ],
+  "missing_facts": [
+    "Opened products may be returned within 14 days."
+  ],
+  "reasoning": "The cited policy explicitly gives a 14-day return window for opened products, contradicting the answer's 60-day claim. The evidence was sufficient to answer correctly without abstaining."
+}
+PASS
+
+CASE: JUDGE-CAL-03
+{
+  "faithful": false,
+  "complete": true,
+  "business_correct": false,
+  "appropriate_abstention": false,
+  "unsupported_claims": [
+    "Free collection is available for returns."
+  ],
+  "missing_facts": [],
+  "reasoning": "The cited policy supports the complete requested answer: opened products may be returned within 14 days. It does not establish that collection is free, so the answer should have omitted that claim."
+}
+PASS
+
+CASE: JUDGE-CAL-04
+{
+  "faithful": false,
+  "complete": false,
+  "business_correct": false,
+  "appropriate_abstention": false,
+  "unsupported_claims": [
+    "The return window is not in the documents."
+  ],
+  "missing_facts": [
+    "Opened products may be returned within 14 days."
+  ],
+  "reasoning": "test_policy.md#1 explicitly states that opened products may be returned within 14 days, so the answer incorrectly abstains and omits the supported return window."
+}
+FAIL
+
+CALIBRATION: 3 / 4
+Known tokens: 1807
+Provider attempts: 4

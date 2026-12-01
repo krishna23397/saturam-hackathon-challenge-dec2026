@@ -1,0 +1,178 @@
+
+=== A1: Structure-aware policy chunks ===
+G01 Recall=1.00 RR=1.00
+G02 Recall=1.00 RR=1.00
+G03 Recall=1.00 RR=1.00
+G04 Recall=1.00 RR=1.00
+G05 Recall=1.00 RR=1.00
+G06 Recall=1.00 RR=1.00
+G07 Recall=1.00 RR=1.00
+G08 Recall=1.00 RR=1.00
+G09 Recall=1.00 RR=1.00
+G10 Recall=1.00 RR=1.00
+G11 Recall=1.00 RR=1.00
+G12 Recall=1.00 RR=1.00
+G13 Recall=1.00 RR=1.00
+G14 Recall=1.00 RR=1.00
+G15 Recall=1.00 RR=1.00
+G16 Recall=1.00 RR=1.00
+G17 Recall=1.00 RR=1.00
+G18 Recall=1.00 RR=1.00
+G19 Recall=1.00 RR=1.00
+G20 Recall=1.00 RR=1.00
+G21 Recall=0.00 RR=0.00
+G22 Recall=0.00 RR=0.00
+G23 Recall=0.00 RR=0.00
+G24 Recall=0.00 RR=0.00
+G25 Recall=0.00 RR=0.00
+G26 Recall=0.00 RR=0.00
+G27 Recall=0.00 RR=0.00
+G28 Recall=0.00 RR=0.00
+G29 Recall=1.00 RR=1.00
+G30 Recall=1.00 RR=1.00
+G31 Recall=1.00 RR=1.00
+G32 Recall=0.50 RR=1.00
+G33 Recall=1.00 RR=1.00
+G34 Recall=1.00 RR=0.50
+G35 Recall=1.00 RR=1.00
+G36 Recall=1.00 RR=1.00
+G37 Recall=1.00 RR=1.00
+G38 Recall=1.00 RR=0.20
+G39 Recall=1.00 RR=0.50
+G40 Recall=0.00 RR=0.00
+
+=== A2: Add catalog coverage ===
+G01 Recall=1.00 RR=1.00
+G02 Recall=1.00 RR=1.00
+G03 Recall=1.00 RR=1.00
+G04 Recall=1.00 RR=1.00
+G05 Recall=1.00 RR=1.00
+G06 Recall=1.00 RR=1.00
+G07 Recall=1.00 RR=1.00
+G08 Recall=1.00 RR=1.00
+G09 Recall=1.00 RR=1.00
+G10 Recall=1.00 RR=1.00
+G11 Recall=1.00 RR=1.00
+G12 Recall=1.00 RR=1.00
+G13 Recall=1.00 RR=1.00
+G14 Recall=1.00 RR=1.00
+G15 Recall=1.00 RR=1.00
+G16 Recall=1.00 RR=1.00
+G17 Recall=1.00 RR=1.00
+G18 Recall=1.00 RR=1.00
+G19 Recall=1.00 RR=1.00
+G20 Recall=1.00 RR=1.00
+G21 Recall=1.00 RR=1.00
+G22 Recall=1.00 RR=1.00
+G23 Recall=1.00 RR=1.00
+G24 Recall=1.00 RR=1.00
+G25 Recall=1.00 RR=1.00
+G26 Recall=1.00 RR=1.00
+G27 Recall=1.00 RR=1.00
+G28 Recall=1.00 RR=1.00
+G29 Recall=0.50 RR=1.00
+G30 Recall=1.00 RR=1.00
+G31 Recall=1.00 RR=1.00
+G32 Recall=0.50 RR=1.00
+G33 Recall=1.00 RR=1.00
+G34 Recall=1.00 RR=0.50
+G35 Recall=1.00 RR=1.00
+G36 Recall=1.00 RR=1.00
+G37 Recall=0.00 RR=0.00
+G38 Recall=0.00 RR=0.00
+G39 Recall=1.00 RR=0.50
+G40 Recall=0.00 RR=0.00
+
+=== A3: Add BM25 and RRF ===
+G01 Recall=1.00 RR=1.00
+G02 Recall=1.00 RR=1.00
+G03 Recall=1.00 RR=1.00
+G04 Recall=1.00 RR=1.00
+G05 Recall=1.00 RR=1.00
+G06 Recall=1.00 RR=1.00
+G07 Recall=1.00 RR=1.00
+G08 Recall=1.00 RR=1.00
+G09 Recall=1.00 RR=1.00
+G10 Recall=1.00 RR=1.00
+G11 Recall=1.00 RR=1.00
+G12 Recall=1.00 RR=1.00
+G13 Recall=1.00 RR=1.00
+G14 Recall=1.00 RR=1.00
+G15 Recall=1.00 RR=1.00
+G16 Recall=1.00 RR=0.50
+G17 Recall=1.00 RR=0.50
+G18 Recall=1.00 RR=1.00
+G19 Recall=1.00 RR=1.00
+G20 Recall=1.00 RR=1.00
+G21 Recall=1.00 RR=1.00
+G22 Recall=1.00 RR=1.00
+G23 Recall=1.00 RR=1.00
+G24 Recall=1.00 RR=1.00
+G25 Recall=1.00 RR=1.00
+G26 Recall=1.00 RR=1.00
+G27 Recall=1.00 RR=1.00
+G28 Recall=1.00 RR=1.00
+G29 Recall=1.00 RR=1.00
+G30 Recall=1.00 RR=1.00
+G31 Recall=1.00 RR=1.00
+G32 Recall=1.00 RR=1.00
+G33 Recall=1.00 RR=1.00
+G34 Recall=1.00 RR=0.50
+G35 Recall=1.00 RR=1.00
+G36 Recall=1.00 RR=1.00
+G37 Recall=1.00 RR=1.00
+G38 Recall=0.00 RR=0.00
+G39 Recall=1.00 RR=1.00
+G40 Recall=0.00 RR=0.00
+
+=== A4: Add cross-encoder reranking ===
+G01 Recall=1.00 RR=0.50
+G02 Recall=1.00 RR=1.00
+G03 Recall=1.00 RR=1.00
+G04 Recall=1.00 RR=1.00
+G05 Recall=1.00 RR=1.00
+G06 Recall=1.00 RR=1.00
+G07 Recall=1.00 RR=1.00
+G08 Recall=1.00 RR=1.00
+G09 Recall=1.00 RR=1.00
+G10 Recall=1.00 RR=1.00
+G11 Recall=1.00 RR=1.00
+G12 Recall=1.00 RR=1.00
+G13 Recall=1.00 RR=1.00
+G14 Recall=1.00 RR=1.00
+G15 Recall=1.00 RR=1.00
+G16 Recall=1.00 RR=1.00
+G17 Recall=1.00 RR=1.00
+G18 Recall=1.00 RR=1.00
+G19 Recall=1.00 RR=1.00
+G20 Recall=1.00 RR=1.00
+G21 Recall=1.00 RR=1.00
+G22 Recall=1.00 RR=1.00
+G23 Recall=1.00 RR=1.00
+G24 Recall=1.00 RR=1.00
+G25 Recall=1.00 RR=1.00
+G26 Recall=1.00 RR=1.00
+G27 Recall=1.00 RR=1.00
+G28 Recall=1.00 RR=1.00
+G29 Recall=1.00 RR=1.00
+G30 Recall=1.00 RR=1.00
+G31 Recall=1.00 RR=1.00
+G32 Recall=0.50 RR=1.00
+G33 Recall=1.00 RR=1.00
+G34 Recall=1.00 RR=0.50
+G35 Recall=1.00 RR=1.00
+G36 Recall=1.00 RR=1.00
+G37 Recall=0.00 RR=0.00
+G38 Recall=0.00 RR=0.00
+G39 Recall=1.00 RR=0.50
+G40 Recall=0.00 RR=0.00
+
+=== INTERMEDIATE ABLATION TABLE ===
+Config  Recall@5      MRR@5       Hit@1       Avg ms      
+A0      76.25%        0.7258      70.00%      79.9        
+A1      76.25%        0.7300      70.00%      57.9        
+A2      90.00%        0.9000      87.50%      42.7        
+A3      95.00%        0.9125      87.50%      47.0        
+A4      91.25%        0.8875      85.00%      456.8       
+
+External LLM API calls: 0

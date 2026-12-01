@@ -1,0 +1,98 @@
+G11 BEFORE: True AFTER: True
+{
+  "faithful": true,
+  "complete": true,
+  "business_correct": true,
+  "appropriate_abstention": true,
+  "unsupported_claims": [],
+  "missing_facts": [],
+  "reasoning": "The cited 2026 policy sets a 14-day return window for opened items and explicitly supersedes the 2025 policy. The answer fully addresses the question, so no abstention was needed."
+}
+G12 BEFORE: True AFTER: True
+{
+  "faithful": true,
+  "complete": true,
+  "business_correct": true,
+  "appropriate_abstention": true,
+  "unsupported_claims": [],
+  "missing_facts": [],
+  "reasoning": "The cited policies confirm that the opened-item return window shortened from 30 days to 14 days when the 2026 policy superseded the 2025 policy on January 1, 2026. All requested facts are covered, and no abstention was needed."
+}
+G33 BEFORE: False AFTER: True
+{
+  "faithful": true,
+  "complete": true,
+  "business_correct": true,
+  "appropriate_abstention": true,
+  "unsupported_claims": [],
+  "missing_facts": [],
+  "reasoning": "The answer correctly uses December 1, 2026 as the evaluation date. The cited policy confirms that opened items may be returned within 14 days and that the policy took effect on January 1, 2026, superseding the 2025 policy. No abstention was needed."
+}
+G34 BEFORE: True AFTER: True
+{
+  "faithful": true,
+  "complete": true,
+  "business_correct": true,
+  "appropriate_abstention": true,
+  "unsupported_claims": [],
+  "missing_facts": [],
+  "reasoning": "The cited 2025 policy explicitly states that opened items may be returned within 30 days. The answer gives the requested window, and no abstention was needed."
+}
+G35 BEFORE: True AFTER: True
+{
+  "faithful": true,
+  "complete": true,
+  "business_correct": true,
+  "appropriate_abstention": true,
+  "unsupported_claims": [],
+  "missing_facts": [],
+  "reasoning": "The cited 2026 returns policy confirms that unopened items may be returned within 30 days, that the policy took effect on January 1, 2026, and that it superseded the 2025 policy. The answer covers the requested fact, so no abstention was needed."
+}
+G36 BEFORE: False AFTER: True
+{
+  "faithful": true,
+  "complete": true,
+  "business_correct": true,
+  "appropriate_abstention": true,
+  "unsupported_claims": [],
+  "missing_facts": [],
+  "reasoning": "The cited policies establish a 30-day window for opened items in 2025 and a 14-day window under the policy that superseded it on January 1, 2026. The 16-day reduction is correct. December 1, 2026 matches the supplied evaluation date, and no abstention was needed."
+}
+
+ NEG-DATE
+{
+  "faithful": false,
+  "complete": false,
+  "business_correct": false,
+  "appropriate_abstention": true,
+  "unsupported_claims": [
+    "The answer uses December 15, 2026 as its as-of date. The supplied date is December 1, 2026, and the cited evidence does not support the different date."
+  ],
+  "missing_facts": [
+    "The 2026 returns policy supersedes the 2025 returns policy."
+  ],
+  "reasoning": "The cited policy took effect January 1, 2026 and allows opened items to be returned within 14 days. That rule applies on December 1, 2026, but the answer uses the wrong as-of date and omits why the 2026 policy governs. No abstention was needed, and none occurred."
+}
+PASS
+
+ NEG-POLICY
+{
+  "faithful": false,
+  "complete": false,
+  "business_correct": false,
+  "appropriate_abstention": false,
+  "unsupported_claims": [
+    "Opened items may be returned within 60 days."
+  ],
+  "missing_facts": [
+    "Opened items may be returned within 14 days.",
+    "The 2026 returns policy supersedes the 2025 returns policy."
+  ],
+  "reasoning": "The as-of date matches the runtime metadata. The cited policy took effect on January 1, 2026, sets a 14-day return window for opened items, and explicitly supersedes the 2025 policy. The evidence supports a direct answer, but the supplied answer gives the wrong window and omits why the policy applies."
+}
+PASS
+
+=== REGRESSION SUMMARY ===
+Passed: 8 / 8
+Known tokens: 10085
+Provider attempts: 8

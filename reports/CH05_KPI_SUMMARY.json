@@ -1,0 +1,40 @@
+{
+  "challenge": "CH05",
+  "retrieval_configurations": 10,
+  "golden_questions": 40,
+  "baseline_recall": 0.7625,
+  "final_recall": 1.0,
+  "recall_improvement_percentage_points": 23.75,
+  "final_mrr": 0.9875,
+  "final_complete_coverage": 40,
+  "selective_reranking_latency_reduction_pct": 34.78,
+  "original_answer_quality": 0.95,
+  "original_faithfulness": 0.95,
+  "judge_assessed_business_correctness": 1.0,
+  "citation_pass_rate": 1.0,
+  "automated_tests_passed": 96,
+  "finops": {
+    "logical_requests": 124,
+    "provider_attempts": 124,
+    "input_tokens": 101033,
+    "output_tokens": 9780,
+    "total_tokens": 110813,
+    "usage_complete_requests": 124,
+    "bedrock_requests": 0,
+    "estimated_cost_usd": null,
+    "by_purpose": {
+      "query_rewrite": {
+        "requests": 7,
+        "tokens": 1942
+      },
+      "answer_generation": {
+        "requests": 50,
+        "tokens": 42143
+      },
+      "faithfulness_judge": {
+        "requests": 67,
+        "tokens": 66728
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "questions": 40,
+  "rewrite_requests": 4,
+  "provider_attempts": 4,
+  "skipped": 36,
+  "successful_rewrites": 4,
+  "fallbacks": 0,
+  "known_total_tokens": 1006,
+  "complete_usage_requests": 4
+}

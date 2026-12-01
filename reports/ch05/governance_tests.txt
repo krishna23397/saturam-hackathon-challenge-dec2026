@@ -1,0 +1,16 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  32%|███▏      | 63/199 [00:00<00:00, 628.20it/s]Loading weights:  64%|██████▍   | 127/199 [00:00<00:00, 634.96it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 934.40it/s]
+test_bulk_evidence_preserved (test_ch05_governance.TestCH05Governance.test_bulk_evidence_preserved) ... ok
+test_catalog_exact_sku_exists (test_ch05_governance.TestCH05Governance.test_catalog_exact_sku_exists) ... ok
+test_current_policy_supersession (test_ch05_governance.TestCH05Governance.test_current_policy_supersession) ... ok
+test_exact_sku_reranking_bypass (test_ch05_governance.TestCH05Governance.test_exact_sku_reranking_bypass) ... ok
+test_explicit_policy_version (test_ch05_governance.TestCH05Governance.test_explicit_policy_version) ... ok
+test_historical_policy_selection (test_ch05_governance.TestCH05Governance.test_historical_policy_selection) ... ok
+test_multi_intent_reranking_bypass (test_ch05_governance.TestCH05Governance.test_multi_intent_reranking_bypass) ... ok
+test_policy_comparison (test_ch05_governance.TestCH05Governance.test_policy_comparison) ... ok
+test_semantic_question_reranking (test_ch05_governance.TestCH05Governance.test_semantic_question_reranking) ... ok
+test_unique_citations (test_ch05_governance.TestCH05Governance.test_unique_citations) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.885s
+
+OK

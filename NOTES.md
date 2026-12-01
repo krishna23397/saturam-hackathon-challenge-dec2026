@@ -386,3 +386,96 @@ Actual provider pricing remains unavailable.
 
 9. An accidental question entered at the shell produced
    "Command not found". This was not an application failure.
+
+<!-- CH05-PRODUCT-INCREMENT -->
+## CH05 — Engineering Learnings and RCA
+
+### CH05-DEF-001: Reranking Regression
+
+Observed: Recall@5 declined from 95% to 91.25%
+after adding always-on cross-encoder reranking.
+
+Resolution: contextual rewriting, evidence
+coverage protection and selective reranking.
+
+Final measured recall: 100%.
+
+Learning: additional AI components do not
+automatically improve business outcomes.
+
+### CH05-DEF-002: Complementary Evidence Loss
+
+Observed: product evidence displaced bulk
+pricing policy evidence.
+
+Resolution: preserve exact SKU and complementary
+bulk-pricing evidence in the final retrieval set.
+
+Learning: retrieval relevance must account
+for the complete business question.
+
+### CH05-DEF-003: Evaluator Rubric Ambiguity
+
+Observed: justified abstention was incorrectly
+classified during judge calibration.
+
+Resolution: explicit distinction between
+supported abstention and unnecessary abstention.
+
+Learning: AI evaluation systems require their
+own validation and calibration.
+
+### CH05-DEF-004: Evaluation Context Mismatch
+
+Observed: two policy answers were classified
+as unfaithful because the judge did not receive
+the runtime as-of date.
+
+Resolution: pass trusted runtime metadata
+with explicit limits on its evidentiary use.
+
+Targeted regression: 8/8 passed, including
+incorrect-date and incorrect-policy controls.
+
+### Architectural Trade-off
+
+A5-alt was faster than A7-alt.
+
+A7-alt was selected for stronger ranking quality
+and explicit policy governance.
+
+Measured retrieval latency reduction against A7:
+34.78%.
+
+### FinOps Learning
+
+Total recorded tokens: 110,813.
+
+Total recorded requests: 124.
+
+Approximately 60.22% of cumulative CH05 tokens
+were associated with faithfulness evaluation.
+
+Keep the evaluator offline by default.
+
+Monetary cost remains unknown.
+
+### Break-it Learning
+
+DESK can retrieve business knowledge but cannot
+verify live transactional information in CH05.
+
+The order database remained unchanged.
+
+This provides the business justification for
+controlled tool execution in CH06.
+
+### Deferred Improvements
+
+- Independent evaluation dataset.
+- Future-policy edge cases.
+- Query rewriting negative cases.
+- Deterministic unknown SKU handling.
+- Persistent advanced indexing.
+- Production-scale performance testing.
+- Realised business ROI measurement.

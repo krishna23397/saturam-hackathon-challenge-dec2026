@@ -27,6 +27,12 @@ def main():
     ask_parser.add_argument("question")
 
     ask_parser.add_argument(
+        "--legacy-rag",
+        action="store_true",
+        help="Use CH04 baseline retrieval"
+    )
+
+    ask_parser.add_argument(
         "--general",
         action="store_true",
         help="Use original non-RAG answering"
@@ -90,7 +96,23 @@ def main():
         default="data/policies"
     )
 
+    chat_parser.add_argument(
+        "--legacy-rag",
+        action="store_true",
+        help="Use CH04 grounded conversation"
+    )
+
     args = parser.parse_args()
+
+    if args.command == "ask":
+        if args.legacy_rag and (args.general or args.simulate):
+            parser.error(
+                "--legacy-rag cannot be combined "
+                "with --general or --simulate"
+            )
+
+    if args.command == "chat" and args.legacy_rag:
+        args.rag = True
 
 
     if args.command == "ingest":
@@ -132,6 +154,7 @@ def main():
             pin_first=args.pin_first,
             max_turns=args.max_turns,
             rag=args.rag,
+            legacy_rag=args.legacy_rag,
         )
 
     if args.command == "ask":
@@ -140,7 +163,7 @@ def main():
 
             if args.provider not in (None, "azure"):
                 parser.error(
-                    "CH04 RAG supports Azure only"
+                    "Grounded RAG supports Azure only"
                 )
 
             if args.model is not None or args.temperature is not None:
@@ -149,13 +172,23 @@ def main():
                     "require --general"
                 )
 
-            from desk.rag import ask_grounded
-
             try:
-                answer, metrics, retrieved = ask_grounded(
-                    args.question,
-                    debug=args.debug
-                )
+                trace = None
+
+                if args.legacy_rag:
+                    from desk.rag import ask_grounded
+
+                    answer, metrics, retrieved = ask_grounded(
+                        args.question,
+                        debug=args.debug
+                    )
+                else:
+                    from desk.advanced_rag import ask_advanced
+
+                    answer, metrics, retrieved, trace = ask_advanced(
+                        args.question,
+                        debug=args.debug
+                    )
 
                 if args.debug:
                     print("\n--- RETRIEVED EVIDENCE ---")
@@ -172,6 +205,23 @@ def main():
                             chunk["similarity"]
                         )
                         print(chunk["text"])
+
+                        if trace is not None:
+                            print("RRF score:", chunk.get("rrf_score"))
+                            print("Rerank score:", chunk.get("rerank_score"))
+
+                    if trace is not None:
+                        import json
+
+                        print("\\n--- RETRIEVAL DECISIONS ---")
+                        print(json.dumps({
+                            "configuration": trace["configuration"],
+                            "as_of": trace["as_of"],
+                            "reranking_applied": trace["reranking_applied"],
+                            "authority_decisions": trace["authority_decisions"],
+                            "coverage_decisions": trace["coverage_decisions"],
+                            "rewritten_question": trace["rewritten_question"]
+                        }, indent=2))
 
                 print("\nDesk | Meridian Supply Co.")
                 print("=" * 40)

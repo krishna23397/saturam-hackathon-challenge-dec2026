@@ -1,0 +1,126 @@
+=== CH05 A0: NAIVE RETRIEVAL BASELINE ===
+G01 policy_regression Recall=1.00 RR=1.00 PASS
+G02 policy_regression Recall=1.00 RR=1.00 PASS
+G03 policy_regression Recall=1.00 RR=1.00 PASS
+G04 policy_regression Recall=1.00 RR=1.00 PASS
+G05 policy_regression Recall=1.00 RR=1.00 PASS
+G06 policy_regression Recall=1.00 RR=1.00 PASS
+G07 policy_regression Recall=1.00 RR=1.00 PASS
+G08 policy_regression Recall=1.00 RR=1.00 PASS
+G09 policy_regression Recall=1.00 RR=1.00 PASS
+G10 policy_regression Recall=1.00 RR=1.00 PASS
+G11 policy_regression Recall=1.00 RR=0.50 PASS
+G12 policy_regression Recall=1.00 RR=1.00 PASS
+G13 policy_regression Recall=1.00 RR=1.00 PASS
+G14 policy_regression Recall=1.00 RR=1.00 PASS
+G15 policy_regression Recall=1.00 RR=1.00 PASS
+G16 semantic Recall=1.00 RR=1.00 PASS
+G17 semantic Recall=1.00 RR=1.00 PASS
+G18 semantic Recall=1.00 RR=1.00 PASS
+G19 semantic Recall=1.00 RR=1.00 PASS
+G20 semantic Recall=1.00 RR=1.00 PASS
+G21 catalog Recall=0.00 RR=0.00 MISS
+G22 catalog Recall=0.00 RR=0.00 MISS
+G23 catalog Recall=0.00 RR=0.00 MISS
+G24 catalog Recall=0.00 RR=0.00 MISS
+G25 catalog Recall=0.00 RR=0.00 MISS
+G26 catalog Recall=0.00 RR=0.00 MISS
+G27 catalog Recall=0.00 RR=0.00 MISS
+G28 catalog Recall=0.00 RR=0.00 MISS
+G29 multi_document Recall=1.00 RR=1.00 PASS
+G30 multi_document Recall=1.00 RR=1.00 PASS
+G31 multi_document Recall=1.00 RR=1.00 PASS
+G32 multi_document Recall=0.50 RR=1.00 MISS
+G33 policy_authority Recall=1.00 RR=1.00 PASS
+G34 policy_authority Recall=1.00 RR=1.00 PASS
+G35 policy_authority Recall=1.00 RR=1.00 PASS
+G36 policy_authority Recall=1.00 RR=1.00 PASS
+G37 conversation Recall=1.00 RR=1.00 PASS
+G38 conversation Recall=1.00 RR=0.20 PASS
+G39 conversation Recall=1.00 RR=0.33 PASS
+G40 conversation Recall=0.00 RR=0.00 MISS
+
+=== BASELINE SUMMARY ===
+{
+  "configuration": "A0",
+  "description": "CH04 dense retrieval, top 5",
+  "questions": 40,
+  "recall_at_5": 0.7625,
+  "mrr_at_5": 0.7258,
+  "hit_at_1": 0.7,
+  "hit_at_5": 0.775,
+  "complete_coverage": 30,
+  "average_retrieval_seconds": 0.0799,
+  "warm_retrieval_seconds": 0.0507,
+  "categories": {
+    "policy_regression": {
+      "questions": 15,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.9667,
+      "hit_at_1": 0.9333,
+      "hit_at_5": 1,
+      "complete_coverage": 15,
+      "average_retrieval_seconds": 0.1285
+    },
+    "semantic": {
+      "questions": 5,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "hit_at_1": 1,
+      "hit_at_5": 1,
+      "complete_coverage": 5,
+      "average_retrieval_seconds": 0.0476
+    },
+    "catalog": {
+      "questions": 8,
+      "recall_at_5": 0.0,
+      "mrr_at_5": 0.0,
+      "hit_at_1": 0,
+      "hit_at_5": 0,
+      "complete_coverage": 0,
+      "average_retrieval_seconds": 0.0553
+    },
+    "multi_document": {
+      "questions": 4,
+      "recall_at_5": 0.875,
+      "mrr_at_5": 1.0,
+      "hit_at_1": 1,
+      "hit_at_5": 1,
+      "complete_coverage": 3,
+      "average_retrieval_seconds": 0.054
+    },
+    "policy_authority": {
+      "questions": 4,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "hit_at_1": 1,
+      "hit_at_5": 1,
+      "complete_coverage": 4,
+      "average_retrieval_seconds": 0.0467
+    },
+    "conversation": {
+      "questions": 4,
+      "recall_at_5": 0.75,
+      "mrr_at_5": 0.3833,
+      "hit_at_1": 0.25,
+      "hit_at_5": 0.75,
+      "complete_coverage": 3,
+      "average_retrieval_seconds": 0.0461
+    }
+  },
+  "external_llm_api_calls": 0
+}
+
+=== MISSING EVIDENCE ===
+G21 ['catalog.csv#MS-VLV-0200']
+G22 ['catalog.csv#MS-PMP-0001']
+G23 ['catalog.csv#MS-BRG-0002']
+G24 ['catalog.csv#MS-PIP-0003']
+G25 ['catalog.csv#MS-SAF-0004']
+G26 ['catalog.csv#MS-VLV-0005']
+G27 ['catalog.csv#MS-PMP-0006']
+G28 ['catalog.csv#MS-VLV-0200']
+G32 ['catalog.csv#MS-VLV-0200']
+G40 ['refunds.md#1']
+
+BASELINE EVALUATION COMPLETED

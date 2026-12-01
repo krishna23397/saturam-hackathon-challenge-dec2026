@@ -180,3 +180,57 @@ Product decisions:
 - Defer advanced retrieval to CH05.
 
 Business ROI and production readiness remain unverified.
+
+<!-- CH05-PRODUCT-INCREMENT -->
+## CH05 — Knowledge Intelligence Product Increment
+
+### Business Problem
+
+Customer support representatives need reliable
+guidance across product catalogs, business policies
+and conversational customer enquiries.
+
+Incorrect policy selection or incomplete evidence
+can create operational and customer experience risks.
+
+### Product Hypothesis
+
+Governed hybrid retrieval can improve the
+completeness and relevance of customer guidance
+while retaining evidence traceability.
+
+### Validated Outcomes
+
+- Recall@5 improved from 76.25% to 100%.
+- Complete evidence coverage improved from 30/40 to 40/40.
+- Original answer benchmark achieved 95%.
+- Selective reranking reduced retrieval latency by
+  34.78% compared with always-on reranking.
+- All 96 automated regression tests passed.
+
+### Product Decisions
+
+1. Select A7-alt for quality and policy governance.
+2. Retain CH04 as a selectable baseline.
+3. Keep faithfulness evaluation outside the
+   default customer-facing inference path.
+4. Treat catalog inventory as snapshot information.
+5. Defer transactional actions to controlled tools.
+
+### Expected Business Value
+
+- More reliable customer guidance.
+- Reduced risk of outdated policy recommendations.
+- More complete product and pricing responses.
+- Better visibility into AI resource consumption.
+- Improved confidence through traceable evidence.
+
+These are expected business benefits.
+Realised ROI has not yet been measured.
+
+### Next Product Investment
+
+CH06 tool calling addresses the observed gap
+between knowledge assistance and live operations.
+
+[Detailed product case study](docs/challenges/CH05.md)

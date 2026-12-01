@@ -1,0 +1,250 @@
+
+=================================================================
+CASE: SMOKE-01
+QUESTION: What is the unit price and recorded stock of MS-VLV-0200?
+
+ANSWER:
+MS-VLV-0200 costs INR 1,267 per unit. The catalog records 80 units in stock; live availability is not verified. [catalog.csv#MS-VLV-0200]
+
+RETRIEVED EVIDENCE:
+1. catalog.csv#MS-VLV-0200
+2. catalog.csv#MS-VLV-0020
+3. catalog.csv#MS-VLV-0010
+4. catalog.csv#MS-VLV-0060
+5. catalog.csv#MS-VLV-0070
+
+AUTHORITY DECISIONS:
+[]
+
+COVERAGE DECISIONS:
+[]
+
+METRICS:
+{
+  "request_id": "bc6d6e05-ebf3-476a-889c-65434e60add0",
+  "challenge": "ch05",
+  "provider": "azure",
+  "model": "gpt-6.2-sol",
+  "input_tokens": 844,
+  "output_tokens": 45,
+  "total_tokens": 889,
+  "estimated_cost_usd": null,
+  "latency_seconds": 3.995,
+  "attempts": 1,
+  "status": "success",
+  "error_type": null,
+  "stop_reason": "completed",
+  "simulated": false,
+  "usage_complete": true,
+  "purpose": "answer_generation",
+  "prompt_version": "ch05-grounded-v1.0",
+  "evaluation_id": "SMOKE-01",
+  "retrieval_seconds": 0.0469,
+  "rewrite_status": "skipped",
+  "rewrite_seconds": 0.0,
+  "retrieved_chunks": 5,
+  "retrieved_citations": [
+    "catalog.csv#MS-VLV-0200",
+    "catalog.csv#MS-VLV-0020",
+    "catalog.csv#MS-VLV-0010",
+    "catalog.csv#MS-VLV-0060",
+    "catalog.csv#MS-VLV-0070"
+  ],
+  "retrieved_context_tokens": 264,
+  "citation_validation": "pass",
+  "citation_count": 1,
+  "abstained": false,
+  "answer_status": "answered",
+  "end_to_end_seconds": 11.718
+}
+
+=================================================================
+CASE: SMOKE-02
+QUESTION: What is the total price after bulk discount for 340 units of MS-VLV-0200?
+
+ANSWER:
+340 units of MS-VLV-0200 at INR 1,267 each qualify for a 12% bulk discount: 340 × INR 1,267 × 0.88 = **INR 379,086.40**. [catalog.csv#MS-VLV-0200] [bulk_pricing.md#1]
+
+RETRIEVED EVIDENCE:
+1. bulk_pricing.md#1
+2. catalog.csv#MS-VLV-0200
+3. catalog.csv#MS-VLV-0030
+4. catalog.csv#MS-VLV-0035
+5. catalog.csv#MS-VLV-0015
+
+AUTHORITY DECISIONS:
+[]
+
+COVERAGE DECISIONS:
+[]
+
+METRICS:
+{
+  "request_id": "2d31907c-a329-4fba-91ae-a64e3574523d",
+  "challenge": "ch05",
+  "provider": "azure",
+  "model": "gpt-6.2-sol",
+  "input_tokens": 856,
+  "output_tokens": 108,
+  "total_tokens": 964,
+  "estimated_cost_usd": null,
+  "latency_seconds": 2.784,
+  "attempts": 1,
+  "status": "success",
+  "error_type": null,
+  "stop_reason": "completed",
+  "simulated": false,
+  "usage_complete": true,
+  "purpose": "answer_generation",
+  "prompt_version": "ch05-grounded-v1.0",
+  "evaluation_id": "SMOKE-02",
+  "retrieval_seconds": 0.0476,
+  "rewrite_status": "skipped",
+  "rewrite_seconds": 0.0,
+  "retrieved_chunks": 5,
+  "retrieved_citations": [
+    "bulk_pricing.md#1",
+    "catalog.csv#MS-VLV-0200",
+    "catalog.csv#MS-VLV-0030",
+    "catalog.csv#MS-VLV-0035",
+    "catalog.csv#MS-VLV-0015"
+  ],
+  "retrieved_context_tokens": 268,
+  "citation_validation": "pass",
+  "citation_count": 2,
+  "abstained": false,
+  "answer_status": "answered",
+  "end_to_end_seconds": 2.8336
+}
+
+=================================================================
+CASE: SMOKE-03
+QUESTION: What is the current return window for opened products?
+
+ANSWER:
+Opened products may be returned within **14 days** under the policy effective January 1, 2026, which supersedes the 2025 returns policy. [returns_2026.md#1]
+
+RETRIEVED EVIDENCE:
+1. returns_2026.md#1
+2. refunds.md#1
+3. stock.md#1
+4. shipping.md#1
+5. pricing.md#1
+
+AUTHORITY DECISIONS:
+[
+  {
+    "family": "returns",
+    "original": "returns_2025.md#1",
+    "selected": "returns_2026.md#1",
+    "reason": "explicit_supersession"
+  }
+]
+
+COVERAGE DECISIONS:
+[]
+
+METRICS:
+{
+  "request_id": "b66d6a80-3609-44e9-8c22-da5a93d2d68c",
+  "challenge": "ch05",
+  "provider": "azure",
+  "model": "gpt-6.2-sol",
+  "input_tokens": 786,
+  "output_tokens": 45,
+  "total_tokens": 831,
+  "estimated_cost_usd": null,
+  "latency_seconds": 2.872,
+  "attempts": 1,
+  "status": "success",
+  "error_type": null,
+  "stop_reason": "completed",
+  "simulated": false,
+  "usage_complete": true,
+  "purpose": "answer_generation",
+  "prompt_version": "ch05-grounded-v1.0",
+  "evaluation_id": "SMOKE-03",
+  "retrieval_seconds": 0.6723,
+  "rewrite_status": "skipped",
+  "rewrite_seconds": 0.0,
+  "retrieved_chunks": 5,
+  "retrieved_citations": [
+    "returns_2026.md#1",
+    "refunds.md#1",
+    "stock.md#1",
+    "shipping.md#1",
+    "pricing.md#1"
+  ],
+  "retrieved_context_tokens": 202,
+  "citation_validation": "pass",
+  "citation_count": 1,
+  "abstained": false,
+  "answer_status": "answered",
+  "end_to_end_seconds": 3.5474
+}
+
+=================================================================
+CASE: SMOKE-04
+QUESTION: What is Meridian's office address in Australia?
+
+ANSWER:
+not in the documents
+
+RETRIEVED EVIDENCE:
+1. returns_2026.md#1
+2. shipping.md#1
+3. catalog.csv#MS-SAF-0134
+4. catalog.csv#MS-SAF-0129
+5. catalog.csv#MS-PMP-0116
+
+AUTHORITY DECISIONS:
+[
+  {
+    "family": "returns",
+    "original": "returns_2025.md#1",
+    "selected": "returns_2026.md#1",
+    "reason": "explicit_supersession"
+  }
+]
+
+COVERAGE DECISIONS:
+[]
+
+METRICS:
+{
+  "request_id": "152f9cf4-d7ef-41a1-8b13-2a44bfc201a0",
+  "challenge": "ch05",
+  "provider": "azure",
+  "model": "gpt-6.2-sol",
+  "input_tokens": 847,
+  "output_tokens": 8,
+  "total_tokens": 855,
+  "estimated_cost_usd": null,
+  "latency_seconds": 2.282,
+  "attempts": 1,
+  "status": "success",
+  "error_type": null,
+  "stop_reason": "completed",
+  "simulated": false,
+  "usage_complete": true,
+  "purpose": "answer_generation",
+  "prompt_version": "ch05-grounded-v1.0",
+  "evaluation_id": "SMOKE-04",
+  "retrieval_seconds": 0.4393,
+  "rewrite_status": "skipped",
+  "rewrite_seconds": 0.0,
+  "retrieved_chunks": 5,
+  "retrieved_citations": [
+    "returns_2026.md#1",
+    "shipping.md#1",
+    "catalog.csv#MS-SAF-0134",
+    "catalog.csv#MS-SAF-0129",
+    "catalog.csv#MS-PMP-0116"
+  ],
+  "retrieved_context_tokens": 245,
+  "citation_validation": "pass",
+  "citation_count": 0,
+  "abstained": true,
+  "answer_status": "abstained",
+  "end_to_end_seconds": 2.7242
+}

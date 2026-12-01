@@ -1,0 +1,76 @@
+=== ADVANCED RAG FUNCTIONS ===
+79:def get_engine():
+83:def validate_citations(answer, retrieved):
+132:def ask_advanced(
+=== GOVERNANCE FUNCTIONS ===
+10:def is_multi_intent(question):
+18:def select_reranking(question):
+33:def preserve_coverage(question, ranked, hybrid_pool, top_k):
+128:def retrieve_governed(
+=== REWRITER FUNCTIONS ===
+51:def rewrite_query(
+=== JUDGE FUNCTIONS ===
+161:def evaluate_answer(
+=== EVALUATION CONTEXT ===
+255:                    evaluate_answer(
+256-                        question=trace[
+257-                            "rewritten_question"
+258-                        ],
+259-                        answer=answer,
+260-                        retrieved=retrieved,
+261-                        expected_facts=case[
+262-                            "expected_facts"
+263-                        ],
+264-                        evaluation_id=case_id,
+265-                        as_of=trace["as_of"]
+=== AVAILABLE REPORTS ===
+total 1.2M
+-rw-r--r-- 1 dell-5520 dell-5520  20K Dec  1 12:46 a0_baseline_details.json
+-rw-r--r-- 1 dell-5520 dell-5520 3.8K Dec  1 12:46 a0_baseline_execution.txt
+-rw-r--r-- 1 dell-5520 dell-5520 1.7K Dec  1 12:46 a0_baseline_summary.json
+-rw-r--r-- 1 dell-5520 dell-5520  48K Dec  1 12:51 a1_details.json
+-rw-r--r-- 1 dell-5520 dell-5520 1.7K Dec  1 12:51 a1_summary.json
+-rw-r--r-- 1 dell-5520 dell-5520  59K Dec  1 12:51 a2_details.json
+-rw-r--r-- 1 dell-5520 dell-5520 1.7K Dec  1 12:51 a2_summary.json
+-rw-r--r-- 1 dell-5520 dell-5520  78K Dec  1 12:51 a3_details.json
+-rw-r--r-- 1 dell-5520 dell-5520 1.7K Dec  1 12:51 a3_summary.json
+-rw-r--r-- 1 dell-5520 dell-5520  78K Dec  1 12:51 a4_details.json
+-rw-r--r-- 1 dell-5520 dell-5520 1.7K Dec  1 12:51 a4_summary.json
+-rw-r--r-- 1 dell-5520 dell-5520  85K Dec  1 13:04 a5-alt_details.json
+-rw-r--r-- 1 dell-5520 dell-5520 2.0K Dec  1 13:04 a5-alt_summary.json
+-rw-r--r-- 1 dell-5520 dell-5520  86K Dec  1 13:03 a5_details.json
+-rw-r--r-- 1 dell-5520 dell-5520 2.0K Dec  1 13:03 a5_summary.json
+-rw-r--r-- 1 dell-5520 dell-5520  96K Dec  1 13:10 a6_details.json
+-rw-r--r-- 1 dell-5520 dell-5520 2.0K Dec  1 13:10 a6_summary.json
+-rw-r--r-- 1 dell-5520 dell-5520  96K Dec  1 13:11 a7-alt_details.json
+-rw-r--r-- 1 dell-5520 dell-5520 2.0K Dec  1 13:11 a7-alt_summary.json
+-rw-r--r-- 1 dell-5520 dell-5520  96K Dec  1 13:11 a7_details.json
+-rw-r--r-- 1 dell-5520 dell-5520 2.0K Dec  1 13:11 a7_summary.json
+-rw-r--r-- 1 dell-5520 dell-5520 1.4K Dec  1 12:56 ablation_findings.md
+-rw-r--r-- 1 dell-5520 dell-5520 8.8K Dec  1 12:51 ablation_intermediate.json
+-rw-r--r-- 1 dell-5520 dell-5520 4.4K Dec  1 12:51 ablation_intermediate.txt
+-rw-r--r-- 1 dell-5520 dell-5520 6.0K Dec  1 13:18 advanced_rag_smoke.txt
+-rw-r--r-- 1 dell-5520 dell-5520 203K Dec  1 13:37 answer_evaluation.jsonl
+-rw-r--r-- 1 dell-5520 dell-5520 8.9K Dec  1 13:37 answer_evaluation_execution.txt
+-rw-r--r-- 1 dell-5520 dell-5520 5.3K Dec  1 13:37 answer_evaluation_summary.json
+-rw-r--r-- 1 dell-5520 dell-5520  741 Dec  1 13:05 authority_validation.txt
+-rw-r--r-- 1 dell-5520 dell-5520  24K Dec  1 13:43 break_it.json
+-rw-r--r-- 1 dell-5520 dell-5520 4.7K Dec  1 13:43 break_it_execution.txt
+-rw-r--r-- 1 dell-5520 dell-5520 4.4K Dec  1 13:04 context_ablation.txt
+-rw-r--r-- 1 dell-5520 dell-5520 2.1K Dec  1 12:44 golden_dataset_manifest.json
+-rw-r--r-- 1 dell-5520 dell-5520 1.5K Dec  1 13:51 governance_tests.txt
+-rw-r--r-- 1 dell-5520 dell-5520 6.5K Dec  1 13:11 governed_ablation.txt
+-rw-r--r-- 1 dell-5520 dell-5520 4.6K Dec  1 13:21 judge_calibration.json
+-rw-r--r-- 1 dell-5520 dell-5520 1.8K Dec  1 13:21 judge_calibration.txt
+-rw-r--r-- 1 dell-5520 dell-5520 4.6K Dec  1 13:28 judge_calibration_v1_0.json
+-rw-r--r-- 1 dell-5520 dell-5520 1.8K Dec  1 13:28 judge_calibration_v1_0.txt
+-rw-r--r-- 1 dell-5520 dell-5520 6.2K Dec  1 13:29 judge_calibration_v1_1.json
+-rw-r--r-- 1 dell-5520 dell-5520 2.6K Dec  1 13:29 judge_calibration_v1_1.txt
+-rw-r--r-- 1 dell-5520 dell-5520  12K Dec  1 13:40 judge_context_regression.json
+-rw-r--r-- 1 dell-5520 dell-5520 3.9K Dec  1 13:40 judge_context_regression.txt
+-rw-r--r-- 1 dell-5520 dell-5520  19K Dec  1 13:02 query_rewrites.json
+-rw-r--r-- 1 dell-5520 dell-5520 7.1K Dec  1 13:48 regression_execution.txt
+-rw-r--r-- 1 dell-5520 dell-5520  950 Dec  1 13:51 release_precheck.txt
+-rw-r--r-- 1 dell-5520 dell-5520  149 Dec  1 12:47 reranker_smoke.txt
+-rw-r--r-- 1 dell-5520 dell-5520  782 Dec  1 13:02 rewrite_execution.txt
+-rw-r--r-- 1 dell-5520 dell-5520  197 Dec  1 13:02 rewrite_summary.json

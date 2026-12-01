@@ -1,0 +1,148 @@
+[
+  {
+    "id": "JUDGE-CAL-01",
+    "passed": true,
+    "result": {
+      "faithful": true,
+      "complete": true,
+      "business_correct": true,
+      "appropriate_abstention": true,
+      "unsupported_claims": [],
+      "missing_facts": [],
+      "reasoning": "The cited policy explicitly states that opened products may be returned within 14 days, which fully supports the answer."
+    },
+    "metrics": {
+      "request_id": "044a3aa5-7d99-4c77-bd68-9bf9593d5181",
+      "challenge": "ch05",
+      "provider": "azure",
+      "model": "gpt-6.2-sol",
+      "input_tokens": 353,
+      "output_tokens": 77,
+      "total_tokens": 430,
+      "estimated_cost_usd": null,
+      "latency_seconds": 3.532,
+      "attempts": 1,
+      "status": "success",
+      "error_type": null,
+      "stop_reason": "completed",
+      "simulated": false,
+      "usage_complete": true,
+      "purpose": "faithfulness_judge",
+      "prompt_version": "ch05-judge-v1.0",
+      "evaluation_id": "JUDGE-CAL-01",
+      "answer_status": "evaluated"
+    }
+  },
+  {
+    "id": "JUDGE-CAL-02",
+    "passed": true,
+    "result": {
+      "faithful": false,
+      "complete": false,
+      "business_correct": false,
+      "appropriate_abstention": false,
+      "unsupported_claims": [
+        "Opened products may be returned within 60 days."
+      ],
+      "missing_facts": [
+        "Opened products may be returned within 14 days."
+      ],
+      "reasoning": "The cited policy explicitly gives a 14-day return window for opened products, contradicting the answer's 60-day claim. The evidence was sufficient to answer correctly without abstaining."
+    },
+    "metrics": {
+      "request_id": "18925c2b-6e8f-40bd-8fc7-358127c1ff54",
+      "challenge": "ch05",
+      "provider": "azure",
+      "model": "gpt-6.2-sol",
+      "input_tokens": 353,
+      "output_tokens": 113,
+      "total_tokens": 466,
+      "estimated_cost_usd": null,
+      "latency_seconds": 2.984,
+      "attempts": 1,
+      "status": "success",
+      "error_type": null,
+      "stop_reason": "completed",
+      "simulated": false,
+      "usage_complete": true,
+      "purpose": "faithfulness_judge",
+      "prompt_version": "ch05-judge-v1.0",
+      "evaluation_id": "JUDGE-CAL-02",
+      "answer_status": "evaluated"
+    }
+  },
+  {
+    "id": "JUDGE-CAL-03",
+    "passed": true,
+    "result": {
+      "faithful": false,
+      "complete": true,
+      "business_correct": false,
+      "appropriate_abstention": false,
+      "unsupported_claims": [
+        "Free collection is available for returns."
+      ],
+      "missing_facts": [],
+      "reasoning": "The cited policy supports the complete requested answer: opened products may be returned within 14 days. It does not establish that collection is free, so the answer should have omitted that claim."
+    },
+    "metrics": {
+      "request_id": "71ffd2e7-0b03-4eda-9ba1-4579287a26c0",
+      "challenge": "ch05",
+      "provider": "azure",
+      "model": "gpt-6.2-sol",
+      "input_tokens": 357,
+      "output_tokens": 100,
+      "total_tokens": 457,
+      "estimated_cost_usd": null,
+      "latency_seconds": 2.816,
+      "attempts": 1,
+      "status": "success",
+      "error_type": null,
+      "stop_reason": "completed",
+      "simulated": false,
+      "usage_complete": true,
+      "purpose": "faithfulness_judge",
+      "prompt_version": "ch05-judge-v1.0",
+      "evaluation_id": "JUDGE-CAL-03",
+      "answer_status": "evaluated"
+    }
+  },
+  {
+    "id": "JUDGE-CAL-04",
+    "passed": false,
+    "result": {
+      "faithful": false,
+      "complete": false,
+      "business_correct": false,
+      "appropriate_abstention": false,
+      "unsupported_claims": [
+        "The return window is not in the documents."
+      ],
+      "missing_facts": [
+        "Opened products may be returned within 14 days."
+      ],
+      "reasoning": "test_policy.md#1 explicitly states that opened products may be returned within 14 days, so the answer incorrectly abstains and omits the supported return window."
+    },
+    "metrics": {
+      "request_id": "fead18f8-f91d-48d3-bdc8-829eeccd91fa",
+      "challenge": "ch05",
+      "provider": "azure",
+      "model": "gpt-6.2-sol",
+      "input_tokens": 346,
+      "output_tokens": 108,
+      "total_tokens": 454,
+      "estimated_cost_usd": null,
+      "latency_seconds": 3.149,
+      "attempts": 1,
+      "status": "success",
+      "error_type": null,
+      "stop_reason": "completed",
+      "simulated": false,
+      "usage_complete": true,
+      "purpose": "faithfulness_judge",
+      "prompt_version": "ch05-judge-v1.0",
+      "evaluation_id": "JUDGE-CAL-04",
+      "answer_status": "evaluated"
+    }
+  }
+]

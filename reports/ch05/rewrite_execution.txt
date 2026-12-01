@@ -1,0 +1,40 @@
+
+Case: G37
+Original: What about pumps?
+Rewritten: What is the warranty period for pumps?
+Status: rewritten
+Tokens: 249
+Latency: 3.2853
+
+Case: G38
+Original: And for 340?
+Rewritten: What is the bulk discount for 340 units?
+Status: rewritten
+Tokens: 252
+Latency: 2.3034
+
+Case: G39
+Original: What if it has already shipped?
+Rewritten: Can I cancel an order that has already shipped?
+Status: rewritten
+Tokens: 252
+Latency: 2.0258
+
+Case: G40
+Original: And if it is 12000?
+Rewritten: Who approves a refund of INR 12000?
+Status: rewritten
+Tokens: 253
+Latency: 2.2329
+
+=== REWRITE SUMMARY ===
+{
+  "questions": 40,
+  "rewrite_requests": 4,
+  "provider_attempts": 4,
+  "skipped": 36,
+  "successful_rewrites": 4,
+  "fallbacks": 0,
+  "known_total_tokens": 1006,
+  "complete_usage_requests": 4
+}
