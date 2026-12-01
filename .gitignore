@@ -237,3 +237,6 @@ logs/
 sessions/
 outbox/
 krishna-hackathon.csv
+
+# Generated local vector index
+.desk_index/

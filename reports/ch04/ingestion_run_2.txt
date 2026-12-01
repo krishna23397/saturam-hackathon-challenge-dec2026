@@ -1,0 +1,15 @@
+{
+  "documents": 15,
+  "chunks": 15,
+  "vector_records": 15,
+  "embedding_dimensions": 384,
+  "new_embeddings": 0,
+  "reused_embeddings": 15,
+  "removed_chunks": 0,
+  "embedding_reuse_pct": 100.0,
+  "duplicate_ids": 0,
+  "embedding_seconds": 0.0,
+  "ingestion_seconds": 0.2622,
+  "external_embedding_api_calls": 0,
+  "external_llm_api_calls": 0
+}

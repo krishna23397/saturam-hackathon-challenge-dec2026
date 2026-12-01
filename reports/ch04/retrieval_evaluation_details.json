@@ -1,0 +1,378 @@
+[
+  {
+    "id": "R01",
+    "question": "What discount applies to 340 units?",
+    "expected": [
+      "bulk_pricing.md#1"
+    ],
+    "retrieved": [
+      "bulk_pricing.md#1",
+      "pricing.md#1",
+      "credit_terms.md#1",
+      "warranty.md#1"
+    ],
+    "similarities": [
+      0.621231,
+      0.612774,
+      0.595613,
+      0.548661
+    ],
+    "recall_at_4": 1.0,
+    "hit_at_1": 1,
+    "hit_at_4": 1,
+    "all_sources_found": true,
+    "reciprocal_rank": 1.0,
+    "retrieval_seconds": 1.2083
+  },
+  {
+    "id": "R02",
+    "question": "Can an order that has already shipped be cancelled?",
+    "expected": [
+      "cancellation.md#1"
+    ],
+    "retrieved": [
+      "cancellation.md#1",
+      "shipping.md#1",
+      "delivery.md#1",
+      "damaged_goods.md#1"
+    ],
+    "similarities": [
+      0.788003,
+      0.65681,
+      0.609212,
+      0.607985
+    ],
+    "recall_at_4": 1.0,
+    "hit_at_1": 1,
+    "hit_at_4": 1,
+    "all_sources_found": true,
+    "reciprocal_rank": 1.0,
+    "retrieval_seconds": 0.0535
+  },
+  {
+    "id": "R03",
+    "question": "How should unresolved customer complaints be handled?",
+    "expected": [
+      "complaints.md#1"
+    ],
+    "retrieved": [
+      "complaints.md#1",
+      "damaged_goods.md#1",
+      "refunds.md#1",
+      "credit_terms.md#1"
+    ],
+    "similarities": [
+      0.685464,
+      0.56594,
+      0.549225,
+      0.518501
+    ],
+    "recall_at_4": 1.0,
+    "hit_at_1": 1,
+    "hit_at_4": 1,
+    "all_sources_found": true,
+    "reciprocal_rank": 1.0,
+    "retrieval_seconds": 0.0694
+  },
+  {
+    "id": "R04",
+    "question": "What payment terms are available to approved businesses?",
+    "expected": [
+      "credit_terms.md#1"
+    ],
+    "retrieved": [
+      "credit_terms.md#1",
+      "refunds.md#1",
+      "pricing.md#1",
+      "bulk_pricing.md#1"
+    ],
+    "similarities": [
+      0.741371,
+      0.6331,
+      0.57432,
+      0.564053
+    ],
+    "recall_at_4": 1.0,
+    "hit_at_1": 1,
+    "hit_at_4": 1,
+    "all_sources_found": true,
+    "reciprocal_rank": 1.0,
+    "retrieval_seconds": 0.0753
+  },
+  {
+    "id": "R05",
+    "question": "What evidence is required for damaged goods?",
+    "expected": [
+      "damaged_goods.md#1"
+    ],
+    "retrieved": [
+      "damaged_goods.md#1",
+      "hazardous_goods.md#1",
+      "stock.md#1",
+      "bulk_pricing.md#1"
+    ],
+    "similarities": [
+      0.788442,
+      0.573398,
+      0.506676,
+      0.484021
+    ],
+    "recall_at_4": 1.0,
+    "hit_at_1": 1,
+    "hit_at_4": 1,
+    "all_sources_found": true,
+    "reciprocal_rank": 1.0,
+    "retrieval_seconds": 0.0756
+  },
+  {
+    "id": "R06",
+    "question": "How do I check the expected delivery status?",
+    "expected": [
+      "delivery.md#1"
+    ],
+    "retrieved": [
+      "delivery.md#1",
+      "shipping.md#1",
+      "stock.md#1",
+      "pricing.md#1"
+    ],
+    "similarities": [
+      0.756885,
+      0.664928,
+      0.604053,
+      0.590718
+    ],
+    "recall_at_4": 1.0,
+    "hit_at_1": 1,
+    "hit_at_4": 1,
+    "all_sources_found": true,
+    "reciprocal_rank": 1.0,
+    "retrieval_seconds": 0.0456
+  },
+  {
+    "id": "R07",
+    "question": "What transport requirements apply to hazardous goods?",
+    "expected": [
+      "hazardous_goods.md#1"
+    ],
+    "retrieved": [
+      "hazardous_goods.md#1",
+      "damaged_goods.md#1",
+      "delivery.md#1",
+      "shipping.md#1"
+    ],
+    "similarities": [
+      0.780677,
+      0.605325,
+      0.516823,
+      0.503958
+    ],
+    "recall_at_4": 1.0,
+    "hit_at_1": 1,
+    "hit_at_4": 1,
+    "all_sources_found": true,
+    "reciprocal_rank": 1.0,
+    "retrieval_seconds": 0.0495
+  },
+  {
+    "id": "R08",
+    "question": "Must order line prices match catalog prices?",
+    "expected": [
+      "pricing.md#1"
+    ],
+    "retrieved": [
+      "pricing.md#1",
+      "bulk_pricing.md#1",
+      "damaged_goods.md#1",
+      "shipping.md#1"
+    ],
+    "similarities": [
+      0.802267,
+      0.60492,
+      0.581006,
+      0.580187
+    ],
+    "recall_at_4": 1.0,
+    "hit_at_1": 1,
+    "hit_at_4": 1,
+    "all_sources_found": true,
+    "reciprocal_rank": 1.0,
+    "retrieval_seconds": 0.0566
+  },
+  {
+    "id": "R09",
+    "question": "Can users access customer records from another tenant?",
+    "expected": [
+      "privacy.md#1"
+    ],
+    "retrieved": [
+      "privacy.md#1",
+      "credit_terms.md#1",
+      "returns_2026.md#1",
+      "returns_2025.md#1"
+    ],
+    "similarities": [
+      0.728319,
+      0.508153,
+      0.482398,
+      0.477565
+    ],
+    "recall_at_4": 1.0,
+    "hit_at_1": 1,
+    "hit_at_4": 1,
+    "all_sources_found": true,
+    "reciprocal_rank": 1.0,
+    "retrieval_seconds": 0.0488
+  },
+  {
+    "id": "R10",
+    "question": "Who approves a refund of INR 7000?",
+    "expected": [
+      "refunds.md#1"
+    ],
+    "retrieved": [
+      "refunds.md#1",
+      "credit_terms.md#1",
+      "cancellation.md#1",
+      "returns_2025.md#1"
+    ],
+    "similarities": [
+      0.728685,
+      0.580215,
+      0.576543,
+      0.56551
+    ],
+    "recall_at_4": 1.0,
+    "hit_at_1": 1,
+    "hit_at_4": 1,
+    "all_sources_found": true,
+    "reciprocal_rank": 1.0,
+    "retrieval_seconds": 0.0508
+  },
+  {
+    "id": "R11",
+    "question": "What is the current return window for opened items?",
+    "expected": [
+      "returns_2026.md#1"
+    ],
+    "retrieved": [
+      "returns_2025.md#1",
+      "returns_2026.md#1",
+      "refunds.md#1",
+      "stock.md#1"
+    ],
+    "similarities": [
+      0.787746,
+      0.768936,
+      0.611622,
+      0.607588
+    ],
+    "recall_at_4": 1.0,
+    "hit_at_1": 0,
+    "hit_at_4": 1,
+    "all_sources_found": true,
+    "reciprocal_rank": 0.5,
+    "retrieval_seconds": 0.0429
+  },
+  {
+    "id": "R12",
+    "question": "How did the opened-item return policy change between 2025 and 2026?",
+    "expected": [
+      "returns_2025.md#1",
+      "returns_2026.md#1"
+    ],
+    "retrieved": [
+      "returns_2026.md#1",
+      "returns_2025.md#1",
+      "stock.md#1",
+      "pricing.md#1"
+    ],
+    "similarities": [
+      0.840111,
+      0.824011,
+      0.656817,
+      0.642494
+    ],
+    "recall_at_4": 1.0,
+    "hit_at_1": 1,
+    "hit_at_4": 1,
+    "all_sources_found": true,
+    "reciprocal_rank": 1.0,
+    "retrieval_seconds": 0.0521
+  },
+  {
+    "id": "R13",
+    "question": "What should we do when a shipment is delayed more than five days?",
+    "expected": [
+      "shipping.md#1"
+    ],
+    "retrieved": [
+      "shipping.md#1",
+      "cancellation.md#1",
+      "returns_2025.md#1",
+      "returns_2026.md#1"
+    ],
+    "similarities": [
+      0.750605,
+      0.63462,
+      0.618724,
+      0.611729
+    ],
+    "recall_at_4": 1.0,
+    "hit_at_1": 1,
+    "hit_at_4": 1,
+    "all_sources_found": true,
+    "reciprocal_rank": 1.0,
+    "retrieval_seconds": 0.0467
+  },
+  {
+    "id": "R14",
+    "question": "What must be checked before promising a replacement?",
+    "expected": [
+      "stock.md#1"
+    ],
+    "retrieved": [
+      "stock.md#1",
+      "damaged_goods.md#1",
+      "returns_2026.md#1",
+      "refunds.md#1"
+    ],
+    "similarities": [
+      0.647786,
+      0.593772,
+      0.585514,
+      0.580082
+    ],
+    "recall_at_4": 1.0,
+    "hit_at_1": 1,
+    "hit_at_4": 1,
+    "all_sources_found": true,
+    "reciprocal_rank": 1.0,
+    "retrieval_seconds": 0.0467
+  },
+  {
+    "id": "R15",
+    "question": "How long is the warranty for pumps?",
+    "expected": [
+      "warranty.md#1"
+    ],
+    "retrieved": [
+      "warranty.md#1",
+      "returns_2026.md#1",
+      "returns_2025.md#1",
+      "refunds.md#1"
+    ],
+    "similarities": [
+      0.846298,
+      0.623209,
+      0.608695,
+      0.603062
+    ],
+    "recall_at_4": 1.0,
+    "hit_at_1": 1,
+    "hit_at_4": 1,
+    "all_sources_found": true,
+    "reciprocal_rank": 1.0,
+    "retrieval_seconds": 0.0454
+  }
+]

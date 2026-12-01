@@ -1,0 +1,16 @@
+{
+  "documents": 15,
+  "chunks": 15,
+  "unique_chunks": 15,
+  "duplicate_ids": 0,
+  "total_chunk_tokens": 452,
+  "min_chunk_tokens": 19,
+  "max_chunk_tokens": 60,
+  "average_chunk_tokens": 30.13,
+  "chunk_size": 500,
+  "chunk_overlap": 50,
+  "deterministic_chunking": true,
+  "synthetic_overlap_test": "pass",
+  "external_llm_api_calls": 0,
+  "status": "pass"
+}

@@ -392,3 +392,22 @@ Dual-provider support is retained for future use.
 
 These evaluation and reporting commands do not
 require additional LLM inference.
+
+<!-- CH04-RELEASE-SECTION -->
+## CH04 - Evidence-grounded policy assistant
+
+Desk supports local policy indexing, semantic retrieval,
+cited answers and grounded conversations.
+
+Commands:
+
+- `desk ingest`
+- `desk ask "What is the current return window?" --debug`
+- `desk chat --rag --provider azure`
+- `desk ask "General question" --general`
+
+The original CH02 streaming conversation remains available
+through `desk chat`.
+
+See [CH04 documentation](docs/challenges/CH04.md)
+and [KPI report](reports/CH04_KPI_REPORT.md).

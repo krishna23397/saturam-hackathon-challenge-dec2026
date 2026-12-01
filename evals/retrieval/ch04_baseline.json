@@ -1,0 +1,77 @@
+[
+  {
+    "id": "R01",
+    "question": "What discount applies to 340 units?",
+    "expected": ["bulk_pricing.md#1"]
+  },
+  {
+    "id": "R02",
+    "question": "Can an order that has already shipped be cancelled?",
+    "expected": ["cancellation.md#1"]
+  },
+  {
+    "id": "R03",
+    "question": "How should unresolved customer complaints be handled?",
+    "expected": ["complaints.md#1"]
+  },
+  {
+    "id": "R04",
+    "question": "What payment terms are available to approved businesses?",
+    "expected": ["credit_terms.md#1"]
+  },
+  {
+    "id": "R05",
+    "question": "What evidence is required for damaged goods?",
+    "expected": ["damaged_goods.md#1"]
+  },
+  {
+    "id": "R06",
+    "question": "How do I check the expected delivery status?",
+    "expected": ["delivery.md#1"]
+  },
+  {
+    "id": "R07",
+    "question": "What transport requirements apply to hazardous goods?",
+    "expected": ["hazardous_goods.md#1"]
+  },
+  {
+    "id": "R08",
+    "question": "Must order line prices match catalog prices?",
+    "expected": ["pricing.md#1"]
+  },
+  {
+    "id": "R09",
+    "question": "Can users access customer records from another tenant?",
+    "expected": ["privacy.md#1"]
+  },
+  {
+    "id": "R10",
+    "question": "Who approves a refund of INR 7000?",
+    "expected": ["refunds.md#1"]
+  },
+  {
+    "id": "R11",
+    "question": "What is the current return window for opened items?",
+    "expected": ["returns_2026.md#1"]
+  },
+  {
+    "id": "R12",
+    "question": "How did the opened-item return policy change between 2025 and 2026?",
+    "expected": ["returns_2025.md#1", "returns_2026.md#1"]
+  },
+  {
+    "id": "R13",
+    "question": "What should we do when a shipment is delayed more than five days?",
+    "expected": ["shipping.md#1"]
+  },
+  {
+    "id": "R14",
+    "question": "What must be checked before promising a replacement?",
+    "expected": ["stock.md#1"]
+  },
+  {
+    "id": "R15",
+    "question": "How long is the warranty for pumps?",
+    "expected": ["warranty.md#1"]
+  }
+]

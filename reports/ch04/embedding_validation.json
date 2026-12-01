@@ -1,0 +1,20 @@
+{
+  "model": "BAAI/bge-small-en-v1.5",
+  "device": "cpu",
+  "torch_version": "2.15.0+cpu",
+  "faiss_version": "1.16.0",
+  "max_sequence_length": 512,
+  "usable_tokens": 510,
+  "embedding_dimensions": 384,
+  "embedding_shape": [3, 384],
+  "chunk_compatibility": "pass",
+  "relevant_similarity": 0.7133,
+  "unrelated_similarity": 0.4667,
+  "similarity_gap": 0.2466,
+  "faiss_records": 3,
+  "retrieved_ids": [1, 0, 2],
+  "validation_seconds": 30.799,
+  "external_llm_api_calls": 0,
+  "status": "pass",
+  "limitation": "Small semantic similarity smoke test, not full retrieval evaluation."
+}

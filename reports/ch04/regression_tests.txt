@@ -1,0 +1,84 @@
+test_cost_calculation (test_ch01.TestChallenge01.test_cost_calculation) ... ok
+test_empty_input (test_ch01.TestChallenge01.test_empty_input) ... ok
+test_incomplete_response (test_ch01.TestChallenge01.test_incomplete_response) ... ok
+test_input_limit (test_ch01.TestChallenge01.test_input_limit) ... ok
+test_invalid_pricing (test_ch01.TestChallenge01.test_invalid_pricing) ... ok
+test_metadata_only_logging (test_ch01.TestChallenge01.test_metadata_only_logging) ... ok
+test_missing_pricing (test_ch01.TestChallenge01.test_missing_pricing) ... ok
+test_missing_usage (test_ch01.TestChallenge01.test_missing_usage) ... ok
+test_override_model_cost (test_ch01.TestChallenge01.test_override_model_cost) ... ok
+test_permanent_error (test_ch01.TestChallenge01.test_permanent_error) ... ok
+test_permanent_error_classification (test_ch01.TestChallenge01.test_permanent_error_classification) ... ok
+test_rate_limit_retry (test_ch01.TestChallenge01.test_rate_limit_retry) ... Attempt 1 failed: SimulatedRateLimit. Retrying in 1.01s...
+Attempt 2 failed: SimulatedRateLimit. Retrying in 2.22s...
+ok
+test_single_successful_call (test_ch01.TestChallenge01.test_single_successful_call) ... ok
+test_timeout_retry (test_ch01.TestChallenge01.test_timeout_retry) ... Attempt 1 failed: SimulatedTimeout. Retrying in 1.05s...
+Attempt 2 failed: SimulatedTimeout. Retrying in 2.18s...
+ok
+test_empty_history (test_ch02.TestMemory.test_empty_history) ... ok
+test_first_turn_pinned (test_ch02.TestMemory.test_first_turn_pinned) ... ok
+test_history_retained (test_ch02.TestMemory.test_history_retained) ... ok
+test_invalid_history (test_ch02.TestMemory.test_invalid_history) ... ok
+test_oversized_question (test_ch02.TestMemory.test_oversized_question) ... ok
+test_sliding_window (test_ch02.TestMemory.test_sliding_window) ... ok
+test_token_estimation (test_ch02.TestMemory.test_token_estimation) ... ok
+test_invalid_session_history (test_ch02.TestSessions.test_invalid_session_history) ... ok
+test_invalid_session_name (test_ch02.TestSessions.test_invalid_session_name) ... ok
+test_path_traversal (test_ch02.TestSessions.test_path_traversal) ... ok
+test_save_and_load (test_ch02.TestSessions.test_save_and_load) ... ok
+test_session_permissions (test_ch02.TestSessions.test_session_permissions) ... ok
+test_incomplete_response (test_ch02_streaming.TestStreaming.test_incomplete_response) ... ok
+test_missing_terminal_event (test_ch02_streaming.TestStreaming.test_missing_terminal_event) ... ok
+test_missing_usage (test_ch02_streaming.TestStreaming.test_missing_usage) ... ok
+test_no_retry_after_partial_output (test_ch02_streaming.TestStreaming.test_no_retry_after_partial_output) ... ok
+test_retry_before_output (test_ch02_streaming.TestStreaming.test_retry_before_output) ... 
+Retrying after ConnectionError in 1.21s...
+ok
+test_streaming_success (test_ch02_streaming.TestStreaming.test_streaming_success) ... ok
+test_azure_only (test_ch03_extraction.TestExtraction.test_azure_only) ... ok
+test_empty_email (test_ch03_extraction.TestExtraction.test_empty_email) ... ok
+test_first_pass_success (test_ch03_extraction.TestExtraction.test_first_pass_success) ... ok
+test_incomplete_response (test_ch03_extraction.TestExtraction.test_incomplete_response) ... ok
+test_metrics_for_every_repair (test_ch03_extraction.TestExtraction.test_metrics_for_every_repair) ... ok
+test_missing_token_usage (test_ch03_extraction.TestExtraction.test_missing_token_usage) ... ok
+test_model_refusal (test_ch03_extraction.TestExtraction.test_model_refusal) ... ok
+test_native_schema_enforcement (test_ch03_extraction.TestExtraction.test_native_schema_enforcement) ... ok
+test_permanent_failure (test_ch03_extraction.TestExtraction.test_permanent_failure) ... ok
+test_repair_limit_exhausted (test_ch03_extraction.TestExtraction.test_repair_limit_exhausted) ... ok
+test_repair_receives_validation_feedback (test_ch03_extraction.TestExtraction.test_repair_receives_validation_feedback) ... ok
+test_repair_success (test_ch03_extraction.TestExtraction.test_repair_success) ... ok
+test_second_repair_success (test_ch03_extraction.TestExtraction.test_second_repair_success) ... ok
+test_transport_retry (test_ch03_extraction.TestExtraction.test_transport_retry) ... ok
+test_duplicate_intent (test_ch03_schema.TestOrderRequest.test_duplicate_intent) ... ok
+test_invalid_confidence (test_ch03_schema.TestOrderRequest.test_invalid_confidence) ... ok
+test_invalid_date (test_ch03_schema.TestOrderRequest.test_invalid_date) ... ok
+test_invalid_intent (test_ch03_schema.TestOrderRequest.test_invalid_intent) ... ok
+test_missing_product (test_ch03_schema.TestOrderRequest.test_missing_product) ... ok
+test_missing_required_field (test_ch03_schema.TestOrderRequest.test_missing_required_field) ... ok
+test_negative_quantity (test_ch03_schema.TestOrderRequest.test_negative_quantity) ... ok
+test_quantity_as_string (test_ch03_schema.TestOrderRequest.test_quantity_as_string) ... ok
+test_quotation_without_intent (test_ch03_schema.TestOrderRequest.test_quotation_without_intent) ... ok
+test_status_without_line_items (test_ch03_schema.TestOrderRequest.test_status_without_line_items) ... ok
+test_unexpected_field (test_ch03_schema.TestOrderRequest.test_unexpected_field) ... ok
+test_valid_missing_optional_values (test_ch03_schema.TestOrderRequest.test_valid_missing_optional_values) ... ok
+test_valid_multi_intent (test_ch03_schema.TestOrderRequest.test_valid_multi_intent) ... ok
+test_valid_quotation (test_ch03_schema.TestOrderRequest.test_valid_quotation) ... ok
+test_zero_quantity (test_ch03_schema.TestOrderRequest.test_zero_quantity) ... ok
+test_empty_answer (test_ch04_rag.TestChallenge04.test_empty_answer) ... ok
+test_grounded_answer (test_ch04_rag.TestChallenge04.test_grounded_answer) ... ok
+test_invalid_answer_blocked (test_ch04_rag.TestChallenge04.test_invalid_answer_blocked) ... ok
+test_missing_citation (test_ch04_rag.TestChallenge04.test_missing_citation) ... ok
+test_missing_information_only (test_ch04_rag.TestChallenge04.test_missing_information_only) ... ok
+test_partial_answer (test_ch04_rag.TestChallenge04.test_partial_answer) ... ok
+test_provider_failure (test_ch04_rag.TestChallenge04.test_provider_failure) ... ok
+test_raw_followup_retrieval (test_ch04_rag.TestChallenge04.test_raw_followup_retrieval) ... ok
+test_responsible_abstention (test_ch04_rag.TestChallenge04.test_responsible_abstention) ... ok
+test_uncited_answer_line (test_ch04_rag.TestChallenge04.test_uncited_answer_line) ... ok
+test_unknown_citation (test_ch04_rag.TestChallenge04.test_unknown_citation) ... ok
+test_valid_citation (test_ch04_rag.TestChallenge04.test_valid_citation) ... ok
+
+----------------------------------------------------------------------
+Ran 73 tests in 0.251s
+
+OK

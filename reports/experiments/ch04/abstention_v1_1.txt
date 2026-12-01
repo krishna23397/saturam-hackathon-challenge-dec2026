@@ -1,0 +1,65 @@
+
+--- RETRIEVED EVIDENCE ---
+Rank 1: [hazardous_goods.md#1]
+Similarity: 0.410815
+# Hazardous Goods
+
+Effective date: 2026-01-01
+
+Hazardous goods require certified transport and manual review.
+
+Rank 2: [credit_terms.md#1]
+Similarity: 0.392528
+# Credit Terms
+
+Effective date: 2026-01-01
+
+Approved business customers receive net 30 payment terms.
+
+Rank 3: [returns_2025.md#1]
+Similarity: 0.38664
+# Returns 2025
+
+Effective date: 2025-01-01
+
+Opened items may be returned within 30 days.
+
+Rank 4: [returns_2026.md#1]
+Similarity: 0.385004
+# Returns 2026
+
+Effective date: 2026-01-01
+
+Opened items may be returned within 14 days. This supersedes the 2025 returns policy. Unopened items may be returned within 30 days.
+
+
+Desk | Meridian Supply Co.
+========================================
+not in the documents
+
+--- DESK ENGINEERING METRICS ---
+request_id: d3cec59b-4ff9-4da3-9335-da7252940b6e
+challenge: ch04
+provider: azure
+model: gpt-6.2-sol
+input_tokens: 492
+output_tokens: 8
+total_tokens: 500
+estimated_cost_usd: Unknown - pricing or usage unavailable
+latency_seconds: 2.29
+attempts: 1
+status: success
+error_type: Unknown
+stop_reason: completed
+simulated: False
+usage_complete: True
+prompt_version: ch04-v1.1
+retrieval_seconds: 0.2916
+retrieved_chunks: 4
+retrieved_citations: ['hazardous_goods.md#1', 'credit_terms.md#1', 'returns_2025.md#1', 'returns_2026.md#1']
+retrieved_context_tokens: 107
+citation_validation: pass
+citation_count: 0
+abstained: True
+answer_status: abstained
+end_to_end_seconds: 2.5832

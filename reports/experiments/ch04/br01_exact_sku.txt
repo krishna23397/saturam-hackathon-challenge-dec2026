@@ -1,0 +1,21 @@
+=== CH04 BREAK-IT: EXACT SKU ===
+
+=== CATALOG GROUND TRUTH ===
+201:MS-VLV-0200,2-inch brass valve,Valve,1267,80,2-inch brass
+
+=== POLICY COVERAGE ===
+SKU not present in policy documents
+
+=== SEMANTIC RETRIEVAL ===
+Query: MS-VLV-0200
+Retrieval seconds: 0.2896
+1 warranty.md#1 0.495624
+Exact SKU present: False
+2 privacy.md#1 0.487254
+Exact SKU present: False
+3 stock.md#1 0.47727
+Exact SKU present: False
+4 pricing.md#1 0.473477
+Exact SKU present: False
+Exact match found: False
+External LLM API calls: 0

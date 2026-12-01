@@ -360,3 +360,32 @@ No cross-provider cost superiority is claimed.
 
 See reports/CH03_KPI_REPORT.md and
 reports/CH03_KPI_SUMMARY.json.
+
+<!-- CH04-RELEASE-SECTION -->
+## CH04 - Naive RAG
+
+| KPI | Observed result |
+|---|---:|
+| Indexed policies | 15 |
+| Duplicate vector IDs | 0 |
+| Unchanged embedding reuse | 100% |
+| Recall@4 | 100% |
+| Hit@1 | 93.33% |
+| Hit@4 | 100% |
+| MRR@4 | 0.9667 |
+| Warm retrieval | 54.2 ms |
+| Matched acceptance before optimization | 66.67% |
+| Matched acceptance after optimization | 100% |
+| Automated regression tests | 73/73 |
+
+Full usage metrics: reports/CH04_KPI_SUMMARY.json.
+
+Release status: technical validation and
+preliminary security checks passed.
+
+Final measured usage:
+- Azure requests: 9
+- Input tokens: 4541
+- Output tokens: 517
+- Total tokens: 5058
+- Monetary cost: Unknown

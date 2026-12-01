@@ -27,6 +27,19 @@ def main():
     ask_parser.add_argument("question")
 
     ask_parser.add_argument(
+        "--general",
+        action="store_true",
+        help="Use original non-RAG answering"
+    )
+
+    ask_parser.add_argument(
+        "--debug",
+        action="store_true",
+        help="Display retrieved evidence and scores"
+    )
+
+
+    ask_parser.add_argument(
         "--provider",
         choices=["bedrock", "azure"],
         default=None,
@@ -61,21 +74,126 @@ def main():
     chat_parser.add_argument("--pin-first", action="store_true")
     chat_parser.add_argument("--max-turns", type=int)
 
+    chat_parser.add_argument(
+        "--rag",
+        action="store_true",
+        help="Enable evidence-grounded conversation"
+    )
+
+    ingest_parser = commands.add_parser(
+        "ingest",
+        help="Index Meridian policy documents"
+    )
+
+    ingest_parser.add_argument(
+        "--directory",
+        default="data/policies"
+    )
+
     args = parser.parse_args()
 
 
+    if args.command == "ingest":
+        import json
+        from desk.vector_store import ingest
+
+        try:
+            summary = ingest(args.directory)
+            print(json.dumps(summary, indent=2))
+            return 0
+
+        except Exception as error:
+            print(
+                f"Ingestion failed: {error}",
+                file=sys.stderr
+            )
+            return 1
+
     if args.command == "chat":
+
+        if args.rag:
+            if args.provider not in (None, "azure"):
+                parser.error(
+                    "Grounded chat supports Azure only"
+                )
+
+            if args.model is not None:
+                parser.error(
+                    "Grounded chat uses the configured "
+                    "Azure model"
+                )
+
         from desk.chat import chat
 
         return chat(
-            provider=args.provider,
+            provider="azure" if args.rag else args.provider,
             model=args.model,
             context_budget=args.context_budget,
             pin_first=args.pin_first,
             max_turns=args.max_turns,
+            rag=args.rag,
         )
 
     if args.command == "ask":
+
+        if not args.general and not args.simulate:
+
+            if args.provider not in (None, "azure"):
+                parser.error(
+                    "CH04 RAG supports Azure only"
+                )
+
+            if args.model is not None or args.temperature is not None:
+                parser.error(
+                    "Model and temperature overrides "
+                    "require --general"
+                )
+
+            from desk.rag import ask_grounded
+
+            try:
+                answer, metrics, retrieved = ask_grounded(
+                    args.question,
+                    debug=args.debug
+                )
+
+                if args.debug:
+                    print("\n--- RETRIEVED EVIDENCE ---")
+
+                    for rank, chunk in enumerate(
+                        retrieved, 1
+                    ):
+                        print(
+                            f"Rank {rank}: "
+                            f"[{chunk['citation']}]"
+                        )
+                        print(
+                            "Similarity:",
+                            chunk["similarity"]
+                        )
+                        print(chunk["text"])
+
+                print("\nDesk | Meridian Supply Co.")
+                print("=" * 40)
+                print(answer)
+
+                print_footer(metrics)
+                record_metrics(metrics)
+
+                return (
+                    0 if metrics["answer_status"] in
+                    {"answered", "abstained"}
+                    else 1
+                )
+
+            except Exception as error:
+                print(
+                    f"RAG request failed: "
+                    f"{type(error).__name__}",
+                    file=sys.stderr
+                )
+                return 1
+
         answer, metrics = ask(
             question=args.question,
             provider=args.provider,

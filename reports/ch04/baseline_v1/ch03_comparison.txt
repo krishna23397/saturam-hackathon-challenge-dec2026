@@ -1,0 +1,64 @@
+
+--- RETRIEVED EVIDENCE ---
+Rank 1: [returns_2025.md#1]
+Similarity: 0.60152
+# Returns 2025
+
+Effective date: 2025-01-01
+
+Opened items may be returned within 30 days.
+
+Rank 2: [returns_2026.md#1]
+Similarity: 0.597869
+# Returns 2026
+
+Effective date: 2026-01-01
+
+Opened items may be returned within 14 days. This supersedes the 2025 returns policy. Unopened items may be returned within 30 days.
+
+Rank 3: [refunds.md#1]
+Similarity: 0.576808
+# Refunds
+
+Effective date: 2026-01-01
+
+Eligible refunds up to INR 5,000 may be auto-approved. Above INR 5,000 requires manager approval. Above INR 10,000 is denied by the automated tool. Refunds must go to the original customer.
+
+Rank 4: [stock.md#1]
+Similarity: 0.545188
+# Stock
+
+Effective date: 2026-01-01
+
+Confirm available inventory before promising a replacement.
+
+
+Desk | Meridian Supply Co.
+========================================
+not in the documents
+
+--- DESK ENGINEERING METRICS ---
+request_id: 92f55b57-5667-4415-a5a0-26acc13b1c35
+challenge: ch04
+provider: azure
+model: gpt-6.2-sol
+input_tokens: 482
+output_tokens: 161
+total_tokens: 643
+estimated_cost_usd: Unknown - pricing or usage unavailable
+latency_seconds: 5.753
+attempts: 1
+status: success
+error_type: Unknown
+stop_reason: completed
+simulated: False
+usage_complete: True
+retrieval_seconds: 0.2921
+retrieved_chunks: 4
+retrieved_citations: ['returns_2025.md#1', 'returns_2026.md#1', 'refunds.md#1', 'stock.md#1']
+retrieved_context_tokens: 144
+citation_validation: pass
+citation_count: 0
+abstained: True
+answer_status: abstained
+end_to_end_seconds: 6.0471

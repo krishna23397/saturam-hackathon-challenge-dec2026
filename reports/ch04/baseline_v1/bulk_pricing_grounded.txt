@@ -1,0 +1,68 @@
+
+--- RETRIEVED EVIDENCE ---
+Rank 1: [pricing.md#1]
+Similarity: 0.658941
+# Pricing
+
+Effective date: 2026-01-01
+
+Order line prices must match the catalog unless an approved discount is recorded.
+
+Rank 2: [bulk_pricing.md#1]
+Similarity: 0.641104
+# Bulk Pricing
+
+Effective date: 2026-01-01
+
+| Quantity | Discount |
+|---|---|
+| 1–99 | 0% |
+| 100–299 | 5% |
+| 300+ | 12% |
+
+Rank 3: [cancellation.md#1]
+Similarity: 0.588375
+# Cancellation
+
+Effective date: 2026-01-01
+
+Pending orders may be cancelled with approval. Shipped orders cannot be cancelled.
+
+Rank 4: [credit_terms.md#1]
+Similarity: 0.57329
+# Credit Terms
+
+Effective date: 2026-01-01
+
+Approved business customers receive net 30 payment terms.
+
+
+Desk | Meridian Supply Co.
+========================================
+An order of 340 units qualifies for a 12% bulk discount. [bulk_pricing.md#1]
+
+--- DESK ENGINEERING METRICS ---
+request_id: 0f546a59-c49f-45e8-bb86-c7c3a42af341
+challenge: ch04
+provider: azure
+model: gpt-6.2-sol
+input_tokens: 432
+output_tokens: 27
+total_tokens: 459
+estimated_cost_usd: Unknown - pricing or usage unavailable
+latency_seconds: 2.195
+attempts: 1
+status: success
+error_type: Unknown
+stop_reason: completed
+simulated: False
+usage_complete: True
+retrieval_seconds: 0.288
+retrieved_chunks: 4
+retrieved_citations: ['pricing.md#1', 'bulk_pricing.md#1', 'cancellation.md#1', 'credit_terms.md#1']
+retrieved_context_tokens: 120
+citation_validation: pass
+citation_count: 1
+abstained: False
+answer_status: answered
+end_to_end_seconds: 2.4842

@@ -10,7 +10,13 @@ requires-python = ">=3.10"
 dependencies = [
     "boto3",
     "openai",
-    "python-dotenv"
+    "python-dotenv",
+    "pydantic>=2,<3",
+    "matplotlib",
+    "numpy",
+    "torch",
+    "sentence-transformers",
+    "faiss-cpu"
 ]
 
 [project.scripts]

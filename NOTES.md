@@ -355,3 +355,34 @@ Actual provider pricing remains unavailable.
 - Live recovery evaluation.
 - Confidence calibration.
 - Production-scale business validation.
+
+<!-- CH04-RELEASE-SECTION -->
+## CH04 - Break-it findings
+
+1. Exact SKU retrieval failed because the catalog was not
+   part of the indexed policy corpus.
+
+2. The table-based bulk pricing question correctly returned
+   12% for 340 units.
+
+3. The outdated returns policy ranked first, but generation
+   correctly selected the superseding 2026 policy.
+
+4. The vague follow-up retrieved the correct bulk policy
+   at rank 1 without query rewriting.
+
+5. The 15-question benchmark achieved 100% Recall@4
+   and 0.9667 MRR@4.
+
+6. Initial excessive abstention was corrected through
+   prompt optimization. Matched acceptance improved
+   from 2/3 to 3/3.
+
+7. Grounded chat intentionally buffers answers before
+   citation validation.
+
+8. Citation validation does not establish semantic
+   faithfulness. Missing-information handling is permissive.
+
+9. An accidental question entered at the shell produced
+   "Command not found". This was not an application failure.

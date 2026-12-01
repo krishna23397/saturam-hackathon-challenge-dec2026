@@ -1,0 +1,18 @@
+
+Question: What about for bulk?
+Retrieval seconds: 0.5895
+1 bulk_pricing.md#1 0.730821
+2 stock.md#1 0.521087
+3 returns_2025.md#1 0.518753
+4 returns_2026.md#1 0.507103
+Bulk policy retrieved: True
+
+Question: What bulk pricing discounts apply to customer orders?
+Retrieval seconds: 0.0543
+1 bulk_pricing.md#1 0.770005
+2 pricing.md#1 0.663653
+3 cancellation.md#1 0.606704
+4 credit_terms.md#1 0.57379
+Bulk policy retrieved: True
+
+External LLM API calls: 0

@@ -17,6 +17,7 @@ def chat(
     context_budget=None,
     pin_first=False,
     max_turns=None,
+    rag=False,
 ):
 
     load_dotenv()
@@ -24,6 +25,10 @@ def chat(
     provider = provider or os.getenv(
         "LLM_PROVIDER", "bedrock"
     )
+
+    if rag and provider != "azure":
+        print("Grounded chat requires Azure.")
+        return 1
 
     if provider not in ("bedrock", "azure"):
         print("Unsupported provider.")
@@ -78,7 +83,10 @@ def chat(
     turn = 0
 
     print("\nDesk | Meridian Supply Co.")
-    print("Challenge 2 - Conversation")
+    print(
+        "Challenge 4 - Grounded Conversation"
+        if rag else "Challenge 2 - Conversation"
+    )
     print(f"Provider: {provider}")
     print(f"Model: {model}")
     print(f"Estimated context budget: {budget}")
@@ -204,19 +212,59 @@ def chat(
 
         print("Desk: ", end="", flush=True)
 
-        answer, metrics = stream_reply(
-            provider,
-            model,
-            context["messages"],
-            max_tokens=max_output,
-            on_text=lambda text: print(
-                text, end="", flush=True
-            ),
-        )
+        if rag:
+            from desk.rag import ask_grounded
+
+            try:
+                answer, metrics, retrieved = ask_grounded(
+                    question,
+                    history=[
+                        message
+                        for message in context["messages"][:-1]
+                        if message["role"] in (
+                            "user", "assistant"
+                        )
+                    ]
+                )
+            except Exception as error:
+                print(
+                    f"Grounded request failed: "
+                    f"{type(error).__name__}"
+                )
+                continue
+
+            print(answer)
+
+            print("Retrieved evidence:")
+
+            for rank, chunk in enumerate(retrieved, 1):
+                print(
+                    rank,
+                    chunk["citation"],
+                    chunk["similarity"]
+                )
+
+        else:
+            answer, metrics = stream_reply(
+                provider,
+                model,
+                context["messages"],
+                max_tokens=max_output,
+                on_text=lambda text: print(
+                    text, end="", flush=True
+                ),
+            )
 
         print()
 
-        if metrics["status"] == "success":
+        if (
+            metrics["status"] == "success"
+            and (
+                not rag
+                or metrics.get("answer_status")
+                in ("answered", "abstained")
+            )
+        ):
 
             history.extend([
                 {

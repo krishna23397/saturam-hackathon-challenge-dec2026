@@ -113,7 +113,8 @@ def build_client(provider, timeout):
 
 def invoke(
     client, provider, model, question,
-    max_tokens, temperature=None
+    max_tokens, temperature=None,
+    instructions=None
 ):
     """Execute one model request."""
 
@@ -125,7 +126,7 @@ def invoke(
 
         response = client.converse(
             modelId=model,
-            system=[{"text": SYSTEM_PROMPT}],
+            system=[{"text": instructions or SYSTEM_PROMPT}],
             messages=[
                 {
                     "role": "user",
@@ -152,7 +153,7 @@ def invoke(
 
     params = {
         "model": model,
-        "instructions": SYSTEM_PROMPT,
+        "instructions": instructions or SYSTEM_PROMPT,
         "input": question,
         "max_output_tokens": max_tokens,
     }
@@ -178,6 +179,8 @@ def ask(
     model=None,
     temperature=None,
     simulate=None,
+    instructions=None,
+    challenge="ch01",
 ):
     """Return answer and operational metrics."""
 
@@ -191,7 +194,7 @@ def ask(
 
     metrics = {
         "request_id": str(uuid.uuid4()),
-        "challenge": "ch01",
+        "challenge": challenge,
         "provider": provider,
         "model": None,
         "input_tokens": None,
@@ -276,6 +279,8 @@ def ask(
                     question,
                     max_tokens,
                     temperature,
+                    **({"instructions": instructions}
+                       if instructions is not None else {}),
                 )
 
                 metrics["input_tokens"] = input_tokens

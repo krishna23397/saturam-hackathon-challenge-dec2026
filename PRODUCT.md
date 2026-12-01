@@ -157,3 +157,26 @@ Actual savings remain subject to production validation.
 
 Connect Desk to Meridian's enterprise policy documents
 using Retrieval-Augmented Generation.
+
+<!-- CH04-RELEASE-SECTION -->
+## CH04 - Trusted enterprise knowledge
+
+Product capability: evidence-grounded policy assistance.
+
+Customer value hypothesis: more consistent answers and
+fewer unsupported policy commitments.
+
+Demonstrated value:
+- Correct cited policy answers.
+- Responsible abstention.
+- Partial answers when some evidence is missing.
+- Measured retrieval quality.
+- Reuse of unchanged document embeddings.
+
+Product decisions:
+- Measure usefulness alongside hallucination prevention.
+- Keep local retrieval independent of external LLM calls.
+- Preserve historical defects and optimization evidence.
+- Defer advanced retrieval to CH05.
+
+Business ROI and production readiness remain unverified.

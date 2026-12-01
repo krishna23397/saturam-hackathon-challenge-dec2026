@@ -77,6 +77,16 @@ def record_metrics(metrics):
         "email_id",
         "repair_attempt",
         "prompt_version",
+        "retrieval_seconds",
+        "retrieved_chunks",
+        "retrieved_citations",
+        "retrieved_context_tokens",
+        "citation_validation",
+        "citation_count",
+        "citation_error",
+        "abstained",
+        "answer_status",
+        "end_to_end_seconds",
     }
 
     record = {
