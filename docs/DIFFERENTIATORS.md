@@ -184,3 +184,8 @@ FinOps and evidence-driven architectural decisions.
 Every new capability must demonstrate a business
 purpose, a measurable outcome, a governance
 mechanism and supporting evidence.
+
+<!-- CH06-PRODUCT-INCREMENT -->
+## CH06 — Evidence-backed controlled execution
+
+Tool Trust Gateway separates model proposals from execution. Catalog defect resolution demonstrates continuous quality improvement beyond schema validity. Break-it drives product prioritization. See [CH06](challenges/CH06.md) and [decisions](decisions/CH06.md).

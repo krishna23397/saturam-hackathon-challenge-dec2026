@@ -1,0 +1,85 @@
+{
+  "variants": {
+    "baseline": {
+      "scenarios": 12,
+      "selection_correct": 12,
+      "arguments": 12,
+      "valid_arguments": 12
+    },
+    "bad_description": {
+      "scenarios": 12,
+      "selection_correct": 12,
+      "arguments": 12,
+      "valid_arguments": 12
+    }
+  },
+  "model_requests": 40,
+  "known_tokens": 27803,
+  "tokens_by_purpose": {
+    "selection_benchmark_bad_description": 6412,
+    "selection_benchmark_baseline": 7900,
+    "tool_answer_generation": 8092,
+    "tool_selection": 5399
+  },
+  "usage_complete": 40,
+  "live_tool_calls": 11,
+  "successful_tool_calls": 10,
+  "tool_errors": {
+    "ORDER_NOT_FOUND": 1
+  },
+  "full_tests": 159,
+  "ch06_tests": 63,
+  "seed_hashes": {
+    "data/orders.db": "81270699663c762b4a383957936dd9ce674195bbeca439dd8abef26a7df79c51",
+    "data/catalog.csv": "8b08034cef38efe3d1b89fd6bf60f41f29c58348c4f6bb32019c6bd07cb7c4da"
+  },
+  "catalog_replay": [
+    {
+      "variant": "baseline",
+      "case": "S05",
+      "query": "pump",
+      "matched": 26,
+      "returned": 3
+    },
+    {
+      "variant": "baseline",
+      "case": "S06",
+      "query": "valve",
+      "matched": 32,
+      "returned": 20
+    },
+    {
+      "variant": "bad_description",
+      "case": "S05",
+      "query": "pumps",
+      "matched": 26,
+      "returned": 3
+    },
+    {
+      "variant": "bad_description",
+      "case": "S06",
+      "query": "valves",
+      "matched": 32,
+      "returned": 20
+    }
+  ],
+  "break_it_manual_coverage": {
+    "orders": {
+      "achieved": 0,
+      "target": 5
+    },
+    "inventory lines": {
+      "achieved": 0,
+      "target": 11
+    },
+    "policy": {
+      "achieved": 1,
+      "target": 1
+    },
+    "personalized drafts": {
+      "achieved": 0,
+      "target": 5
+    }
+  },
+  "cost_usd": null
+}

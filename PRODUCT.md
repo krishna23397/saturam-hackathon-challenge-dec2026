@@ -234,3 +234,17 @@ CH06 tool calling addresses the observed gap
 between knowledge assistance and live operations.
 
 [Detailed product case study](docs/challenges/CH05.md)
+
+<!-- CH06-PRODUCT-INCREMENT -->
+## CH06 — Controlled operational intelligence
+
+Persona: customer service representative. Outcome hypothesis: fewer manual lookups and arithmetic errors; not measured. Acceptance: validated order, stock, catalog, arithmetic and policy tools; controlled errors; traceable results.
+
+| Task | Achieved | Target |
+|---|---:|---:|
+| orders | 0 | 5 |
+| inventory lines | 0 | 11 |
+| policy | 1 | 1 |
+| personalized drafts | 0 | 5 |
+
+Prioritize customer discovery and dependent execution in CH07. Read-only synthetic data; no authenticated tenant isolation, no historical replenishment evidence, no stock reservation, no real email sending. One tool round, sequential execution within a batch, no global deadline. Final-answer grounding is prompt-based. Audit correlation is session-level; provider call IDs and gateway IDs differ. Policy retrieval may miss relevant evidence. Monetary cost is unknown without verified rates. Azure only; Bedrock requires authorization. No production readiness or measured ROI claim.

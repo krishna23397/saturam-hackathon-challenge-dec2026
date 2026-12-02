@@ -470,3 +470,28 @@ customer-facing request path.
 
 These results represent a controlled hackathon
 benchmark, not production performance guarantees.
+
+<!-- CH06-PRODUCT-INCREMENT -->
+## CH06 — Controlled Tool Execution
+
+Five validated business functions, native SDK orchestration and evidence-driven improvement.
+
+| Measure | Observed |
+|---|---|
+| Full regression | 159 passing tests |
+| CH06 regression | 63 passing tests |
+| Live model requests | 40 |
+| Known tokens | 27,803 |
+| Complete usage records | 40 |
+| Successful tool calls | 10/11 |
+| Monetary cost | Unknown |
+| baseline: selection / schema | 12/12 / 12/12 |
+| bad_description: selection / schema | 12/12 / 12/12 |
+
+![Selection](reports/charts/ch06_selection.png)
+
+![FinOps](reports/charts/ch06_finops.png)
+
+[Design and acceptance](docs/challenges/CH06.md) · [Decisions](docs/decisions/CH06.md) · [Learning](docs/learning/CH06.md)
+
+CH07–CH10 are the next target; CH11–CH15 remain future roadmap. Release tag pending until Git verification.

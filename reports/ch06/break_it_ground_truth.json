@@ -1,0 +1,82 @@
+{
+  "as_of": "2026-12-02",
+  "lines": [
+    {
+      "order_id": "MS-10000",
+      "expected_date": "2026-11-15",
+      "sku": "MS-VLV-0140",
+      "quantity": 17,
+      "stock": 372
+    },
+    {
+      "order_id": "MS-10000",
+      "expected_date": "2026-11-15",
+      "sku": "MS-PMP-0181",
+      "quantity": 1,
+      "stock": 317
+    },
+    {
+      "order_id": "MS-10000",
+      "expected_date": "2026-11-15",
+      "sku": "MS-PIP-0078",
+      "quantity": 18,
+      "stock": 384
+    },
+    {
+      "order_id": "MS-10000",
+      "expected_date": "2026-11-15",
+      "sku": "MS-BRG-0157",
+      "quantity": 10,
+      "stock": 462
+    },
+    {
+      "order_id": "MS-10001",
+      "expected_date": "2026-11-15",
+      "sku": "MS-VLV-0035",
+      "quantity": 9,
+      "stock": 443
+    },
+    {
+      "order_id": "MS-10002",
+      "expected_date": "2026-11-15",
+      "sku": "MS-PIP-0028",
+      "quantity": 18,
+      "stock": 40
+    },
+    {
+      "order_id": "MS-10003",
+      "expected_date": "2026-11-15",
+      "sku": "MS-VLV-0070",
+      "quantity": 20,
+      "stock": 305
+    },
+    {
+      "order_id": "MS-10003",
+      "expected_date": "2026-11-15",
+      "sku": "MS-PIP-0073",
+      "quantity": 7,
+      "stock": 270
+    },
+    {
+      "order_id": "MS-10004",
+      "expected_date": "2026-11-15",
+      "sku": "MS-PIP-0053",
+      "quantity": 9,
+      "stock": 467
+    },
+    {
+      "order_id": "MS-10004",
+      "expected_date": "2026-11-15",
+      "sku": "MS-PMP-0176",
+      "quantity": 17,
+      "stock": 345
+    },
+    {
+      "order_id": "MS-10004",
+      "expected_date": "2026-11-15",
+      "sku": "MS-PIP-0163",
+      "quantity": 16,
+      "stock": 338
+    }
+  ]
+}

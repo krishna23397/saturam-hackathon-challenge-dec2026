@@ -1,0 +1,58 @@
+baseline S01 PASS expected= ['get_order'] actual= ['get_order']
+baseline S02 PASS expected= ['get_order'] actual= ['get_order']
+baseline S03 PASS expected= ['check_stock'] actual= ['check_stock']
+baseline S04 PASS expected= ['check_stock'] actual= ['check_stock']
+baseline S05 PASS expected= ['search_catalog'] actual= ['search_catalog']
+baseline S06 PASS expected= ['search_catalog'] actual= ['search_catalog']
+baseline S07 PASS expected= ['calculate'] actual= ['calculate']
+baseline S08 PASS expected= ['calculate'] actual= ['calculate']
+baseline S09 PASS expected= ['search_policies'] actual= ['search_policies']
+baseline S10 PASS expected= ['search_policies'] actual= ['search_policies']
+baseline S11 PASS expected= ['get_order', 'check_stock'] actual= ['get_order', 'check_stock']
+baseline S12 PASS expected= [] actual= []
+bad_description S01 PASS expected= ['get_order'] actual= ['get_order']
+bad_description S02 PASS expected= ['get_order'] actual= ['get_order']
+bad_description S03 PASS expected= ['check_stock'] actual= ['check_stock']
+bad_description S04 PASS expected= ['check_stock'] actual= ['check_stock']
+bad_description S05 PASS expected= ['search_catalog'] actual= ['search_catalog']
+bad_description S06 PASS expected= ['search_catalog'] actual= ['search_catalog']
+bad_description S07 PASS expected= ['calculate'] actual= ['calculate']
+bad_description S08 PASS expected= ['calculate'] actual= ['calculate']
+bad_description S09 PASS expected= ['search_policies'] actual= ['search_policies']
+bad_description S10 PASS expected= ['search_policies'] actual= ['search_policies']
+bad_description S11 PASS expected= ['get_order', 'check_stock'] actual= ['get_order', 'check_stock']
+bad_description S12 PASS expected= [] actual= []
+
+BENCHMARK SUMMARY
+{
+  "baseline": {
+    "scenarios": 12,
+    "correct_selection": 12,
+    "selection_accuracy_pct": 100.0,
+    "completed_model_requests": 12,
+    "requested_tools": 12,
+    "valid_arguments": 12,
+    "argument_validity_pct": 100.0,
+    "known_tokens": 7900,
+    "usage_complete_requests": 12,
+    "avg_latency_seconds": 1.897,
+    "attempts": 12
+  },
+  "bad_description": {
+    "scenarios": 12,
+    "correct_selection": 12,
+    "selection_accuracy_pct": 100.0,
+    "completed_model_requests": 12,
+    "requested_tools": 12,
+    "valid_arguments": 12,
+    "argument_validity_pct": 100.0,
+    "known_tokens": 6412,
+    "usage_complete_requests": 12,
+    "avg_latency_seconds": 2.596,
+    "attempts": 12
+  },
+  "accuracy_degradation_pp": 0.0,
+  "registry_unchanged": true,
+  "seed_data_unchanged": true,
+  "business_tools_executed": 0
+}

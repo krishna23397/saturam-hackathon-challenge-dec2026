@@ -479,3 +479,19 @@ controlled tool execution in CH06.
 - Persistent advanced indexing.
 - Production-scale performance testing.
 - Realised business ROI measurement.
+
+<!-- CH06-PRODUCT-INCREMENT -->
+## CH06 — Experiments, RCA and limitations
+
+The catalog diagnostic before remediation returned 40 matches each for pump and valve, and zero for pumps and valves (operator-observed terminal output). Literal substring matching caused the defect. Explicit domain aliases fixed it; six regression tests cover plural equivalence, filters, case, SKU and unknown keywords. No extra model calls were needed. This is not evidence that misleading descriptions caused the variation.
+
+The description ablation retains meaningful tool names, schemas and system instructions. One run of 12 scenarios per variant cannot establish general robustness or a causal latency effect. Schema validity is not semantic correctness.
+
+| Task | Achieved | Target |
+|---|---:|---:|
+| orders | 0 | 5 |
+| inventory lines | 0 | 11 |
+| policy | 1 | 1 |
+| personalized drafts | 0 | 5 |
+
+Read-only synthetic data; no authenticated tenant isolation, no historical replenishment evidence, no stock reservation, no real email sending. One tool round, sequential execution within a batch, no global deadline. Final-answer grounding is prompt-based. Audit correlation is session-level; provider call IDs and gateway IDs differ. Policy retrieval may miss relevant evidence. Monetary cost is unknown without verified rates. Azure only; Bedrock requires authorization. No production readiness or measured ROI claim.

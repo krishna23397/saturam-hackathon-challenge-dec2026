@@ -1,0 +1,32 @@
+{
+  "baseline": {
+    "scenarios": 12,
+    "correct_selection": 12,
+    "selection_accuracy_pct": 100.0,
+    "completed_model_requests": 12,
+    "requested_tools": 12,
+    "valid_arguments": 12,
+    "argument_validity_pct": 100.0,
+    "known_tokens": 7900,
+    "usage_complete_requests": 12,
+    "avg_latency_seconds": 1.897,
+    "attempts": 12
+  },
+  "bad_description": {
+    "scenarios": 12,
+    "correct_selection": 12,
+    "selection_accuracy_pct": 100.0,
+    "completed_model_requests": 12,
+    "requested_tools": 12,
+    "valid_arguments": 12,
+    "argument_validity_pct": 100.0,
+    "known_tokens": 6412,
+    "usage_complete_requests": 12,
+    "avg_latency_seconds": 2.596,
+    "attempts": 12
+  },
+  "accuracy_degradation_pp": 0.0,
+  "registry_unchanged": true,
+  "seed_data_unchanged": true,
+  "business_tools_executed": 0
+}

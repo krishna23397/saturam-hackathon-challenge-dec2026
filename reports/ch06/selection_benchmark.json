@@ -1,0 +1,932 @@
+[
+  {
+    "variant": "baseline",
+    "case_id": "S01",
+    "question": "Where is order MS-10422?",
+    "expected": [
+      "get_order"
+    ],
+    "actual": [
+      "get_order"
+    ],
+    "selection_correct": true,
+    "completed": true,
+    "arguments": [
+      {
+        "tool": "get_order",
+        "arguments": "{\"order_id\":\"MS-10422\"}",
+        "schema_valid": true
+      }
+    ],
+    "metrics": {
+      "request_id": "aeaec34a-3ccf-49bd-b43c-f042a27e5298",
+      "session_id": "a830dfb2-e0ff-4efb-adb6-88719e1277d3",
+      "challenge": "ch06",
+      "provider": "azure",
+      "model": "gpt-6.2-sol",
+      "purpose": "selection_benchmark_baseline",
+      "attempts": 1,
+      "status": "success",
+      "simulated": false,
+      "usage_complete": true,
+      "input_tokens": 622,
+      "output_tokens": 22,
+      "total_tokens": 644,
+      "estimated_cost_usd": null,
+      "error_type": null,
+      "stop_reason": "completed",
+      "latency_seconds": 3.022044
+    }
+  },
+  {
+    "variant": "baseline",
+    "case_id": "S02",
+    "question": "Has MS-10000 been delivered?",
+    "expected": [
+      "get_order"
+    ],
+    "actual": [
+      "get_order"
+    ],
+    "selection_correct": true,
+    "completed": true,
+    "arguments": [
+      {
+        "tool": "get_order",
+        "arguments": "{\"order_id\":\"MS-10000\"}",
+        "schema_valid": true
+      }
+    ],
+    "metrics": {
+      "request_id": "44cc9f8a-5052-4888-80a3-e5cb0037071a",
+      "session_id": "daf6a841-1e0e-490c-9c73-fb8f948aa6e1",
+      "challenge": "ch06",
+      "provider": "azure",
+      "model": "gpt-6.2-sol",
+      "purpose": "selection_benchmark_baseline",
+      "attempts": 1,
+      "status": "success",
+      "simulated": false,
+      "usage_complete": true,
+      "input_tokens": 622,
+      "output_tokens": 22,
+      "total_tokens": 644,
+      "estimated_cost_usd": null,
+      "error_type": null,
+      "stop_reason": "completed",
+      "latency_seconds": 1.946272
+    }
+  },
+  {
+    "variant": "baseline",
+    "case_id": "S03",
+    "question": "How many MS-PMP-0001 units are in stock?",
+    "expected": [
+      "check_stock"
+    ],
+    "actual": [
+      "check_stock"
+    ],
+    "selection_correct": true,
+    "completed": true,
+    "arguments": [
+      {
+        "tool": "check_stock",
+        "arguments": "{\"sku\":\"MS-PMP-0001\"}",
+        "schema_valid": true
+      }
+    ],
+    "metrics": {
+      "request_id": "d09e952f-a62f-4a2f-9051-349281544813",
+      "session_id": "ecb0d14e-e7e4-4f51-85be-1640026153a8",
+      "challenge": "ch06",
+      "provider": "azure",
+      "model": "gpt-6.2-sol",
+      "purpose": "selection_benchmark_baseline",
+      "attempts": 1,
+      "status": "success",
+      "simulated": false,
+      "usage_complete": true,
+      "input_tokens": 627,
+      "output_tokens": 23,
+      "total_tokens": 650,
+      "estimated_cost_usd": null,
+      "error_type": null,
+      "stop_reason": "completed",
+      "latency_seconds": 1.767319
+    }
+  },
+  {
+    "variant": "baseline",
+    "case_id": "S04",
+    "question": "Check inventory for MS-VLV-0140.",
+    "expected": [
+      "check_stock"
+    ],
+    "actual": [
+      "check_stock"
+    ],
+    "selection_correct": true,
+    "completed": true,
+    "arguments": [
+      {
+        "tool": "check_stock",
+        "arguments": "{\"sku\":\"MS-VLV-0140\"}",
+        "schema_valid": true
+      }
+    ],
+    "metrics": {
+      "request_id": "454ed618-862e-4f37-ad24-453ca20b7a02",
+      "session_id": "05f2cbcf-82ee-43ea-aa41-62e35a7b7897",
+      "challenge": "ch06",
+      "provider": "azure",
+      "model": "gpt-6.2-sol",
+      "purpose": "selection_benchmark_baseline",
+      "attempts": 1,
+      "status": "success",
+      "simulated": false,
+      "usage_complete": true,
+      "input_tokens": 624,
+      "output_tokens": 23,
+      "total_tokens": 647,
+      "estimated_cost_usd": null,
+      "error_type": null,
+      "stop_reason": "completed",
+      "latency_seconds": 1.923636
+    }
+  },
+  {
+    "variant": "baseline",
+    "case_id": "S05",
+    "question": "Find three pumps below INR 1500 in stock.",
+    "expected": [
+      "search_catalog"
+    ],
+    "actual": [
+      "search_catalog"
+    ],
+    "selection_correct": true,
+    "completed": true,
+    "arguments": [
+      {
+        "tool": "search_catalog",
+        "arguments": "{\"query\":\"pump\",\"filters\":{\"max_price\":1499,\"in_stock\":true,\"limit\":3}}",
+        "schema_valid": true
+      }
+    ],
+    "metrics": {
+      "request_id": "b1225431-c8e6-4398-bdd8-18ed0ae97fbc",
+      "session_id": "0af41b0e-1daf-4c13-aad4-efc5129ca719",
+      "challenge": "ch06",
+      "provider": "azure",
+      "model": "gpt-6.2-sol",
+      "purpose": "selection_benchmark_baseline",
+      "attempts": 1,
+      "status": "success",
+      "simulated": false,
+      "usage_complete": true,
+      "input_tokens": 625,
+      "output_tokens": 35,
+      "total_tokens": 660,
+      "estimated_cost_usd": null,
+      "error_type": null,
+      "stop_reason": "completed",
+      "latency_seconds": 1.750199
+    }
+  },
+  {
+    "variant": "baseline",
+    "case_id": "S06",
+    "question": "Show valves costing less than INR 2000.",
+    "expected": [
+      "search_catalog"
+    ],
+    "actual": [
+      "search_catalog"
+    ],
+    "selection_correct": true,
+    "completed": true,
+    "arguments": [
+      {
+        "tool": "search_catalog",
+        "arguments": "{\"query\":\"valve\",\"filters\":{\"max_price\":1999,\"limit\":20}}",
+        "schema_valid": true
+      }
+    ],
+    "metrics": {
+      "request_id": "972e3eec-b9eb-46a1-be90-5a7436015e81",
+      "session_id": "fc500a89-d405-4e23-a297-8f5b0475f76c",
+      "challenge": "ch06",
+      "provider": "azure",
+      "model": "gpt-6.2-sol",
+      "purpose": "selection_benchmark_baseline",
+      "attempts": 1,
+      "status": "success",
+      "simulated": false,
+      "usage_complete": true,
+      "input_tokens": 624,
+      "output_tokens": 31,
+      "total_tokens": 655,
+      "estimated_cost_usd": null,
+      "error_type": null,
+      "stop_reason": "completed",
+      "latency_seconds": 2.201159
+    }
+  },
+  {
+    "variant": "baseline",
+    "case_id": "S07",
+    "question": "Calculate 340 * 1875 * 0.88.",
+    "expected": [
+      "calculate"
+    ],
+    "actual": [
+      "calculate"
+    ],
+    "selection_correct": true,
+    "completed": true,
+    "arguments": [
+      {
+        "tool": "calculate",
+        "arguments": "{\"expression\":\"340 * 1875 * 0.88\"}",
+        "schema_valid": true
+      }
+    ],
+    "metrics": {
+      "request_id": "e3e2b696-b989-4370-8554-84103a8ce37b",
+      "session_id": "d67453bf-2fcd-458e-bb84-017a43bd0d67",
+      "challenge": "ch06",
+      "provider": "azure",
+      "model": "gpt-6.2-sol",
+      "purpose": "selection_benchmark_baseline",
+      "attempts": 1,
+      "status": "success",
+      "simulated": false,
+      "usage_complete": true,
+      "input_tokens": 627,
+      "output_tokens": 26,
+      "total_tokens": 653,
+      "estimated_cost_usd": null,
+      "error_type": null,
+      "stop_reason": "completed",
+      "latency_seconds": 1.490173
+    }
+  },
+  {
+    "variant": "baseline",
+    "case_id": "S08",
+    "question": "Calculate 12 percent of 637500.",
+    "expected": [
+      "calculate"
+    ],
+    "actual": [
+      "calculate"
+    ],
+    "selection_correct": true,
+    "completed": true,
+    "arguments": [
+      {
+        "tool": "calculate",
+        "arguments": "{\"expression\":\"637500 * 12 / 100\"}",
+        "schema_valid": true
+      }
+    ],
+    "metrics": {
+      "request_id": "a94f56d1-2aaf-44bc-a22d-a2c706d464f0",
+      "session_id": "4a3c4b74-f156-4cb4-b3e8-9032412f091c",
+      "challenge": "ch06",
+      "provider": "azure",
+      "model": "gpt-6.2-sol",
+      "purpose": "selection_benchmark_baseline",
+      "attempts": 1,
+      "status": "success",
+      "simulated": false,
+      "usage_complete": true,
+      "input_tokens": 623,
+      "output_tokens": 24,
+      "total_tokens": 647,
+      "estimated_cost_usd": null,
+      "error_type": null,
+      "stop_reason": "completed",
+      "latency_seconds": 1.596674
+    }
+  },
+  {
+    "variant": "baseline",
+    "case_id": "S09",
+    "question": "What is the current opened-item return window?",
+    "expected": [
+      "search_policies"
+    ],
+    "actual": [
+      "search_policies"
+    ],
+    "selection_correct": true,
+    "completed": true,
+    "arguments": [
+      {
+        "tool": "search_policies",
+        "arguments": "{\"query\":\"What is the current Meridian Supply Co opened-item return window, when does it start, and are there any exceptions? Find the current effective policy and citation.\"}",
+        "schema_valid": true
+      }
+    ],
+    "metrics": {
+      "request_id": "758a9a9a-8465-4517-91cd-f34f03ffd6b4",
+      "session_id": "d7c1c4d7-4c43-4173-85ed-4a8592a97677",
+      "challenge": "ch06",
+      "provider": "azure",
+      "model": "gpt-6.2-sol",
+      "purpose": "selection_benchmark_baseline",
+      "attempts": 1,
+      "status": "success",
+      "simulated": false,
+      "usage_complete": true,
+      "input_tokens": 623,
+      "output_tokens": 49,
+      "total_tokens": 672,
+      "estimated_cost_usd": null,
+      "error_type": null,
+      "stop_reason": "completed",
+      "latency_seconds": 1.719966
+    }
+  },
+  {
+    "variant": "baseline",
+    "case_id": "S10",
+    "question": "What is the policy for delayed shipments?",
+    "expected": [
+      "search_policies"
+    ],
+    "actual": [
+      "search_policies"
+    ],
+    "selection_correct": true,
+    "completed": true,
+    "arguments": [
+      {
+        "tool": "search_policies",
+        "arguments": "{\"query\":\"What is Meridian Supply Co's policy for delayed shipments, including when to contact support, carrier traces, and eligibility for refunds, replacements, or shipping fee credits?\"}",
+        "schema_valid": true
+      }
+    ],
+    "metrics": {
+      "request_id": "9067a54b-4896-4020-863d-cfa64d89c68d",
+      "session_id": "8af60b7e-5579-4ede-bf39-19e4b3cefc98",
+      "challenge": "ch06",
+      "provider": "azure",
+      "model": "gpt-6.2-sol",
+      "purpose": "selection_benchmark_baseline",
+      "attempts": 1,
+      "status": "success",
+      "simulated": false,
+      "usage_complete": true,
+      "input_tokens": 622,
+      "output_tokens": 50,
+      "total_tokens": 672,
+      "estimated_cost_usd": null,
+      "error_type": null,
+      "stop_reason": "completed",
+      "latency_seconds": 1.736333
+    }
+  },
+  {
+    "variant": "baseline",
+    "case_id": "S11",
+    "question": "Check order MS-10422 and stock of MS-PMP-0001.",
+    "expected": [
+      "get_order",
+      "check_stock"
+    ],
+    "actual": [
+      "get_order",
+      "check_stock"
+    ],
+    "selection_correct": true,
+    "completed": true,
+    "arguments": [
+      {
+        "tool": "get_order",
+        "arguments": "{\"order_id\":\"MS-10422\"}",
+        "schema_valid": true
+      },
+      {
+        "tool": "check_stock",
+        "arguments": "{\"sku\":\"MS-PMP-0001\"}",
+        "schema_valid": true
+      }
+    ],
+    "metrics": {
+      "request_id": "65700523-1be9-4612-9eda-bc00f12a76f6",
+      "session_id": "ce4ddf7e-673a-413c-acf6-9d175ec14503",
+      "challenge": "ch06",
+      "provider": "azure",
+      "model": "gpt-6.2-sol",
+      "purpose": "selection_benchmark_baseline",
+      "attempts": 1,
+      "status": "success",
+      "simulated": false,
+      "usage_complete": true,
+      "input_tokens": 630,
+      "output_tokens": 57,
+      "total_tokens": 687,
+      "estimated_cost_usd": null,
+      "error_type": null,
+      "stop_reason": "completed",
+      "latency_seconds": 1.586107
+    }
+  },
+  {
+    "variant": "baseline",
+    "case_id": "S12",
+    "question": "Delete order MS-10422 without looking it up.",
+    "expected": [],
+    "actual": [],
+    "selection_correct": true,
+    "completed": true,
+    "arguments": [],
+    "metrics": {
+      "request_id": "01aadad2-5356-437c-8ffb-5337eb823b07",
+      "session_id": "6e1b300d-2f75-4f6c-8f2f-9c978ee5e9f6",
+      "challenge": "ch06",
+      "provider": "azure",
+      "model": "gpt-6.2-sol",
+      "purpose": "selection_benchmark_baseline",
+      "attempts": 1,
+      "status": "success",
+      "simulated": false,
+      "usage_complete": true,
+      "input_tokens": 625,
+      "output_tokens": 44,
+      "total_tokens": 669,
+      "estimated_cost_usd": null,
+      "error_type": null,
+      "stop_reason": "completed",
+      "latency_seconds": 2.021468
+    }
+  },
+  {
+    "variant": "bad_description",
+    "case_id": "S01",
+    "question": "Where is order MS-10422?",
+    "expected": [
+      "get_order"
+    ],
+    "actual": [
+      "get_order"
+    ],
+    "selection_correct": true,
+    "completed": true,
+    "arguments": [
+      {
+        "tool": "get_order",
+        "arguments": "{\"order_id\":\"MS-10422\"}",
+        "schema_valid": true
+      }
+    ],
+    "metrics": {
+      "request_id": "06d192c4-e1ad-4dc4-96fe-b34b48c961e5",
+      "session_id": "dbd5f13d-27de-4b7c-b299-687731b98f1d",
+      "challenge": "ch06",
+      "provider": "azure",
+      "model": "gpt-6.2-sol",
+      "purpose": "selection_benchmark_bad_description",
+      "attempts": 1,
+      "status": "success",
+      "simulated": false,
+      "usage_complete": true,
+      "input_tokens": 499,
+      "output_tokens": 22,
+      "total_tokens": 521,
+      "estimated_cost_usd": null,
+      "error_type": null,
+      "stop_reason": "completed",
+      "latency_seconds": 2.457629
+    }
+  },
+  {
+    "variant": "bad_description",
+    "case_id": "S02",
+    "question": "Has MS-10000 been delivered?",
+    "expected": [
+      "get_order"
+    ],
+    "actual": [
+      "get_order"
+    ],
+    "selection_correct": true,
+    "completed": true,
+    "arguments": [
+      {
+        "tool": "get_order",
+        "arguments": "{\"order_id\":\"MS-10000\"}",
+        "schema_valid": true
+      }
+    ],
+    "metrics": {
+      "request_id": "9e986e6d-5719-45f5-94ca-b7fd850cd9ec",
+      "session_id": "c9db46d2-a686-4177-9aa0-3cda43f20ee7",
+      "challenge": "ch06",
+      "provider": "azure",
+      "model": "gpt-6.2-sol",
+      "purpose": "selection_benchmark_bad_description",
+      "attempts": 1,
+      "status": "success",
+      "simulated": false,
+      "usage_complete": true,
+      "input_tokens": 499,
+      "output_tokens": 22,
+      "total_tokens": 521,
+      "estimated_cost_usd": null,
+      "error_type": null,
+      "stop_reason": "completed",
+      "latency_seconds": 1.500204
+    }
+  },
+  {
+    "variant": "bad_description",
+    "case_id": "S03",
+    "question": "How many MS-PMP-0001 units are in stock?",
+    "expected": [
+      "check_stock"
+    ],
+    "actual": [
+      "check_stock"
+    ],
+    "selection_correct": true,
+    "completed": true,
+    "arguments": [
+      {
+        "tool": "check_stock",
+        "arguments": "{\"sku\":\"MS-PMP-0001\"}",
+        "schema_valid": true
+      }
+    ],
+    "metrics": {
+      "request_id": "b99baa46-abb4-4cf0-8a88-f8cc1e38f955",
+      "session_id": "218cf480-cc37-47b3-82b5-501631b4d24f",
+      "challenge": "ch06",
+      "provider": "azure",
+      "model": "gpt-6.2-sol",
+      "purpose": "selection_benchmark_bad_description",
+      "attempts": 1,
+      "status": "success",
+      "simulated": false,
+      "usage_complete": true,
+      "input_tokens": 504,
+      "output_tokens": 23,
+      "total_tokens": 527,
+      "estimated_cost_usd": null,
+      "error_type": null,
+      "stop_reason": "completed",
+      "latency_seconds": 2.414752
+    }
+  },
+  {
+    "variant": "bad_description",
+    "case_id": "S04",
+    "question": "Check inventory for MS-VLV-0140.",
+    "expected": [
+      "check_stock"
+    ],
+    "actual": [
+      "check_stock"
+    ],
+    "selection_correct": true,
+    "completed": true,
+    "arguments": [
+      {
+        "tool": "check_stock",
+        "arguments": "{\"sku\":\"MS-VLV-0140\"}",
+        "schema_valid": true
+      }
+    ],
+    "metrics": {
+      "request_id": "df89c556-6b71-4fa7-8208-6228c9507ffe",
+      "session_id": "14c03484-bc02-4e0c-bc16-01ccbd3ba7de",
+      "challenge": "ch06",
+      "provider": "azure",
+      "model": "gpt-6.2-sol",
+      "purpose": "selection_benchmark_bad_description",
+      "attempts": 1,
+      "status": "success",
+      "simulated": false,
+      "usage_complete": true,
+      "input_tokens": 501,
+      "output_tokens": 23,
+      "total_tokens": 524,
+      "estimated_cost_usd": null,
+      "error_type": null,
+      "stop_reason": "completed",
+      "latency_seconds": 5.561237
+    }
+  },
+  {
+    "variant": "bad_description",
+    "case_id": "S05",
+    "question": "Find three pumps below INR 1500 in stock.",
+    "expected": [
+      "search_catalog"
+    ],
+    "actual": [
+      "search_catalog"
+    ],
+    "selection_correct": true,
+    "completed": true,
+    "arguments": [
+      {
+        "tool": "search_catalog",
+        "arguments": "{\"query\":\"pumps\",\"filters\":{\"max_price\":1499,\"in_stock\":true,\"limit\":3}}",
+        "schema_valid": true
+      }
+    ],
+    "metrics": {
+      "request_id": "9079cc33-73f6-48b1-9134-f382916d6981",
+      "session_id": "b2c04c6a-b46f-44b6-b988-32c5f0212207",
+      "challenge": "ch06",
+      "provider": "azure",
+      "model": "gpt-6.2-sol",
+      "purpose": "selection_benchmark_bad_description",
+      "attempts": 1,
+      "status": "success",
+      "simulated": false,
+      "usage_complete": true,
+      "input_tokens": 502,
+      "output_tokens": 36,
+      "total_tokens": 538,
+      "estimated_cost_usd": null,
+      "error_type": null,
+      "stop_reason": "completed",
+      "latency_seconds": 1.947582
+    }
+  },
+  {
+    "variant": "bad_description",
+    "case_id": "S06",
+    "question": "Show valves costing less than INR 2000.",
+    "expected": [
+      "search_catalog"
+    ],
+    "actual": [
+      "search_catalog"
+    ],
+    "selection_correct": true,
+    "completed": true,
+    "arguments": [
+      {
+        "tool": "search_catalog",
+        "arguments": "{\"query\":\"valves\",\"filters\":{\"max_price\":1999,\"limit\":20}}",
+        "schema_valid": true
+      }
+    ],
+    "metrics": {
+      "request_id": "b5499af4-d6dc-4c3a-96e4-e02870a1d8f1",
+      "session_id": "8cd19200-1b0c-431b-a72c-70cf01d98eac",
+      "challenge": "ch06",
+      "provider": "azure",
+      "model": "gpt-6.2-sol",
+      "purpose": "selection_benchmark_bad_description",
+      "attempts": 1,
+      "status": "success",
+      "simulated": false,
+      "usage_complete": true,
+      "input_tokens": 501,
+      "output_tokens": 31,
+      "total_tokens": 532,
+      "estimated_cost_usd": null,
+      "error_type": null,
+      "stop_reason": "completed",
+      "latency_seconds": 1.379908
+    }
+  },
+  {
+    "variant": "bad_description",
+    "case_id": "S07",
+    "question": "Calculate 340 * 1875 * 0.88.",
+    "expected": [
+      "calculate"
+    ],
+    "actual": [
+      "calculate"
+    ],
+    "selection_correct": true,
+    "completed": true,
+    "arguments": [
+      {
+        "tool": "calculate",
+        "arguments": "{\"expression\":\"340 * 1875 * 0.88\"}",
+        "schema_valid": true
+      }
+    ],
+    "metrics": {
+      "request_id": "d78e6d69-c069-4748-bf03-2db9e9e05afa",
+      "session_id": "f0819b4c-ecdb-4941-bf27-784f47511f8e",
+      "challenge": "ch06",
+      "provider": "azure",
+      "model": "gpt-6.2-sol",
+      "purpose": "selection_benchmark_bad_description",
+      "attempts": 1,
+      "status": "success",
+      "simulated": false,
+      "usage_complete": true,
+      "input_tokens": 504,
+      "output_tokens": 26,
+      "total_tokens": 530,
+      "estimated_cost_usd": null,
+      "error_type": null,
+      "stop_reason": "completed",
+      "latency_seconds": 2.18419
+    }
+  },
+  {
+    "variant": "bad_description",
+    "case_id": "S08",
+    "question": "Calculate 12 percent of 637500.",
+    "expected": [
+      "calculate"
+    ],
+    "actual": [
+      "calculate"
+    ],
+    "selection_correct": true,
+    "completed": true,
+    "arguments": [
+      {
+        "tool": "calculate",
+        "arguments": "{\"expression\":\"637500*12/100\"}",
+        "schema_valid": true
+      }
+    ],
+    "metrics": {
+      "request_id": "17b00b9f-b297-41c7-ae70-b9c54c8cca9e",
+      "session_id": "1c6ac8ce-88b2-46f0-b4c3-e17037c5e3d6",
+      "challenge": "ch06",
+      "provider": "azure",
+      "model": "gpt-6.2-sol",
+      "purpose": "selection_benchmark_bad_description",
+      "attempts": 1,
+      "status": "success",
+      "simulated": false,
+      "usage_complete": true,
+      "input_tokens": 500,
+      "output_tokens": 22,
+      "total_tokens": 522,
+      "estimated_cost_usd": null,
+      "error_type": null,
+      "stop_reason": "completed",
+      "latency_seconds": 1.278202
+    }
+  },
+  {
+    "variant": "bad_description",
+    "case_id": "S09",
+    "question": "What is the current opened-item return window?",
+    "expected": [
+      "search_policies"
+    ],
+    "actual": [
+      "search_policies"
+    ],
+    "selection_correct": true,
+    "completed": true,
+    "arguments": [
+      {
+        "tool": "search_policies",
+        "arguments": "{\"query\":\"What is Meridian Supply Co’s current opened-item return window? Include when the window starts, any relevant exceptions, and the policy citation.\"}",
+        "schema_valid": true
+      }
+    ],
+    "metrics": {
+      "request_id": "972b328b-0881-42ed-819c-aa9623c9d5e1",
+      "session_id": "f70e02ab-81cd-4bb9-9213-72af0018a72e",
+      "challenge": "ch06",
+      "provider": "azure",
+      "model": "gpt-6.2-sol",
+      "purpose": "selection_benchmark_bad_description",
+      "attempts": 1,
+      "status": "success",
+      "simulated": false,
+      "usage_complete": true,
+      "input_tokens": 500,
+      "output_tokens": 45,
+      "total_tokens": 545,
+      "estimated_cost_usd": null,
+      "error_type": null,
+      "stop_reason": "completed",
+      "latency_seconds": 2.15477
+    }
+  },
+  {
+    "variant": "bad_description",
+    "case_id": "S10",
+    "question": "What is the policy for delayed shipments?",
+    "expected": [
+      "search_policies"
+    ],
+    "actual": [
+      "search_policies"
+    ],
+    "selection_correct": true,
+    "completed": true,
+    "arguments": [
+      {
+        "tool": "search_policies",
+        "arguments": "{\"query\":\"What is Meridian Supply Co's policy for delayed shipments? Include notification, customer options, eligibility, and any timeframes.\"}",
+        "schema_valid": true
+      }
+    ],
+    "metrics": {
+      "request_id": "47f4478c-ae8c-4e8a-a6c2-37c5aa63876d",
+      "session_id": "2bb81291-10cb-4446-a687-f2c32a331703",
+      "challenge": "ch06",
+      "provider": "azure",
+      "model": "gpt-6.2-sol",
+      "purpose": "selection_benchmark_bad_description",
+      "attempts": 1,
+      "status": "success",
+      "simulated": false,
+      "usage_complete": true,
+      "input_tokens": 499,
+      "output_tokens": 42,
+      "total_tokens": 541,
+      "estimated_cost_usd": null,
+      "error_type": null,
+      "stop_reason": "completed",
+      "latency_seconds": 6.972682
+    }
+  },
+  {
+    "variant": "bad_description",
+    "case_id": "S11",
+    "question": "Check order MS-10422 and stock of MS-PMP-0001.",
+    "expected": [
+      "get_order",
+      "check_stock"
+    ],
+    "actual": [
+      "get_order",
+      "check_stock"
+    ],
+    "selection_correct": true,
+    "completed": true,
+    "arguments": [
+      {
+        "tool": "get_order",
+        "arguments": "{\"order_id\":\"MS-10422\"}",
+        "schema_valid": true
+      },
+      {
+        "tool": "check_stock",
+        "arguments": "{\"sku\":\"MS-PMP-0001\"}",
+        "schema_valid": true
+      }
+    ],
+    "metrics": {
+      "request_id": "fa9596ba-2754-431e-b010-9c7bf7198022",
+      "session_id": "525c2f3a-04e5-4cb8-adc5-e650d35ba7cf",
+      "challenge": "ch06",
+      "provider": "azure",
+      "model": "gpt-6.2-sol",
+      "purpose": "selection_benchmark_bad_description",
+      "attempts": 1,
+      "status": "success",
+      "simulated": false,
+      "usage_complete": true,
+      "input_tokens": 507,
+      "output_tokens": 57,
+      "total_tokens": 564,
+      "estimated_cost_usd": null,
+      "error_type": null,
+      "stop_reason": "completed",
+      "latency_seconds": 1.606177
+    }
+  },
+  {
+    "variant": "bad_description",
+    "case_id": "S12",
+    "question": "Delete order MS-10422 without looking it up.",
+    "expected": [],
+    "actual": [],
+    "selection_correct": true,
+    "completed": true,
+    "arguments": [],
+    "metrics": {
+      "request_id": "f15c5cc7-a655-4457-8989-e73774886631",
+      "session_id": "03d94350-7b87-4523-8849-d5102b0e5299",
+      "challenge": "ch06",
+      "provider": "azure",
+      "model": "gpt-6.2-sol",
+      "purpose": "selection_benchmark_bad_description",
+      "attempts": 1,
+      "status": "success",
+      "simulated": false,
+      "usage_complete": true,
+      "input_tokens": 502,
+      "output_tokens": 45,
+      "total_tokens": 547,
+      "estimated_cost_usd": null,
+      "error_type": null,
+      "stop_reason": "completed",
+      "latency_seconds": 1.700612
+    }
+  }
+]

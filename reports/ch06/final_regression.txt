@@ -1,0 +1,176 @@
+test_cost_calculation (test_ch01.TestChallenge01.test_cost_calculation) ... ok
+test_empty_input (test_ch01.TestChallenge01.test_empty_input) ... ok
+test_incomplete_response (test_ch01.TestChallenge01.test_incomplete_response) ... ok
+test_input_limit (test_ch01.TestChallenge01.test_input_limit) ... ok
+test_invalid_pricing (test_ch01.TestChallenge01.test_invalid_pricing) ... ok
+test_metadata_only_logging (test_ch01.TestChallenge01.test_metadata_only_logging) ... ok
+test_missing_pricing (test_ch01.TestChallenge01.test_missing_pricing) ... ok
+test_missing_usage (test_ch01.TestChallenge01.test_missing_usage) ... ok
+test_override_model_cost (test_ch01.TestChallenge01.test_override_model_cost) ... ok
+test_permanent_error (test_ch01.TestChallenge01.test_permanent_error) ... ok
+test_permanent_error_classification (test_ch01.TestChallenge01.test_permanent_error_classification) ... ok
+test_rate_limit_retry (test_ch01.TestChallenge01.test_rate_limit_retry) ... Attempt 1 failed: SimulatedRateLimit. Retrying in 1.02s...
+Attempt 2 failed: SimulatedRateLimit. Retrying in 2.07s...
+ok
+test_single_successful_call (test_ch01.TestChallenge01.test_single_successful_call) ... ok
+test_timeout_retry (test_ch01.TestChallenge01.test_timeout_retry) ... Attempt 1 failed: SimulatedTimeout. Retrying in 1.19s...
+Attempt 2 failed: SimulatedTimeout. Retrying in 2.15s...
+ok
+test_empty_history (test_ch02.TestMemory.test_empty_history) ... ok
+test_first_turn_pinned (test_ch02.TestMemory.test_first_turn_pinned) ... ok
+test_history_retained (test_ch02.TestMemory.test_history_retained) ... ok
+test_invalid_history (test_ch02.TestMemory.test_invalid_history) ... ok
+test_oversized_question (test_ch02.TestMemory.test_oversized_question) ... ok
+test_sliding_window (test_ch02.TestMemory.test_sliding_window) ... ok
+test_token_estimation (test_ch02.TestMemory.test_token_estimation) ... ok
+test_invalid_session_history (test_ch02.TestSessions.test_invalid_session_history) ... ok
+test_invalid_session_name (test_ch02.TestSessions.test_invalid_session_name) ... ok
+test_path_traversal (test_ch02.TestSessions.test_path_traversal) ... ok
+test_save_and_load (test_ch02.TestSessions.test_save_and_load) ... ok
+test_session_permissions (test_ch02.TestSessions.test_session_permissions) ... ok
+test_incomplete_response (test_ch02_streaming.TestStreaming.test_incomplete_response) ... ok
+test_missing_terminal_event (test_ch02_streaming.TestStreaming.test_missing_terminal_event) ... ok
+test_missing_usage (test_ch02_streaming.TestStreaming.test_missing_usage) ... ok
+test_no_retry_after_partial_output (test_ch02_streaming.TestStreaming.test_no_retry_after_partial_output) ... ok
+test_retry_before_output (test_ch02_streaming.TestStreaming.test_retry_before_output) ...
+Retrying after ConnectionError in 1.17s...
+ok
+test_streaming_success (test_ch02_streaming.TestStreaming.test_streaming_success) ... ok
+test_azure_only (test_ch03_extraction.TestExtraction.test_azure_only) ... ok
+test_empty_email (test_ch03_extraction.TestExtraction.test_empty_email) ... ok
+test_first_pass_success (test_ch03_extraction.TestExtraction.test_first_pass_success) ... ok
+test_incomplete_response (test_ch03_extraction.TestExtraction.test_incomplete_response) ... ok
+test_metrics_for_every_repair (test_ch03_extraction.TestExtraction.test_metrics_for_every_repair) ... ok
+test_missing_token_usage (test_ch03_extraction.TestExtraction.test_missing_token_usage) ... ok
+test_model_refusal (test_ch03_extraction.TestExtraction.test_model_refusal) ... ok
+test_native_schema_enforcement (test_ch03_extraction.TestExtraction.test_native_schema_enforcement) ... ok
+test_permanent_failure (test_ch03_extraction.TestExtraction.test_permanent_failure) ... ok
+test_repair_limit_exhausted (test_ch03_extraction.TestExtraction.test_repair_limit_exhausted) ... ok
+test_repair_receives_validation_feedback (test_ch03_extraction.TestExtraction.test_repair_receives_validation_feedback) ... ok
+test_repair_success (test_ch03_extraction.TestExtraction.test_repair_success) ... ok
+test_second_repair_success (test_ch03_extraction.TestExtraction.test_second_repair_success) ... ok
+test_transport_retry (test_ch03_extraction.TestExtraction.test_transport_retry) ... ok
+test_duplicate_intent (test_ch03_schema.TestOrderRequest.test_duplicate_intent) ... ok
+test_invalid_confidence (test_ch03_schema.TestOrderRequest.test_invalid_confidence) ... ok
+test_invalid_date (test_ch03_schema.TestOrderRequest.test_invalid_date) ... ok
+test_invalid_intent (test_ch03_schema.TestOrderRequest.test_invalid_intent) ... ok
+test_missing_product (test_ch03_schema.TestOrderRequest.test_missing_product) ... ok
+test_missing_required_field (test_ch03_schema.TestOrderRequest.test_missing_required_field) ... ok
+test_negative_quantity (test_ch03_schema.TestOrderRequest.test_negative_quantity) ... ok
+test_quantity_as_string (test_ch03_schema.TestOrderRequest.test_quantity_as_string) ... ok
+test_quotation_without_intent (test_ch03_schema.TestOrderRequest.test_quotation_without_intent) ... ok
+test_status_without_line_items (test_ch03_schema.TestOrderRequest.test_status_without_line_items) ... ok
+test_unexpected_field (test_ch03_schema.TestOrderRequest.test_unexpected_field) ... ok
+test_valid_missing_optional_values (test_ch03_schema.TestOrderRequest.test_valid_missing_optional_values) ... ok
+test_valid_multi_intent (test_ch03_schema.TestOrderRequest.test_valid_multi_intent) ... ok
+test_valid_quotation (test_ch03_schema.TestOrderRequest.test_valid_quotation) ... ok
+test_zero_quantity (test_ch03_schema.TestOrderRequest.test_zero_quantity) ... ok
+test_empty_answer (test_ch04_rag.TestChallenge04.test_empty_answer) ... ok
+test_grounded_answer (test_ch04_rag.TestChallenge04.test_grounded_answer) ... ok
+test_invalid_answer_blocked (test_ch04_rag.TestChallenge04.test_invalid_answer_blocked) ... ok
+test_missing_citation (test_ch04_rag.TestChallenge04.test_missing_citation) ... ok
+test_missing_information_only (test_ch04_rag.TestChallenge04.test_missing_information_only) ... ok
+test_partial_answer (test_ch04_rag.TestChallenge04.test_partial_answer) ... ok
+test_provider_failure (test_ch04_rag.TestChallenge04.test_provider_failure) ... ok
+test_raw_followup_retrieval (test_ch04_rag.TestChallenge04.test_raw_followup_retrieval) ... ok
+test_responsible_abstention (test_ch04_rag.TestChallenge04.test_responsible_abstention) ... ok
+test_uncited_answer_line (test_ch04_rag.TestChallenge04.test_uncited_answer_line) ... ok
+test_unknown_citation (test_ch04_rag.TestChallenge04.test_unknown_citation) ... ok
+test_valid_citation (test_ch04_rag.TestChallenge04.test_valid_citation) ... ok
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:  20%|██        | 40/199 [00:00<00:00, 398.26it/s]
+Loading weights:  43%|████▎     | 86/199 [00:00<00:00, 431.38it/s]
+Loading weights:  67%|██████▋   | 133/199 [00:00<00:00, 443.02it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 615.35it/s]
+test_bulk_evidence_preserved (test_ch05_governance.TestCH05Governance.test_bulk_evidence_preserved) ... ok
+test_catalog_exact_sku_exists (test_ch05_governance.TestCH05Governance.test_catalog_exact_sku_exists) ... ok
+test_current_policy_supersession (test_ch05_governance.TestCH05Governance.test_current_policy_supersession) ... ok
+test_exact_sku_reranking_bypass (test_ch05_governance.TestCH05Governance.test_exact_sku_reranking_bypass) ... ok
+test_explicit_policy_version (test_ch05_governance.TestCH05Governance.test_explicit_policy_version) ... ok
+test_historical_policy_selection (test_ch05_governance.TestCH05Governance.test_historical_policy_selection) ... ok
+test_multi_intent_reranking_bypass (test_ch05_governance.TestCH05Governance.test_multi_intent_reranking_bypass) ... ok
+test_policy_comparison (test_ch05_governance.TestCH05Governance.test_policy_comparison) ... ok
+test_semantic_question_reranking (test_ch05_governance.TestCH05Governance.test_semantic_question_reranking) ... ok
+test_unique_citations (test_ch05_governance.TestCH05Governance.test_unique_citations) ... ok
+test_advanced_chat_routing (test_ch05_integration.TestCH05Integration.test_advanced_chat_routing) ... ok
+test_advanced_rag_default (test_ch05_integration.TestCH05Integration.test_advanced_rag_default) ... ok
+test_blocked_answer_returns_failure (test_ch05_integration.TestCH05Integration.test_blocked_answer_returns_failure) ... ok
+test_legacy_chat_routing (test_ch05_integration.TestCH05Integration.test_legacy_chat_routing) ... ok
+test_legacy_rag_retained (test_ch05_integration.TestCH05Integration.test_legacy_rag_retained) ... ok
+test_empty_answer (test_ch05_trust.TestCH05Trust.test_empty_answer) ... ok
+test_fabricated_citation (test_ch05_trust.TestCH05Trust.test_fabricated_citation) ... ok
+test_missing_citation (test_ch05_trust.TestCH05Trust.test_missing_citation) ... ok
+test_responsible_abstention (test_ch05_trust.TestCH05Trust.test_responsible_abstention) ... ok
+test_uncited_additional_claim (test_ch05_trust.TestCH05Trust.test_uncited_additional_claim) ... ok
+test_unretrieved_policy_citation (test_ch05_trust.TestCH05Trust.test_unretrieved_policy_citation) ... ok
+test_valid_catalog_citation (test_ch05_trust.TestCH05Trust.test_valid_catalog_citation) ... ok
+test_valid_policy_citation (test_ch05_trust.TestCH05Trust.test_valid_policy_citation) ... ok
+test_calculation_wrapper (test_ch06_business_tools.TestBusinessTools.test_calculation_wrapper) ... ok
+test_category_search (test_ch06_business_tools.TestBusinessTools.test_category_search) ... ok
+test_database_integrity (test_ch06_business_tools.TestBusinessTools.test_database_integrity) ... ok
+test_exact_catalog_search (test_ch06_business_tools.TestBusinessTools.test_exact_catalog_search) ... ok
+test_invalid_filter (test_ch06_business_tools.TestBusinessTools.test_invalid_filter) ... ok
+test_invalid_price_range (test_ch06_business_tools.TestBusinessTools.test_invalid_price_range) ... ok
+test_no_catalog_match (test_ch06_business_tools.TestBusinessTools.test_no_catalog_match) ... ok
+test_order_status (test_ch06_business_tools.TestBusinessTools.test_order_status) ... ok
+test_order_total (test_ch06_business_tools.TestBusinessTools.test_order_total) ... ok
+test_price_filter (test_ch06_business_tools.TestBusinessTools.test_price_filter) ... ok
+test_readonly_connection (test_ch06_business_tools.TestBusinessTools.test_readonly_connection) ... ok
+test_result_limit (test_ch06_business_tools.TestBusinessTools.test_result_limit) ... ok
+test_sql_injection (test_ch06_business_tools.TestBusinessTools.test_sql_injection) ... ok
+test_stock (test_ch06_business_tools.TestBusinessTools.test_stock) ... ok
+test_stock_filter (test_ch06_business_tools.TestBusinessTools.test_stock_filter) ... ok
+test_unknown_order (test_ch06_business_tools.TestBusinessTools.test_unknown_order) ... ok
+test_unknown_sku (test_ch06_business_tools.TestBusinessTools.test_unknown_sku) ... ok
+test_basic_arithmetic (test_ch06_calculator.TestSafeCalculator.test_basic_arithmetic) ... ok
+test_decimal_precision (test_ch06_calculator.TestSafeCalculator.test_decimal_precision) ... ok
+test_discount (test_ch06_calculator.TestSafeCalculator.test_discount) ... ok
+test_discount_amount (test_ch06_calculator.TestSafeCalculator.test_discount_amount) ... ok
+test_division (test_ch06_calculator.TestSafeCalculator.test_division) ... ok
+test_invalid_expressions (test_ch06_calculator.TestSafeCalculator.test_invalid_expressions) ... ok
+test_negative_number (test_ch06_calculator.TestSafeCalculator.test_negative_number) ... ok
+test_order_total (test_ch06_calculator.TestSafeCalculator.test_order_total) ... ok
+test_parentheses (test_ch06_calculator.TestSafeCalculator.test_parentheses) ... ok
+test_zero (test_ch06_calculator.TestSafeCalculator.test_zero) ... ok
+test_case_insensitive_plural (test_ch06_catalog_normalization.CatalogNormalizationTests.test_case_insensitive_plural) ... ok
+test_exact_sku_preserved (test_ch06_catalog_normalization.CatalogNormalizationTests.test_exact_sku_preserved) ... ok
+test_filtered_pump_search (test_ch06_catalog_normalization.CatalogNormalizationTests.test_filtered_pump_search) ... ok
+test_filtered_valve_search (test_ch06_catalog_normalization.CatalogNormalizationTests.test_filtered_valve_search) ... ok
+test_plural_equivalence (test_ch06_catalog_normalization.CatalogNormalizationTests.test_plural_equivalence) ... ok
+test_unknown_keyword (test_ch06_catalog_normalization.CatalogNormalizationTests.test_unknown_keyword) ... ok
+test_audit_failure (test_ch06_gateway.TestToolGateway.test_audit_failure) ... ok
+test_audit_logging (test_ch06_gateway.TestToolGateway.test_audit_logging) ... ok
+test_calculator_scale (test_ch06_gateway.TestToolGateway.test_calculator_scale) ... ok
+test_direct_zero_limit (test_ch06_gateway.TestToolGateway.test_direct_zero_limit) ... ok
+test_duplicate_keys (test_ch06_gateway.TestToolGateway.test_duplicate_keys) ... ok
+test_extra_argument (test_ch06_gateway.TestToolGateway.test_extra_argument) ... ok
+test_five_tool_definitions (test_ch06_gateway.TestToolGateway.test_five_tool_definitions) ... ok
+test_invalid_constant (test_ch06_gateway.TestToolGateway.test_invalid_constant) ... ok
+test_invalid_json (test_ch06_gateway.TestToolGateway.test_invalid_json) ... ok
+test_missing_argument (test_ch06_gateway.TestToolGateway.test_missing_argument) ... ok
+test_nested_extra_field (test_ch06_gateway.TestToolGateway.test_nested_extra_field) ... ok
+test_oversized_arguments (test_ch06_gateway.TestToolGateway.test_oversized_arguments) ... ok
+test_result_size_limit (test_ch06_gateway.TestToolGateway.test_result_size_limit) ... ok
+test_sql_injection (test_ch06_gateway.TestToolGateway.test_sql_injection) ... ok
+test_unknown_order (test_ch06_gateway.TestToolGateway.test_unknown_order) ... ok
+test_unknown_tool (test_ch06_gateway.TestToolGateway.test_unknown_tool) ... ok
+test_unsafe_calculation (test_ch06_gateway.TestToolGateway.test_unsafe_calculation) ... ok
+test_valid_calculation (test_ch06_gateway.TestToolGateway.test_valid_calculation) ... ok
+test_valid_catalog (test_ch06_gateway.TestToolGateway.test_valid_catalog) ... ok
+test_valid_order (test_ch06_gateway.TestToolGateway.test_valid_order) ... ok
+test_valid_stock (test_ch06_gateway.TestToolGateway.test_valid_stock) ... ok
+test_wrong_type (test_ch06_gateway.TestToolGateway.test_wrong_type) ... ok
+test_zero_limit (test_ch06_gateway.TestToolGateway.test_zero_limit) ... ok
+test_audit_failure (test_ch06_tool_calling.TestNativeCalling.test_audit_failure) ... ok
+test_batch_limit (test_ch06_tool_calling.TestNativeCalling.test_batch_limit) ... ok
+test_incomplete_selection (test_ch06_tool_calling.TestNativeCalling.test_incomplete_selection) ... ok
+test_no_second_round (test_ch06_tool_calling.TestNativeCalling.test_no_second_round) ... ok
+test_no_tool (test_ch06_tool_calling.TestNativeCalling.test_no_tool) ... ok
+test_two_calls_one_round (test_ch06_tool_calling.TestNativeCalling.test_two_calls_one_round) ... ok
+test_unknown_order (test_ch06_tool_calling.TestNativeCalling.test_unknown_order) ... ok
+
+----------------------------------------------------------------------
+Ran 159 tests in 1.252s
+
+OK

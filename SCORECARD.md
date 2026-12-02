@@ -431,3 +431,52 @@ Visual verification: all nine charts accepted.
 Final release verification: pending Git push.
 
 [Supporting KPIs](reports/CH05_KPI_SUMMARY.json)
+
+<!-- CH06-PRODUCT-INCREMENT -->
+## CH06 — Measured scorecard
+
+| Measure | Observed |
+|---|---|
+| Full regression | 159 passing tests |
+| CH06 regression | 63 passing tests |
+| Live model requests | 40 |
+| Known tokens | 27,803 |
+| Complete usage records | 40 |
+| Successful tool calls | 10/11 |
+| Monetary cost | Unknown |
+| baseline: selection / schema | 12/12 / 12/12 |
+| bad_description: selection / schema | 12/12 / 12/12 |
+
+| Variant | Query | Matches | Returned |
+|---|---|---:|---:|
+| baseline | pump | 26 | 3 |
+| baseline | valve | 32 | 20 |
+| bad_description | pumps | 26 | 3 |
+| bad_description | valves | 32 | 20 |
+
+| Task | Achieved | Target |
+|---|---:|---:|
+| orders | 0 | 5 |
+| inventory lines | 0 | 11 |
+| policy | 1 | 1 |
+| personalized drafts | 0 | 5 |
+
+[Source metrics](reports/ch06/kpi_summary.json). Break-it achievements are manual observations; expected error is not a successful lookup.
+
+![ch06_break_it](reports/charts/ch06_break_it.png)
+
+![ch06_catalog](reports/charts/ch06_catalog.png)
+
+![ch06_description_latency](reports/charts/ch06_description_latency.png)
+
+![ch06_finops](reports/charts/ch06_finops.png)
+
+![ch06_schema](reports/charts/ch06_schema.png)
+
+![ch06_selection](reports/charts/ch06_selection.png)
+
+![ch06_tests](reports/charts/ch06_tests.png)
+
+![ch06_tool_latency](reports/charts/ch06_tool_latency.png)
+
+![ch06_tool_outcomes](reports/charts/ch06_tool_outcomes.png)
