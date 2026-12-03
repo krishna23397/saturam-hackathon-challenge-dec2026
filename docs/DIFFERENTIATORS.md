@@ -189,3 +189,8 @@ mechanism and supporting evidence.
 ## CH06 — Evidence-backed controlled execution
 
 Tool Trust Gateway separates model proposals from execution. Catalog defect resolution demonstrates continuous quality improvement beyond schema validity. Break-it drives product prioritization. See [CH06](challenges/CH06.md) and [decisions](decisions/CH06.md).
+
+
+<!-- CH07-PRODUCT-INCREMENT -->
+## CH07 — Bounded autonomy
+5 orders, 11 inventory lines and 5 local drafts verified; 27642 live tokens. Simulated interoperability experiment; production readiness not claimed. See [CH07](challenges/CH07.md).

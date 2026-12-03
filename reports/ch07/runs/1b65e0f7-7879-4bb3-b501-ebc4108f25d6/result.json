@@ -1,0 +1,49 @@
+{
+  "run_id": "1b65e0f7-7879-4bb3-b501-ebc4108f25d6",
+  "stop_reason": "STEP_BUDGET",
+  "status": "partial",
+  "answer": "Execution stopped: STEP_BUDGET. 1 audited successful tool calls. Review completed evidence; remaining work is not verified.",
+  "completed": [
+    {
+      "tool": "get_order",
+      "call_id": "call_k9Gztsyqshdjov8USURvn5O9",
+      "data": {
+        "order": {
+          "id": "MS-10001",
+          "customer": "Apex Industries",
+          "status": "delayed",
+          "order_date": "2026-11-10",
+          "expected_date": "2026-11-15",
+          "delivered_date": null,
+          "carrier": "Meridian Express",
+          "total": 9477
+        },
+        "items": [
+          {
+            "line_no": 1,
+            "sku": "MS-VLV-0035",
+            "quantity": 9,
+            "unit_price": 1053
+          }
+        ],
+        "currency": "INR",
+        "source": "orders.db:orders,order_items",
+        "data_scope": "local synthetic database"
+      }
+    }
+  ],
+  "budget": {
+    "steps": 1,
+    "tokens": 922,
+    "tool_calls": 1,
+    "usage_complete": true,
+    "known_cost_usd": null,
+    "elapsed_seconds": 3.457,
+    "max_steps": 1,
+    "max_tokens": 20000,
+    "max_seconds": 60.0,
+    "max_tool_calls": 50,
+    "max_cost_usd": null
+  },
+  "trace": "reports/ch07/runs/1b65e0f7-7879-4bb3-b501-ebc4108f25d6/trace.jsonl"
+}

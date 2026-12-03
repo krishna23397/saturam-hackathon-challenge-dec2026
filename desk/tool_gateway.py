@@ -42,14 +42,17 @@ def reject_constant(value):
     raise ValueError("Invalid JSON constant")
 
 
-def execute_tool(name, arguments, request_id=None):
+def execute_tool(name, arguments, request_id=None,
+                 registry=None, challenge='ch06',
+                 provider_call_id=None):
     """Validate, execute and audit an allowlisted tool."""
 
+    registry = REGISTRY if registry is None else registry
     started = time.perf_counter()
-    call_id = str(uuid.uuid4())
+    call_id = provider_call_id or str(uuid.uuid4())
     executed = False
     validation_pass = False
-    known_tool = isinstance(name, str) and name in REGISTRY
+    known_tool = isinstance(name, str) and name in registry
 
     try:
         if not known_tool:
@@ -77,7 +80,7 @@ def execute_tool(name, arguments, request_id=None):
                 parse_constant=reject_constant
             )
 
-            contract, function, _ = REGISTRY[name]
+            contract, function, _ = registry[name]
 
             validated = contract.model_validate(payload)
             validation_pass = True
@@ -130,7 +133,7 @@ def execute_tool(name, arguments, request_id=None):
 
     audit = {
         "timestamp": datetime.now(timezone.utc).isoformat(),
-        "challenge": "ch06",
+        "challenge": challenge,
         "request_id": request_id,
         "tool_call_id": call_id,
         "tool": name if known_tool else "unknown",

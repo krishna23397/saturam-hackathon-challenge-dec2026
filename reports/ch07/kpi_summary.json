@@ -1,0 +1,67 @@
+{
+  "checks": {
+    "orders_match": true,
+    "stock_matches": true,
+    "draft_count": true,
+    "one_draft_per_order": true,
+    "drafts_unsent": true,
+    "policy_cited": true,
+    "budget_stop": true,
+    "shipping_simulation": true,
+    "portability": true,
+    "data/orders.db": true,
+    "data/catalog.csv": true
+  },
+  "orders": 5,
+  "inventory_lines": 11,
+  "units": 142,
+  "drafts": 5,
+  "live_runs": 6,
+  "model_steps": 16,
+  "tokens": 27642,
+  "tool_calls": 30,
+  "successful_tools": 29,
+  "cost_usd": null,
+  "shipping": {
+    "service": "simulated localhost carrier",
+    "real_third_party": false,
+    "llm_calls": 0,
+    "custom_glue_nonblank_noncomment_lines": 13,
+    "line_count_scope": "contract, HTTP adapter, validation, error mapping and registration; excludes fixture and runner",
+    "latency_seconds": 0.025105046996031888,
+    "success": {
+      "success": true,
+      "data": {
+        "order_id": "MS-10001",
+        "status": "delayed",
+        "simulated": true
+      },
+      "error": null
+    },
+    "invalid": {
+      "success": false,
+      "data": null,
+      "error": {
+        "code": "INVALID_ARGUMENTS",
+        "message": "Arguments do not match the tool contract."
+      }
+    },
+    "offline": {
+      "success": false,
+      "data": null,
+      "error": {
+        "code": "CARRIER_UNAVAILABLE",
+        "message": "Simulated carrier request failed"
+      }
+    },
+    "passed": true
+  },
+  "limitations": [
+    "Simulated carrier, not real third party",
+    "Standalone Python consumer, not actual IDE",
+    "Within-run deduplication only",
+    "No hard interrupt for local tools",
+    "Pricing unavailable",
+    "Draft prose not exhaustively evaluated by this script"
+  ]
+}

@@ -495,3 +495,8 @@ Five validated business functions, native SDK orchestration and evidence-driven 
 [Design and acceptance](docs/challenges/CH06.md) · [Decisions](docs/decisions/CH06.md) · [Learning](docs/learning/CH06.md)
 
 CH07–CH10 are the next target; CH11–CH15 remain future roadmap. Release tag pending until Git verification.
+
+
+<!-- CH07-PRODUCT-INCREMENT -->
+## CH07 — Bounded autonomy
+5 orders, 11 inventory lines and 5 local drafts verified; 27642 live tokens. Simulated interoperability experiment; production readiness not claimed. See [CH07](docs/challenges/CH07.md).

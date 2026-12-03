@@ -480,3 +480,8 @@ Final release verification: pending Git push.
 ![ch06_tool_latency](reports/charts/ch06_tool_latency.png)
 
 ![ch06_tool_outcomes](reports/charts/ch06_tool_outcomes.png)
+
+
+<!-- CH07-PRODUCT-INCREMENT -->
+## CH07 — Bounded autonomy
+5 orders, 11 inventory lines and 5 local drafts verified; 27642 live tokens. Simulated interoperability experiment; production readiness not claimed. See [CH07](docs/challenges/CH07.md).

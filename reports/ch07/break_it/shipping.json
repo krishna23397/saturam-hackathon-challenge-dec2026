@@ -1,0 +1,34 @@
+{
+  "service": "simulated localhost carrier",
+  "real_third_party": false,
+  "llm_calls": 0,
+  "custom_glue_nonblank_noncomment_lines": 13,
+  "line_count_scope": "contract, HTTP adapter, validation, error mapping and registration; excludes fixture and runner",
+  "latency_seconds": 0.025105046996031888,
+  "success": {
+    "success": true,
+    "data": {
+      "order_id": "MS-10001",
+      "status": "delayed",
+      "simulated": true
+    },
+    "error": null
+  },
+  "invalid": {
+    "success": false,
+    "data": null,
+    "error": {
+      "code": "INVALID_ARGUMENTS",
+      "message": "Arguments do not match the tool contract."
+    }
+  },
+  "offline": {
+    "success": false,
+    "data": null,
+    "error": {
+      "code": "CARRIER_UNAVAILABLE",
+      "message": "Simulated carrier request failed"
+    }
+  },
+  "passed": true
+}

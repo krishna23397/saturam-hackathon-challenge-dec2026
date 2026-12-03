@@ -495,3 +495,8 @@ The description ablation retains meaningful tool names, schemas and system instr
 | personalized drafts | 0 | 5 |
 
 Read-only synthetic data; no authenticated tenant isolation, no historical replenishment evidence, no stock reservation, no real email sending. One tool round, sequential execution within a batch, no global deadline. Final-answer grounding is prompt-based. Audit correlation is session-level; provider call IDs and gateway IDs differ. Policy retrieval may miss relevant evidence. Monetary cost is unknown without verified rates. Azure only; Bedrock requires authorization. No production readiness or measured ROI claim.
+
+
+<!-- CH07-PRODUCT-INCREMENT -->
+## CH07 — Bounded autonomy
+5 orders, 11 inventory lines and 5 local drafts verified; 27642 live tokens. Simulated interoperability experiment; production readiness not claimed. See [CH07](docs/challenges/CH07.md).

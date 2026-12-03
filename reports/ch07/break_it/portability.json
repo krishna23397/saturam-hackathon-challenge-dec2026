@@ -1,0 +1,32 @@
+{
+  "consumer": "standalone_python_application",
+  "requires_desk_python_imports": true,
+  "uses_mcp": false,
+  "result": {
+    "success": true,
+    "data": {
+      "order": {
+        "id": "MS-10001",
+        "customer": "Apex Industries",
+        "status": "delayed",
+        "order_date": "2026-11-10",
+        "expected_date": "2026-11-15",
+        "delivered_date": null,
+        "carrier": "Meridian Express",
+        "total": 9477
+      },
+      "items": [
+        {
+          "line_no": 1,
+          "sku": "MS-VLV-0035",
+          "quantity": 9,
+          "unit_price": 1053
+        }
+      ],
+      "currency": "INR",
+      "source": "orders.db:orders,order_items",
+      "data_scope": "local synthetic database"
+    },
+    "error": null
+  }
+}
