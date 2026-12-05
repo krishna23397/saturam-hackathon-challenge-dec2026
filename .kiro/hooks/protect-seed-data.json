@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Confirm before deleting files",
+      "trigger": "PreToolUse",
+      "description": "Narrowed to deletes only. Edits are no longer intercepted (that doubled every write); seed-data protection for edits lives in the always-on steering rules.",
+      "matcher": "delete_file",
+      "action": {
+        "type": "agent",
+        "prompt": "Before this delete: never delete seed data (data/orders.db, data/catalog.csv, data/policies/, data/emails/, evals/ground_truth/, 06-grant-disbursements/) or any .env file. If the target is one of these, stop and ask the user. Otherwise continue."
+      }
+    }
+  ]
+}

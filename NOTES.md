@@ -500,3 +500,75 @@ Read-only synthetic data; no authenticated tenant isolation, no historical reple
 <!-- CH07-PRODUCT-INCREMENT -->
 ## CH07 — Bounded autonomy
 5 orders, 11 inventory lines and 5 local drafts verified; 27642 live tokens. Simulated interoperability experiment; production readiness not claimed. See [CH07](docs/challenges/CH07.md).
+
+## CH15 verification handoff
+
+The existing suite passed 173 tests. Python compilation and shell syntax checks passed for the service source. This workspace has no Docker or Postgres runtime, and dependency retrieval was unavailable after the escalation request was declined. The service load, chaos and isolation evidence is pending. No VM destination was supplied. The [runbook](docs/challenges/CH15.md) records the release blockers.
+
+<!-- CH08-PRODUCT-INCREMENT -->
+## CH08 — MCP: Break-it results and failures (all measured, model gpt-6.2-sol, 2026-12-05)
+
+Evidence: `reports/ch08/break_it.json`, traces under `reports/ch08/runs/`, script `scripts/ch08_break_it.py`.
+
+### BR01 — Tool definitions cost tokens before the user types anything
+Same one-line user message, `tool_choice="none"`, only the tool list changes.
+
+| Tools sent | Definition bytes | Input tokens | Tokens used by definitions |
+|---|---|---|---|
+| 0 | 2 | 98 | 0 |
+| 7 (meridian-ops) | 3,835 | 686 | 588 |
+| 23 (+ filesystem server) | 18,798 | 3,007 | 2,909 |
+| 69 (real definitions copied under new names) | 56,670 | 8,917 | 8,819 |
+
+The 69-tool row is a lower bound, because it is made of copies of real definitions. Real servers usually
+have longer descriptions. The third-party filesystem server alone costs about 2,300 tokens on every call.
+Why it matters: these tokens are paid on every step of every run. This is the shortfall CH09 fixes with
+on-demand tool search.
+
+### BR02 — A 30-step task
+The same task was run twice: look up 28 orders, then restate the original instruction word for word.
+
+| Mode | Steps | Tool calls | Tokens | Seconds | Step-1 input | Last-step input | Instruction restated exactly |
+|---|---|---|---|---|---|---|---|
+| parallel_tool_calls=True | 2 | 28 | 16,247 | 9.6 | 3,194 | 11,889 | yes |
+| parallel_tool_calls=False | 29 | 28 | 223,919 | 80.7 | 3,272 | 12,218 | yes |
+
+Findings:
+1. The prompt said "strictly ONE tool call per turn". With `parallel_tool_calls=True`, the model batched all 28
+   calls anyway, and said so honestly in its answer. A prompt rule lost to an API setting. Rules that matter must
+   be enforced in code, not in prose.
+2. One call per turn cost **13.8x the tokens** for the same business result. The history is re-sent each step:
+   input grew about 320 tokens per step (3,272 to 12,218).
+3. At 29 steps the instruction from step 1 was still recalled exactly. We did not reproduce forgetting at this
+   length. CH09 must test 60 steps, where growth and position effects are larger.
+
+### BR03 — Restart amnesia
+We started a new OS process and asked "What did this customer say to us yesterday?". The model replied: "Which
+customer do you mean? ... I don't have access to your inbox or message history". It also called two filesystem
+tools (`list_allowed_directories`, `list_directory`) looking for memory. That was 3 steps and 9,499 tokens for
+no answer. MCP gives tools, not memory. Fixed in CH09 (per-customer long-term memory).
+
+### Multi-server and off-the-shelf client checks
+- McpHub connected `meridian-ops` (7 tools) and the official `@modelcontextprotocol/server-filesystem@2.4.1`
+  (16 tools), with 0 failed servers.
+- A real agent run used both servers: 3 steps, 10,193 tokens. It listed the report folders and correctly said
+  MS-10422 is cancelled.
+- The unmodified MCP Inspector CLI 2.17.0 listed our 7 tools and called `get_order`. An unknown order returned
+  `isError` with `ORDER_NOT_FOUND`.
+- Apex task over MCP: 5 steps, 23 tool calls, 18,123 tokens, 45.8 s. The result was 5 delayed orders,
+  11 stock lines and 5 unsent drafts, the same counts as the CH06/CH07 ground truth.
+
+### Failures found and fixed (RCA)
+| Failure | Root cause | Fix |
+|---|---|---|
+| Model saw "Error executing tool get_order" with no reason | MCP 2.x hides the text of raised exceptions (security default) | Raise `ToolError` for controlled gateway errors only; crashes stay hidden |
+| Authenticated HTTP call returned 400 "Missing session ID" | The SDK default is session-based Streamable HTTP | `stateless_http=True` |
+| Filesystem server would not start | Requires Node >= 24; system Node is 18 | Node 24 in user space, checksum verified; system untouched |
+| `npx -y` would fetch releases published that day | Supply-chain risk | Exact pins at least 8 days old, `--ignore-scripts`, lockfile committed |
+| Direct call with `./reports` failed (ENOENT `reports/reports`) | The filesystem server resolves paths inside its allowed root | Use the absolute allowed path; the agent found it on its own via `list_allowed_directories` |
+
+### Limitations
+- Cost is unknown: there are no verified per-token prices for the deployment.
+- Kiro as an MCP client is not verified by us. The off-the-shelf requirement is met by MCP Inspector.
+- Scopes are enforced only over HTTP. Stdio trusts the local user who launched it.
+- The HTTP checks ran on localhost only, with no TLS.

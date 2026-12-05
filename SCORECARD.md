@@ -485,3 +485,25 @@ Final release verification: pending Git push.
 <!-- CH07-PRODUCT-INCREMENT -->
 ## CH07 — Bounded autonomy
 5 orders, 11 inventory lines and 5 local drafts verified; 27642 live tokens. Simulated interoperability experiment; production readiness not claimed. See [CH07](docs/challenges/CH07.md).
+
+## CH15 service preview
+
+The existing regression suite passed 173 tests. The 50-session load, provider outage, worker restart, tenant isolation and bad-release gate checks await execution in the service environment. [Acceptance targets](docs/challenges/CH15.md#acceptance-and-outstanding-evidence).
+
+<!-- CH08-PRODUCT-INCREMENT -->
+## CH08 — MCP (measured, gpt-6.2-sol)
+
+| Measure | Observed |
+|---|---|
+| Tools exposed by `meridian-ops` | 7, plus policy resources and the `delay-apology` prompt |
+| Off-the-shelf client | MCP Inspector 2.17.0 (unmodified): tools/list and get_order OK |
+| Third-party server | Official filesystem server 2.4.1: 16 tools, 0 failed servers |
+| HTTP auth | 401 with no or wrong token; 403 when a read token calls `draft_email` |
+| Apex task over MCP | 5 steps, 23 tool calls, 18,123 tokens; 5 orders, 11 stock lines, 5 drafts (ground truth matched) |
+| Definition tokens | 7 tools: 588; 23 tools: 2,909; 69 tools: 8,819 (lower bound) |
+| 28-lookup task | 16,247 tokens batched vs 223,919 one per turn (13.8x) |
+| Restart amnesia | Fresh process could not answer "yesterday" (9,499 tokens spent) |
+| Cumulative automated tests | 198/198 (0 skipped) |
+| Cost in currency | Unknown (no verified prices) |
+
+See [CH08](docs/challenges/CH08.md) and NOTES.md CH08.

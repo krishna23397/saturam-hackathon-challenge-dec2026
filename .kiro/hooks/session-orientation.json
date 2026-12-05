@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Orient at session start",
+      "trigger": "SessionStart",
+      "description": "At the start of each session, re-read the spec task list and NOTES.md so work resumes from the true state.",
+      "action": {
+        "type": "agent",
+        "prompt": "At session start: read .kiro/specs/ch08-ch15/tasks.md and the tail of NOTES.md, then tell the user which challenge and task is next and what is blocked. Reuse CH01 to CH07 modules (see the reuse map in .kiro/specs/ch08-ch15/design.md); do not reinvent them."
+      }
+    }
+  ]
+}

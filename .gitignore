@@ -240,3 +240,4 @@ krishna-hackathon.csv
 
 # Generated local vector index
 .desk_index/
+tools/mcp-third-party/node_modules/

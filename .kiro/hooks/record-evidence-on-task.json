@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Record measured evidence after each task",
+      "trigger": "PostTaskExec",
+      "description": "After a spec task completes, write only measured results to NOTES.md and tick the task.",
+      "action": {
+        "type": "agent",
+        "prompt": "A spec task just finished. Append to NOTES.md what was actually run and observed: command, result, failures with root cause, and limitations. Use only numbers you saw in a log or file. Mark anything unverified as 'not verified'. Update .kiro/specs/ch08-ch15/tasks.md checkboxes to match reality (do not tick a task whose check did not pass)."
+      }
+    }
+  ]
+}

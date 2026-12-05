@@ -11,7 +11,10 @@ from desk.business_tools import (
     BusinessToolError,
 )
 
-OUTBOX = Path("outbox")
+import os
+
+# DESK_OUTBOX lets tests redirect drafts; the default is unchanged.
+OUTBOX = Path(os.getenv("DESK_OUTBOX", "outbox"))
 
 
 def find_delayed_orders(customer, min_delay_days=5):

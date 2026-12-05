@@ -1,0 +1,9 @@
+{
+  "name": "desk-mcp-third-party",
+  "private": true,
+  "description": "Pinned third-party MCP tools used to verify CH08 (not part of the Desk runtime)",
+  "dependencies": {
+    "@modelcontextprotocol/inspector": "2.17.0",
+    "@modelcontextprotocol/server-filesystem": "2.4.1"
+  }
+}

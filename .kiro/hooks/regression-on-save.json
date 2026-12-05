@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run regression after saving Desk code",
+      "trigger": "PostFileSave",
+      "description": "After saving a Desk or production Python file, run the regression suite so earlier challenges are not broken.",
+      "matcher": "(^|/)desk/.*\\.py$|(^|/)production/.*\\.py$",
+      "action": {
+        "type": "agent",
+        "prompt": "A Desk source file was just saved. Run the full regression in the background (write a script to /tmp, start it with the background process tool, read the log): ./.venv/bin/python -m unittest discover -s tests -q from the project root. Report the pass count against the baseline (173 at CH07 plus new tests) and name any failing test. Do not claim success without reading the log."
+      }
+    }
+  ]
+}

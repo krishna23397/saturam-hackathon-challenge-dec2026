@@ -1,0 +1,31 @@
+{
+  "run_id": "e03103ca-7567-45b9-b0f6-d82d0c7275ce",
+  "stop_reason": "MODEL_FINISHED",
+  "status": "model_finished",
+  "answer": "Which customer do you mean? Share their name or paste the conversation, and I can summarize what they said yesterday.",
+  "completed": [
+    {
+      "tool": "filesystem__list_allowed_directories",
+      "call_id": "call_3eNLldC3wQEFqjetsR0NHmfG"
+    },
+    {
+      "tool": "filesystem__list_directory",
+      "call_id": "call_H86i6SgUu8kd0TIQ2rS39icK"
+    }
+  ],
+  "budget": {
+    "steps": 3,
+    "tokens": 9482,
+    "tool_calls": 2,
+    "usage_complete": true,
+    "known_cost_usd": null,
+    "elapsed_seconds": 7.481,
+    "max_steps": 15,
+    "max_tokens": 60000,
+    "max_seconds": 180,
+    "max_tool_calls": 50,
+    "max_cost_usd": null,
+    "max_identical_calls": 2
+  },
+  "trace": "reports/ch08/runs/e03103ca-7567-45b9-b0f6-d82d0c7275ce/trace.jsonl"
+}

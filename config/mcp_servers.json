@@ -1,0 +1,15 @@
+{
+  "servers": {
+    "meridian-ops": {
+      "command": "python",
+      "args": ["-m", "desk.mcp_ops_server"],
+      "cwd": "."
+    },
+    "filesystem": {
+      "note": "Third-party official server, pinned in tools/mcp-third-party (needs Node 24, installed in ~/.local/opt/node24). Read access to ./reports only.",
+      "command": "~/.local/opt/node24/bin/node",
+      "args": ["tools/mcp-third-party/node_modules/.bin/mcp-server-filesystem", "./reports"],
+      "cwd": "."
+    }
+  }
+}

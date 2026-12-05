@@ -253,3 +253,17 @@ Prioritize customer discovery and dependent execution in CH07. Read-only synthet
 <!-- CH07-PRODUCT-INCREMENT -->
 ## CH07 — Bounded autonomy
 5 orders, 11 inventory lines and 5 local drafts verified; 27642 live tokens. Simulated interoperability experiment; production readiness not claimed. See [CH07](docs/challenges/CH07.md).
+
+## CH15 service preview
+
+Customer operations teams can submit scoped requests asynchronously and review drafts before approval. Tenant operators can inspect daily provider usage. [Architecture, runbook and acceptance status](docs/challenges/CH15.md).
+
+<!-- CH08-PRODUCT-INCREMENT -->
+## CH08 — One governed tool surface (MCP)
+
+Personas: the IT Administrator (scoped access, one audit trail) and the Customer Operations Executive (same answers
+from any assistant). Outcome: Desk tools are reusable by any MCP client without integration code. Measured:
+an unmodified client (MCP Inspector) used them, and the Apex task over MCP matched the CH07 ground truth.
+Outcome hypothesis, not measured: lower integration effort per new assistant (we have no baseline). FinOps
+finding: each connected server adds a per-step token tax (588 tokens for ours, about 2,300 for the filesystem
+server), so we connect servers deliberately. See [CH08](docs/challenges/CH08.md).

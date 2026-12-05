@@ -13,7 +13,10 @@ from desk.business_tools import BusinessToolError
 from desk.safe_calculator import CalculationError
 
 
-AUDIT_FILE = Path("reports/tool_metrics.jsonl")
+import os
+
+# DESK_AUDIT_FILE lets tests and other deployments redirect the audit log; the default is unchanged.
+AUDIT_FILE = Path(os.getenv("DESK_AUDIT_FILE", "reports/tool_metrics.jsonl"))
 MAX_ARGUMENT_BYTES = 4096
 MAX_RESULT_BYTES = 24000
 
