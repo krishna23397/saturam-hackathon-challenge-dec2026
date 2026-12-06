@@ -1,0 +1,53 @@
+{
+  "run_id": "69c3a95d-c801-4f51-a974-4c31b45c2e7d",
+  "session_id": "ch09-day2",
+  "stop_reason": "MODEL_FINISHED",
+  "status": "model_finished",
+  "answer": "Apex Industries asked for **12 units of MS-PMP-0001** in yesterday’s email. No order was placed.\n\n**Yes, based on current records:** inventory shows exactly **12 units**, enough to cover the request with none left over. The units aren’t reserved, so fulfilment isn’t guaranteed.",
+  "completed": [
+    {
+      "tool": "search_tools",
+      "call_id": "call_ykeZnzMTKA8j5FGD0nJbihWK"
+    },
+    {
+      "tool": "recall_customer",
+      "call_id": "call_8CjpkVP1KyriHMD57lSiTJkw"
+    },
+    {
+      "tool": "search_tools",
+      "call_id": "call_DkOylRJbvRboX4THSCCrrkF4"
+    },
+    {
+      "tool": "meridian-ops__check_stock",
+      "call_id": "call_NM22vtWvunAnJWLY5V5r2Avv"
+    }
+  ],
+  "budget": {
+    "steps": 3,
+    "tokens": 4358,
+    "tool_calls": 4,
+    "usage_complete": true,
+    "known_cost_usd": null,
+    "elapsed_seconds": 6.422,
+    "max_steps": 15,
+    "max_tokens": 60000,
+    "max_seconds": 180,
+    "max_tool_calls": 50,
+    "max_cost_usd": null,
+    "max_identical_calls": 2
+  },
+  "trace": "reports/ch09/runs/69c3a95d-c801-4f51-a974-4c31b45c2e7d/trace.jsonl",
+  "context": {
+    "active_tools": [
+      "meridian-ops__draft_email",
+      "filesystem__search_files",
+      "meridian-ops__get_order",
+      "meridian-ops__check_stock",
+      "meridian-ops__find_delayed_orders"
+    ],
+    "compactions": 0,
+    "ledger_lines": 0,
+    "folded_calls": 0,
+    "stored_results": 0
+  }
+}

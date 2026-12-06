@@ -267,3 +267,13 @@ an unmodified client (MCP Inspector) used them, and the Apex task over MCP match
 Outcome hypothesis, not measured: lower integration effort per new assistant (we have no baseline). FinOps
 finding: each connected server adds a per-step token tax (588 tokens for ours, about 2,300 for the filesystem
 server), so we connect servers deliberately. See [CH08](docs/challenges/CH08.md).
+
+<!-- CH09-PRODUCT-INCREMENT -->
+## CH09 — Remembers customers, costs less per step
+
+Personas: the Operations Executive (continuity: "what did Apex ask yesterday?") and the IT Administrator (per-step
+cost made visible and lower). Measured against the CH08 agent on the same model: the yesterday question went from a
+failed answer in 16,232 tokens to a correct one in 4,358. Tool definitions went from 3,421 to 602 tokens per step.
+A large-result task went from 10,256 to 5,559 tokens. No extra LLM calls were added; the context logic is code.
+Not claimed: ROI (no manual-handling baseline) or cost in currency (no verified prices). Risk carried to CH14:
+memory poisoning. See [CH09](docs/challenges/CH09.md).

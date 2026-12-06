@@ -1,0 +1,151 @@
+{
+  "model": "gpt-6.2-sol",
+  "runs": [
+    "2026-12-05T11:31:18+0000 e4 e3"
+  ],
+  "e4": {
+    "rows": [
+      {
+        "tool_count": 28,
+        "input_tokens": 3421
+      },
+      {
+        "tool_count": 6,
+        "input_tokens": 602
+      },
+      {
+        "tool_count": 5,
+        "input_tokens": 528
+      }
+    ],
+    "saving_per_step": 2819,
+    "note": "same prompt and message; only the tool list changes"
+  },
+  "e3": {
+    "file_chars": 10875,
+    "expected": {
+      "stop_reason": "MODEL_FINISHED",
+      "tokens": 223919
+    },
+    "before_ch08": {
+      "stop_reason": "MODEL_FINISHED",
+      "budget": {
+        "steps": 2,
+        "tokens": 10256,
+        "tool_calls": 1,
+        "usage_complete": true,
+        "known_cost_usd": null,
+        "elapsed_seconds": 8.041,
+        "max_steps": 15,
+        "max_tokens": 60000,
+        "max_seconds": 180,
+        "max_tool_calls": 50,
+        "max_cost_usd": null,
+        "max_identical_calls": 2
+      },
+      "trace": "reports/ch09/baseline_runs/2c9d8662-c614-4297-baf8-e2ccde40cb3c/trace.jsonl",
+      "input_tokens_at_step": {
+        "1": 3061,
+        "10": null,
+        "30": null,
+        "50": null
+      },
+      "last_step_input_tokens": 7125,
+      "slope_tokens_per_step_10_to_50": null,
+      "tools_used": [
+        "filesystem__read_text_file"
+      ],
+      "cost_usd": null,
+      "per_step": [
+        {
+          "step": 1,
+          "input_tokens": 3061,
+          "output_tokens": 47
+        },
+        {
+          "step": 2,
+          "input_tokens": 7125,
+          "output_tokens": 23
+        }
+      ],
+      "meter_at_step_50": null,
+      "answer": "- `stop_reason`: `MODEL_FINISHED`\n- `budget.tokens`: 223,919",
+      "correct": true
+    },
+    "after_ch09": {
+      "stop_reason": "MODEL_FINISHED",
+      "budget": {
+        "steps": 5,
+        "tokens": 13502,
+        "tool_calls": 4,
+        "usage_complete": true,
+        "known_cost_usd": null,
+        "elapsed_seconds": 13.259,
+        "max_steps": 15,
+        "max_tokens": 60000,
+        "max_seconds": 180,
+        "max_tool_calls": 50,
+        "max_cost_usd": null,
+        "max_identical_calls": 2
+      },
+      "trace": "reports/ch09/runs/f2eb3825-5447-455d-b745-b7c2f9b6c175/trace.jsonl",
+      "input_tokens_at_step": {
+        "1": 582,
+        "10": null,
+        "30": null,
+        "50": null
+      },
+      "last_step_input_tokens": 5148,
+      "slope_tokens_per_step_10_to_50": null,
+      "tools_used": [
+        "filesystem__read_text_file",
+        "read_result",
+        "search_tools"
+      ],
+      "cost_usd": null,
+      "per_step": [
+        {
+          "step": 1,
+          "input_tokens": 582,
+          "output_tokens": 24
+        },
+        {
+          "step": 2,
+          "input_tokens": 1679,
+          "output_tokens": 47
+        },
+        {
+          "step": 3,
+          "input_tokens": 2081,
+          "output_tokens": 30
+        },
+        {
+          "step": 4,
+          "input_tokens": 3858,
+          "output_tokens": 30
+        },
+        {
+          "step": 5,
+          "input_tokens": 5148,
+          "output_tokens": 23
+        }
+      ],
+      "meter_at_step_50": null,
+      "answer": "- `stop_reason`: `MODEL_FINISHED`\n- `budget.tokens`: `223919`",
+      "context": {
+        "active_tools": [
+          "filesystem__read_multiple_files",
+          "filesystem__read_file",
+          "filesystem__read_media_file",
+          "filesystem__read_text_file",
+          "filesystem__search_files"
+        ],
+        "compactions": 1,
+        "ledger_lines": 1,
+        "folded_calls": 0,
+        "stored_results": 1
+      },
+      "correct": true
+    }
+  }
+}

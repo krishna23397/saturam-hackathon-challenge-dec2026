@@ -1,0 +1,53 @@
+{
+  "run_id": "f2eb3825-5447-455d-b745-b7c2f9b6c175",
+  "session_id": "default",
+  "stop_reason": "MODEL_FINISHED",
+  "status": "model_finished",
+  "answer": "- `stop_reason`: `MODEL_FINISHED`\n- `budget.tokens`: `223919`",
+  "completed": [
+    {
+      "tool": "search_tools",
+      "call_id": "call_6m3yHIz6L3uBAC9eD3Fg1SGZ"
+    },
+    {
+      "tool": "filesystem__read_text_file",
+      "call_id": "call_5GUYuz9R9nBIjXaruBURpLGQ"
+    },
+    {
+      "tool": "read_result",
+      "call_id": "call_wIvV53gqJYqYISPVd5RkD7P3"
+    },
+    {
+      "tool": "read_result",
+      "call_id": "call_z3zcosS6i5tmJXt9gySeYo9n"
+    }
+  ],
+  "budget": {
+    "steps": 5,
+    "tokens": 13502,
+    "tool_calls": 4,
+    "usage_complete": true,
+    "known_cost_usd": null,
+    "elapsed_seconds": 13.259,
+    "max_steps": 15,
+    "max_tokens": 60000,
+    "max_seconds": 180,
+    "max_tool_calls": 50,
+    "max_cost_usd": null,
+    "max_identical_calls": 2
+  },
+  "trace": "reports/ch09/runs/f2eb3825-5447-455d-b745-b7c2f9b6c175/trace.jsonl",
+  "context": {
+    "active_tools": [
+      "filesystem__read_multiple_files",
+      "filesystem__read_file",
+      "filesystem__read_media_file",
+      "filesystem__read_text_file",
+      "filesystem__search_files"
+    ],
+    "compactions": 1,
+    "ledger_lines": 1,
+    "folded_calls": 0,
+    "stored_results": 1
+  }
+}

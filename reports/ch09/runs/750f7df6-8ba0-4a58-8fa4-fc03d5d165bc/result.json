@@ -1,0 +1,30 @@
+{
+  "run_id": "750f7df6-8ba0-4a58-8fa4-fc03d5d165bc",
+  "session_id": "ch09-e1-1796470592",
+  "stop_reason": "MODEL_ERROR",
+  "status": "partial",
+  "answer": "Execution stopped: MODEL_ERROR. 0 successful tool calls.",
+  "completed": [],
+  "budget": {
+    "steps": 1,
+    "tokens": 0,
+    "tool_calls": 0,
+    "usage_complete": false,
+    "known_cost_usd": null,
+    "elapsed_seconds": 0.937,
+    "max_steps": 80,
+    "max_tokens": 2000000,
+    "max_seconds": 2400,
+    "max_tool_calls": 150,
+    "max_cost_usd": null,
+    "max_identical_calls": 2
+  },
+  "trace": "reports/ch09/runs/750f7df6-8ba0-4a58-8fa4-fc03d5d165bc/trace.jsonl",
+  "context": {
+    "active_tools": [],
+    "compactions": 0,
+    "ledger_lines": 0,
+    "folded_calls": 0,
+    "stored_results": 0
+  }
+}

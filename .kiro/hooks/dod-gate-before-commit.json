@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Definition-of-done gate before git commit",
+      "trigger": "PreToolUse",
+      "description": "Before any shell command runs, if it makes a git commit, check the challenge's definition of done (all spec tasks ticked, challenges/decisions/learning docs, NOTES/SCORECARD/PRODUCT sections, no forbidden files staged). Exit 2 blocks the commit and lists what is missing. Non-commit commands pass straight through.",
+      "matcher": "execute_pwsh|control_pwsh_process",
+      "action": {
+        "type": "command",
+        "command": "wsl.exe -d Ubuntu --cd /home/dell-5520/saturam-hackathon-challenge-dec2026 -- .venv/bin/python scripts/dod_gate.py --hook",
+        "timeout": 30
+      }
+    }
+  ]
+}

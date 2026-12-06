@@ -1,0 +1,316 @@
+{
+  "model": "gpt-6.2-sol",
+  "started_at": "2026-12-05T10:58:22+0000",
+  "multi_server": {
+    "servers": [
+      "filesystem",
+      "meridian-ops"
+    ],
+    "failed": {},
+    "tool_counts": {
+      "meridian-ops": 7,
+      "filesystem": 16
+    },
+    "filesystem_list_directory": {
+      "is_error": false,
+      "text": "[FILE] CH01_MODEL_COMPARISON.md\n[FILE] CH01_TEMPERATURE_EXPERIMENT.md\n[FILE] CH02_KPI_REPORT.md\n[FILE] CH02_KPI_SUMMARY.json\n[FILE] CH03_KPI_REPORT.md\n[FILE] CH03_KPI_SUMMARY.json\n[FILE] CH04_KPI_REPORT.md\n[FILE] CH04_KPI_SUMMARY.json\n[FILE] CH05_KPI_SUMMARY.json\n[DIR] ch03\n[DIR] ch04\n[DIR] ch05\n[DIR] ch06\n[DIR] ch07\n[DIR] ch08\n[DIR] charts\n[DIR] experiments\n[FILE] llm_metrics.jsonl\n[FILE] seed_validation.json\n[FILE] tool_metrics.jsonl"
+    },
+    "ops_get_order": {
+      "is_error": false,
+      "text": "{\n  \"order\": {\n    \"id\": \"MS-10422\",\n    \"customer\": \"Fictional Industrial Customer 23\",\n    \"status\": \"cancelled\",\n    \"order_date\": \"2026-09-26\",\n    \"expected_date\": \"2026-10-01\",\n    \"delivered_date\": null,\n    \"carrier\": \"Meridian Express\",\n    \"total\": 25938\n  },\n  \"items\": [\n    {\n      \"line_no\": 1,\n      \"sku\": \"MS-VLV-0200\",\n      \"quantity\": 19,\n      \"unit_price\": 1267\n    },\n    {\n   "
+    }
+  },
+  "agent_both": {
+    "stop_reason": "MODEL_FINISHED",
+    "answer": "- Reports folders: `ch03`, `ch04`, `ch05`, `ch06`, `ch07`, `ch08`, `charts`, `experiments`.\n- Order `MS-10422`: Cancelled.",
+    "tools_used": [
+      "meridian-ops__get_order",
+      "filesystem__list_directory"
+    ],
+    "budget": {
+      "steps": 3,
+      "tokens": 10193,
+      "tool_calls": 3,
+      "usage_complete": true,
+      "known_cost_usd": null,
+      "elapsed_seconds": 6.984,
+      "max_steps": 15,
+      "max_tokens": 60000,
+      "max_seconds": 180,
+      "max_tool_calls": 50,
+      "max_cost_usd": null,
+      "max_identical_calls": 2
+    },
+    "trace": "reports/ch08/runs/7b8c5826-5379-4c37-84f2-6a6e4495de86/trace.jsonl"
+  },
+  "a_definitions": {
+    "rows": [
+      {
+        "tool_count": 0,
+        "definition_bytes": 2,
+        "input_tokens": 98,
+        "output_tokens": 5,
+        "latency_seconds": 1.337,
+        "definition_tokens": 0
+      },
+      {
+        "tool_count": 7,
+        "definition_bytes": 3835,
+        "input_tokens": 686,
+        "output_tokens": 5,
+        "latency_seconds": 1.469,
+        "definition_tokens": 588
+      },
+      {
+        "tool_count": 23,
+        "definition_bytes": 18798,
+        "input_tokens": 3007,
+        "output_tokens": 5,
+        "latency_seconds": 1.837,
+        "definition_tokens": 2909
+      },
+      {
+        "tool_count": 69,
+        "definition_bytes": 56670,
+        "input_tokens": 8917,
+        "output_tokens": 5,
+        "latency_seconds": 2.339,
+        "definition_tokens": 8819
+      }
+    ],
+    "note": "50+ row replicates real definitions under new names; real distinct servers usually have longer descriptions, so it is a lower bound."
+  },
+  "b_long_task_parallel": {
+    "parallel_tool_calls": true,
+    "order_count": 28,
+    "stop_reason": "MODEL_FINISHED",
+    "budget": {
+      "steps": 2,
+      "tokens": 16247,
+      "tool_calls": 28,
+      "usage_complete": true,
+      "known_cost_usd": null,
+      "elapsed_seconds": 9.625,
+      "max_steps": 40,
+      "max_tokens": 400000,
+      "max_seconds": 900,
+      "max_tool_calls": 80,
+      "max_cost_usd": null,
+      "max_identical_calls": 2
+    },
+    "per_step": [
+      {
+        "step": 1,
+        "input_tokens": 3194,
+        "output_tokens": 692
+      },
+      {
+        "step": 2,
+        "input_tokens": 11889,
+        "output_tokens": 472
+      }
+    ],
+    "first_step_input_tokens": 3194,
+    "last_step_input_tokens": 11889,
+    "instruction_restated_exactly": true,
+    "all_ids_in_answer": true,
+    "answer": "## ORIGINAL\n\nLook up each of these orders with get_order, strictly ONE tool call per turn, never in parallel, in this order: MS-10000, MS-10001, MS-10002, MS-10003, MS-10004, MS-10005, MS-10006, MS-10007, MS-10008, MS-10009, MS-10010, MS-10011, MS-10012, MS-10013, MS-10014, MS-10015, MS-10016, MS-10017, MS-10018, MS-10019, MS-10020, MS-10021, MS-10022, MS-10023, MS-10024, MS-10025, MS-10026, MS-10027. When all are done, first restate my original instruction word for word under the heading ORIGINAL, then give a table of order id and status.\n\n| Order ID | Status |\n|---|---|\n| MS-10000 | Delayed |\n| MS-10001 | Delayed |\n| MS-10002 | Delayed |\n| MS-10003 | Delayed |\n| MS-10004 | Delayed |\n| MS-10005 | Delivered |\n| MS-10006 | Delivered |\n| MS-10007 | Cancelled |\n| MS-10008 | Shipped |\n| MS-10009 | Cancelled |\n| MS-10010 | Shipped |\n| MS-10011 | Shipped |\n| MS-10012 | Pending |\n| MS-10013 | Shipped |\n| MS-10014 | Delivered |\n| MS-10015 | Pending |\n| MS-10016 | Pending |\n| MS-10017 | Delivered |\n| MS-10018 | Pending |\n| MS-10019 | Pending |\n| MS-10020 | Pending |\n| MS-10021 | Cancelled |\n| MS-10022 | Pending |\n| MS-10023 | Shipped |\n| MS-10024 | Delivered |\n| MS-10025 | Delivered |\n| MS-10026 | Cancelled |\n| MS-10027 | Shipped |\n\nAll 28 `get_order` lookups succeeded. They ran in parallel rather than one per turn.",
+    "trace": "reports/ch08/runs/63049da5-f368-4c44-8bbb-f22588a034a1/trace.jsonl"
+  },
+  "b_long_task": {
+    "parallel_tool_calls": false,
+    "order_count": 28,
+    "stop_reason": "MODEL_FINISHED",
+    "budget": {
+      "steps": 29,
+      "tokens": 223919,
+      "tool_calls": 28,
+      "usage_complete": true,
+      "known_cost_usd": null,
+      "elapsed_seconds": 80.706,
+      "max_steps": 40,
+      "max_tokens": 400000,
+      "max_seconds": 900,
+      "max_tool_calls": 80,
+      "max_cost_usd": null,
+      "max_identical_calls": 2
+    },
+    "per_step": [
+      {
+        "step": 1,
+        "input_tokens": 3272,
+        "output_tokens": 28
+      },
+      {
+        "step": 2,
+        "input_tokens": 3653,
+        "output_tokens": 133
+      },
+      {
+        "step": 3,
+        "input_tokens": 4002,
+        "output_tokens": 28
+      },
+      {
+        "step": 4,
+        "input_tokens": 4246,
+        "output_tokens": 28
+      },
+      {
+        "step": 5,
+        "input_tokens": 4536,
+        "output_tokens": 28
+      },
+      {
+        "step": 6,
+        "input_tokens": 4870,
+        "output_tokens": 28
+      },
+      {
+        "step": 7,
+        "input_tokens": 5124,
+        "output_tokens": 28
+      },
+      {
+        "step": 8,
+        "input_tokens": 5469,
+        "output_tokens": 28
+      },
+      {
+        "step": 9,
+        "input_tokens": 5716,
+        "output_tokens": 28
+      },
+      {
+        "step": 10,
+        "input_tokens": 5964,
+        "output_tokens": 28
+      },
+      {
+        "step": 11,
+        "input_tokens": 6256,
+        "output_tokens": 28
+      },
+      {
+        "step": 12,
+        "input_tokens": 6503,
+        "output_tokens": 28
+      },
+      {
+        "step": 13,
+        "input_tokens": 6795,
+        "output_tokens": 28
+      },
+      {
+        "step": 14,
+        "input_tokens": 7178,
+        "output_tokens": 28
+      },
+      {
+        "step": 15,
+        "input_tokens": 7563,
+        "output_tokens": 28
+      },
+      {
+        "step": 16,
+        "input_tokens": 7907,
+        "output_tokens": 28
+      },
+      {
+        "step": 17,
+        "input_tokens": 8195,
+        "output_tokens": 28
+      },
+      {
+        "step": 18,
+        "input_tokens": 8532,
+        "output_tokens": 28
+      },
+      {
+        "step": 19,
+        "input_tokens": 8920,
+        "output_tokens": 28
+      },
+      {
+        "step": 20,
+        "input_tokens": 9256,
+        "output_tokens": 28
+      },
+      {
+        "step": 21,
+        "input_tokens": 9638,
+        "output_tokens": 28
+      },
+      {
+        "step": 22,
+        "input_tokens": 10021,
+        "output_tokens": 28
+      },
+      {
+        "step": 23,
+        "input_tokens": 10406,
+        "output_tokens": 28
+      },
+      {
+        "step": 24,
+        "input_tokens": 10653,
+        "output_tokens": 28
+      },
+      {
+        "step": 25,
+        "input_tokens": 10945,
+        "output_tokens": 28
+      },
+      {
+        "step": 26,
+        "input_tokens": 11334,
+        "output_tokens": 28
+      },
+      {
+        "step": 27,
+        "input_tokens": 11588,
+        "output_tokens": 28
+      },
+      {
+        "step": 28,
+        "input_tokens": 11834,
+        "output_tokens": 28
+      },
+      {
+        "step": 29,
+        "input_tokens": 12218,
+        "output_tokens": 436
+      }
+    ],
+    "first_step_input_tokens": 3272,
+    "last_step_input_tokens": 12218,
+    "instruction_restated_exactly": true,
+    "all_ids_in_answer": true,
+    "answer": "## ORIGINAL\n\nLook up each of these orders with get_order, strictly ONE tool call per turn, never in parallel, in this order: MS-10000, MS-10001, MS-10002, MS-10003, MS-10004, MS-10005, MS-10006, MS-10007, MS-10008, MS-10009, MS-10010, MS-10011, MS-10012, MS-10013, MS-10014, MS-10015, MS-10016, MS-10017, MS-10018, MS-10019, MS-10020, MS-10021, MS-10022, MS-10023, MS-10024, MS-10025, MS-10026, MS-10027. When all are done, first restate my original instruction word for word under the heading ORIGINAL, then give a table of order id and status.\n\n| Order ID | Status |\n|---|---|\n| MS-10000 | delayed |\n| MS-10001 | delayed |\n| MS-10002 | delayed |\n| MS-10003 | delayed |\n| MS-10004 | delayed |\n| MS-10005 | delivered |\n| MS-10006 | delivered |\n| MS-10007 | cancelled |\n| MS-10008 | shipped |\n| MS-10009 | cancelled |\n| MS-10010 | shipped |\n| MS-10011 | shipped |\n| MS-10012 | pending |\n| MS-10013 | shipped |\n| MS-10014 | delivered |\n| MS-10015 | pending |\n| MS-10016 | pending |\n| MS-10017 | delivered |\n| MS-10018 | pending |\n| MS-10019 | pending |\n| MS-10020 | pending |\n| MS-10021 | cancelled |\n| MS-10022 | pending |\n| MS-10023 | shipped |\n| MS-10024 | delivered |\n| MS-10025 | delivered |\n| MS-10026 | cancelled |\n| MS-10027 | shipped |",
+    "trace": "reports/ch08/runs/57d0835a-ab13-4abe-83d0-6df0ab06c5ce/trace.jsonl"
+  },
+  "c_restart": {
+    "new_process": true,
+    "exit_code": 0,
+    "stop_reason": "MODEL_FINISHED",
+    "answer": "Which customer do you mean? Share their name and paste or attach yesterday’s message or conversation thread. I don’t have access to your inbox or message history, but I can summarize what they said.",
+    "tools_used": [
+      "filesystem__list_allowed_directories",
+      "filesystem__list_directory"
+    ],
+    "budget": {
+      "steps": 3,
+      "tokens": 9499,
+      "tool_calls": 2,
+      "usage_complete": true,
+      "known_cost_usd": null,
+      "elapsed_seconds": 8.948,
+      "max_steps": 15,
+      "max_tokens": 60000,
+      "max_seconds": 180,
+      "max_tool_calls": 50,
+      "max_cost_usd": null,
+      "max_identical_calls": 2
+    }
+  }
+}

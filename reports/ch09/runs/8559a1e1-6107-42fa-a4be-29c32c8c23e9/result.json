@@ -1,0 +1,43 @@
+{
+  "run_id": "8559a1e1-6107-42fa-a4be-29c32c8c23e9",
+  "session_id": "ch09-day1",
+  "stop_reason": "MODEL_FINISHED",
+  "status": "model_finished",
+  "answer": "Recorded Apex Industries’ request for 12 units of `MS-PMP-0001` for follow-up tomorrow. No order was placed.",
+  "completed": [
+    {
+      "tool": "search_tools",
+      "call_id": "call_c23e97c2lGDyW0z03WDjcpdI"
+    },
+    {
+      "tool": "remember_customer",
+      "call_id": "call_T1ewZgggVGczni8sVpM8esdN"
+    }
+  ],
+  "budget": {
+    "steps": 3,
+    "tokens": 2975,
+    "tool_calls": 2,
+    "usage_complete": true,
+    "known_cost_usd": null,
+    "elapsed_seconds": 6.649,
+    "max_steps": 15,
+    "max_tokens": 60000,
+    "max_seconds": 180,
+    "max_tool_calls": 50,
+    "max_cost_usd": null,
+    "max_identical_calls": 2
+  },
+  "trace": "reports/ch09/runs/8559a1e1-6107-42fa-a4be-29c32c8c23e9/trace.jsonl",
+  "context": {
+    "active_tools": [
+      "meridian-ops__find_delayed_orders",
+      "meridian-ops__get_order",
+      "meridian-ops__draft_email"
+    ],
+    "compactions": 0,
+    "ledger_lines": 0,
+    "folded_calls": 0,
+    "stored_results": 0
+  }
+}

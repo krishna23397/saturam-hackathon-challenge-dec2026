@@ -80,6 +80,78 @@ def is_retryable(error):
     ) in {429, 500, 502, 503, 504}
 
 
+def retry_delay(error, attempt, cap=60.0):
+    """Seconds to wait: the provider's Retry-After header if present, else exponential backoff."""
+
+    response = getattr(error, "response", None)
+    headers = getattr(response, "headers", None) or {}
+    for name in ("retry-after-ms", "retry-after"):
+        value = headers.get(name) if hasattr(headers, "get") else None
+        try:
+            if value is not None:
+                seconds = float(value) / (1000 if name.endswith("ms") else 1)
+                return min(cap, max(0.0, seconds)) + random.uniform(0, 0.25)
+        except (TypeError, ValueError):
+            pass
+    return min(cap, 2 ** (attempt - 1)) + random.uniform(0, 0.25)
+
+
+def create_with_retry(client, remaining_seconds, attempts=5, sleep=time.sleep, **kwargs):
+    """CH09: Responses-API call for agent loops with CH01 retry rules.
+
+    Found by the CH09 60-step run: the agent loops made one attempt, so one HTTP 429 (tokens-per-minute quota)
+    ended a whole task. Only retryable errors are retried, never past the agent's remaining time budget.
+    Returns (response, attempts_used); re-raises the last error otherwise.
+    """
+
+    for attempt in range(1, attempts + 1):
+        try:
+            return client.responses.create(**kwargs), attempt
+        except Exception as error:
+            if not is_retryable(error) or attempt == attempts:
+                raise
+            delay = retry_delay(error, attempt)
+            if delay >= remaining_seconds():
+                raise
+            sleep(delay)
+
+
+def retry_delay(error, attempt, cap=60.0):
+    """Seconds to wait: the provider's Retry-After header if present, else exponential backoff."""
+
+    response = getattr(error, "response", None)
+    headers = getattr(response, "headers", None) or {}
+    for name in ("retry-after-ms", "retry-after"):
+        value = headers.get(name) if hasattr(headers, "get") else None
+        try:
+            if value is not None:
+                seconds = float(value) / (1000 if name.endswith("ms") else 1)
+                return min(cap, max(0.0, seconds)) + random.uniform(0, 0.25)
+        except (TypeError, ValueError):
+            pass
+    return min(cap, 2 ** (attempt - 1)) + random.uniform(0, 0.25)
+
+
+def create_with_retry(client, remaining_seconds, attempts=5, sleep=time.sleep, **kwargs):
+    """CH09: Responses-API call for agent loops with CH01 retry rules.
+
+    Found by the CH09 60-step run: the agent loops made one attempt, so one HTTP 429 (tokens-per-minute quota)
+    ended a whole task. Only retryable errors are retried, never past the agent's remaining time budget.
+    Returns (response, attempts_used); re-raises the last error otherwise.
+    """
+
+    for attempt in range(1, attempts + 1):
+        try:
+            return client.responses.create(**kwargs), attempt
+        except Exception as error:
+            if not is_retryable(error) or attempt == attempts:
+                raise
+            delay = retry_delay(error, attempt)
+            if delay >= remaining_seconds():
+                raise
+            sleep(delay)
+
+
 def build_client(provider, timeout):
     """Create a provider client with SDK retries disabled."""
 

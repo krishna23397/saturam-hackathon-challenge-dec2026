@@ -1,0 +1,27 @@
+{
+  "run_id": "3e7a44b9-d4c6-43a5-8e13-bb818f70b1ca",
+  "stop_reason": "MODEL_FINISHED",
+  "status": "model_finished",
+  "answer": "- `stop_reason`: `MODEL_FINISHED`\n- `budget.tokens`: `223919`",
+  "completed": [
+    {
+      "tool": "filesystem__read_text_file",
+      "call_id": "call_Mp9ppblAwsK1Chgd0EQ1SpvR"
+    }
+  ],
+  "budget": {
+    "steps": 2,
+    "tokens": 10256,
+    "tool_calls": 1,
+    "usage_complete": true,
+    "known_cost_usd": null,
+    "elapsed_seconds": 5.131,
+    "max_steps": 15,
+    "max_tokens": 60000,
+    "max_seconds": 180,
+    "max_tool_calls": 50,
+    "max_cost_usd": null,
+    "max_identical_calls": 2
+  },
+  "trace": "reports/ch09/baseline_runs/3e7a44b9-d4c6-43a5-8e13-bb818f70b1ca/trace.jsonl"
+}

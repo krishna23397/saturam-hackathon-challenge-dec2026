@@ -572,3 +572,30 @@ no answer. MCP gives tools, not memory. Fixed in CH09 (per-customer long-term me
 - Kiro as an MCP client is not verified by us. The off-the-shelf requirement is met by MCP Inspector.
 - Scopes are enforced only over HTTP. Stdio trusts the local user who launched it.
 - The HTTP checks ran on localhost only, with no TLS.
+
+<!-- CH09-PRODUCT-INCREMENT -->
+## CH09 — Context engineering and memory: results and failures (measured, gpt-6.2-sol, 2026-12-05/06)
+
+Baseline is always the CH08 agent on the same model and task. Evidence: `reports/ch09/experiments.json`,
+`reports/ch09/cost_table.md`, traces in `reports/ch09/runs/` and `reports/ch09/baseline_runs/`.
+
+| Experiment | Before (CH08) | After (CH09) |
+|---|---|---|
+| e4 Tool definitions per step (same prompt and message) | 3,421 input tokens (28 tools) | 602 (5 harness + 1 loaded) |
+| e3 Large result: 2 numbers from a 10.9 KB file | 10,256 tokens, correct | 5,559 tokens, correct |
+| e2 "What did Apex ask yesterday?" (new process) | 16,232 tokens, "I don't have access" | 4,358 tokens, correct: 12 × MS-PMP-0001, stock 12, not reserved |
+| e1 60-step task (59 orders, rules given at step 1) | 60 steps, 769,985 tokens, 59/59 statuses, both rules kept | 78 steps, 355,913 tokens (54% fewer), 59/59 statuses, both rules kept |
+| e1 input tokens at step 50 / growth per step (10→50) | 19,031 / 325 | 5,096 / 67 |
+
+### Failures and root causes
+| Failure | Root cause | Fix |
+|---|---|---|
+| e3 attempt 1: CH09 cost MORE (13,502 vs 10,256) | The model paged through 7.3 KB of the stored file in 4,000-char chunks, and `search_tools` loaded 5 filesystem tools (about 1,600 tokens per step) | `read_result(query=...)` returns only matching passages; search loads at most 3 tools |
+| e1 attempt 1: CH08 run stopped at step 32; the CH09 run was throttled on step 1 | HTTP 429: the deployment's tokens-per-minute quota. CH08 used about 250k tokens in 70 s, and the loops made a single attempt | `llm.create_with_retry` (CH01 retry rules, `Retry-After`, never past the time budget) in both loops; 90 s cool-down between runs |
+| e1 attempt 2: CH09 hit the 80-step budget, no answer (370,306 tokens) | Real `get_order` results start with metadata (`currency`, `source`, `data_scope`); the digest kept the first 6 fields, so `status` was dropped and the model re-noted statuses (17 extra steps). The unit-test sample had no metadata, so it passed. | Digest ranks business fields first and skips metadata; the test uses the real shape. Re-run: finished, 59/59 |
+| Still open: 78 steps vs 60 | The model copies results into notes although the ledger keeps them | Next: say in the prompt that the ledger holds results, so notes are for decisions only |
+| Day-1 date | We can't wait a real day | `DESK_TODAY` override for day 1 only; labelled; separate processes, real calls |
+
+### Limitations
+Memory poisoning is not defended (CH14). There's no retention or deletion API. Memory is per machine. Ledger lines are
+generic. Cost in currency is unknown.

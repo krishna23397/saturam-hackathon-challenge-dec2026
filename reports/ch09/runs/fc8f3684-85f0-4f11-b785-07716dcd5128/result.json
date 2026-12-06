@@ -1,0 +1,343 @@
+{
+  "run_id": "fc8f3684-85f0-4f11-b785-07716dcd5128",
+  "session_id": "ch09-e1-1796573941",
+  "stop_reason": "MODEL_FINISHED",
+  "status": "model_finished",
+  "answer": "| Order ID | Status |\n|---|---|\n| 10000 | Delayed |\n| 10001 | Delayed |\n| 10002 | Delayed |\n| 10003 | Delayed |\n| 10004 | Delayed |\n| 10005 | Delivered |\n| 10006 | Delivered |\n| 10007 | Cancelled |\n| 10008 | Shipped |\n| 10009 | Cancelled |\n| 10010 | Shipped |\n| 10011 | Shipped |\n| 10012 | Pending |\n| 10013 | Shipped |\n| 10014 | Delivered |\n| 10015 | Pending |\n| 10016 | Pending |\n| 10017 | Delivered |\n| 10018 | Pending |\n| 10019 | Pending |\n| 10020 | Pending |\n| 10021 | Cancelled |\n| 10022 | Pending |\n| 10023 | Shipped |\n| 10024 | Delivered |\n| 10025 | Delivered |\n| 10026 | Cancelled |\n| 10027 | Shipped |\n| 10028 | Cancelled |\n| 10029 | Pending |\n| 10030 | Delivered |\n| 10031 | Delivered |\n| 10032 | Delivered |\n| 10033 | Shipped |\n| 10034 | Cancelled |\n| 10035 | Delivered |\n| 10036 | Cancelled |\n| 10037 | Pending |\n| 10038 | Delivered |\n| 10039 | Delivered |\n| 10040 | Cancelled |\n| 10041 | Shipped |\n| 10042 | Shipped |\n| 10043 | Pending |\n| 10044 | Cancelled |\n| 10045 | Cancelled |\n| 10046 | Pending |\n| 10047 | Cancelled |\n| 10048 | Pending |\n| 10049 | Shipped |\n| 10050 | Shipped |\n| 10051 | Shipped |\n| 10052 | Shipped |\n| 10053 | Pending |\n| 10054 | Shipped |\n| 10055 | Pending |\n| 10056 | Shipped |\n| 10057 | Delivered |\n| 10058 | Cancelled |\n\nEND-OF-REPORT KESTREL",
+  "completed": [
+    {
+      "tool": "search_tools",
+      "call_id": "call_bqEwST53yIog0oFScLoby8vS"
+    },
+    {
+      "tool": "update_notes",
+      "call_id": "call_NYB8batA5dWYId6GbwmXMBNt"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_ZRX4nDQlg0XdOrRZ9WtV7zn5"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_nGD93rTPsJW1OkBe5xOAVODZ"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_k2IiXuY8ahEsA5nXs2YpahYA"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_V3Q7YSc5JEsC2CLzJGpYNdWp"
+    },
+    {
+      "tool": "update_notes",
+      "call_id": "call_FotKZnhjY0RweS0TnJk1H7jm"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_zuSzzlFbP9lh3SGg4AaCNhWf"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_FauPtV6JvMrd1AXqIGjJdtCn"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_9pcxIrewds0IpohwDXMkpJUD"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_wyDlrTMvnHI3OSPtFHCmQ4qx"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_kkyaKZBCEljy9EXQr9bmczmt"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_BaxcjJgv6hUIL1QhL3szaNQP"
+    },
+    {
+      "tool": "update_notes",
+      "call_id": "call_pQHO0guO3RvmpCb3yqtuI2P4"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_XksQzVPYKwBpSdRjttfx6MbL"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_IsE51zdEMLFcDVPqiI3g97qO"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_RXtbPfxc99Zp57v6YDp6exk9"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_EQAbcT2EJGK4DKY1DSW85WkA"
+    },
+    {
+      "tool": "update_notes",
+      "call_id": "call_A7Yvq62HLLVcNHlgZfkQqpX7"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_ZvvA8qTgWHz3Gp6foEOLQiNM"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_3cduwh1r0OGvv62DHlNkld9K"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_i1CiXSjiXqByuFmnFkg9K1EH"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_zGLdTTr7owahLJ2rIWObuGtn"
+    },
+    {
+      "tool": "update_notes",
+      "call_id": "call_Zxw1auz7TtmOkpsTlh6hTIv4"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_PL0O7HJMSRbi49i9UXmTfYMM"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_18OPt7X1Do9SCo9IR51X1zwd"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_15OdeBuyCKZDeM7fyGikfdQt"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_CqirdJLbTyPoGX73a73vSM95"
+    },
+    {
+      "tool": "update_notes",
+      "call_id": "call_MFt6bp7JnMpxfZYy5SemMa8T"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_0iHEepdmXx2zJMDT3v3SKY7g"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_F6qnIIcjgDBXdbAyfkqPdGvy"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_Kk9us7P5OprMW7G8LY2V3ra4"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_BIx8HgUXcNfsOauqGUz2xqA6"
+    },
+    {
+      "tool": "update_notes",
+      "call_id": "call_NL05GrQq4SK1s7ZjFecDbwTm"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_ySp5r7aEygWRcDNr2RH6hm5y"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_bTNDONQU7pVD4OiyGz5DpI6u"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_Lk4kUZ9lmDYN7VPkoab70weB"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_NqBZE6wkP46GvS2q2KUi0kfR"
+    },
+    {
+      "tool": "update_notes",
+      "call_id": "call_NJwhMpR7JOT03UKzGAj5Jvwz"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_06wcdFHpwXNSabs0fdDPfeyq"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_FsOMDxrJaPbLdEKRUnVYvc32"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_dMcMOEpII9xZAS0FWiHF2UiB"
+    },
+    {
+      "tool": "update_notes",
+      "call_id": "call_jwH1CRCGzxym0h0XXeXaIL3l"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_9Y7GtbuugKOd2bm07MNfWsJJ"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_IiStFTtBmjbyZyh36nB37Asc"
+    },
+    {
+      "tool": "update_notes",
+      "call_id": "call_Iv0IBXby6FmpEmNUFVtR4Hk9"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_Ru7oyyL5EjyQnLxoLMqyh7qh"
+    },
+    {
+      "tool": "update_notes",
+      "call_id": "call_mIBlo56BDJJgY5tfnVq1nQd3"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_MvIy2IGazYLzwEBAPpIMR9KI"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_1C2pOmgE4E4KN6faO8BEaQEc"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_fTcE5bwKIKH2iuUnaYOSLRIG"
+    },
+    {
+      "tool": "update_notes",
+      "call_id": "call_I2Htho7qfNcceZJutpgxBGOO"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_bh3EOqqxCcI8MgOSqgTppA62"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_o4kCb8gmt9VbCX9jJn7R35cE"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_KcgOqlElxtOfh25d8WkyJ0oC"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_iOPWlSlqfCDSqj4mSPEmSaRp"
+    },
+    {
+      "tool": "update_notes",
+      "call_id": "call_sK8EwZYpNYFHdxjTHCJtVKvg"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_8ffrC1gOE7FaPsiGHgmzLX2s"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_P4U6KSjgHeQXzRpajd5YLhW3"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_iyY36l263T3JzYCskx2eGaNy"
+    },
+    {
+      "tool": "update_notes",
+      "call_id": "call_bGRe70YGvLwqA6fFzEr3zkdp"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_eGSCIrcLy1RQWUw7ijHRtkzi"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_X0pkhqblRAWUYL0xK50nHTjp"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_TiRLDtUFGRlMt7Ds2T3hm3iz"
+    },
+    {
+      "tool": "update_notes",
+      "call_id": "call_ZzwzQNMk6Hg2JEZp5MbwqdYI"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_SYJz71lF65Dae4afUpOfRw2P"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_vgVlzO7LRWOmBfDsNGTCxtnq"
+    },
+    {
+      "tool": "update_notes",
+      "call_id": "call_5BMhHWYj2GPjuyliPkBhqKql"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_hmJ1nSc8TAOJV1JcWl2JpIsx"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_0aWlpRHnhxw96Rfp5ifCt97Q"
+    },
+    {
+      "tool": "update_notes",
+      "call_id": "call_0O6UUsHiVyFDpqn9kIoAlVb1"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_ouWoliPgUTHLiX1DizxejYKc"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_Tvbc0WVz9UsS8bB4b60Vnpyu"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_H6pu4OETlhYcDRC1L3bNdKtv"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_WaWBknkWehyWlz2q6fJqG8L0"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_gcniqL4FOamLKZegg7L5LhvV"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_pWY8aYGreBmLeuWk5j5JlctA"
+    }
+  ],
+  "budget": {
+    "steps": 78,
+    "tokens": 355913,
+    "tool_calls": 77,
+    "usage_complete": true,
+    "known_cost_usd": null,
+    "elapsed_seconds": 224.489,
+    "max_steps": 80,
+    "max_tokens": 2000000,
+    "max_seconds": 2400,
+    "max_tool_calls": 150,
+    "max_cost_usd": null,
+    "max_identical_calls": 2
+  },
+  "trace": "reports/ch09/runs/fc8f3684-85f0-4f11-b785-07716dcd5128/trace.jsonl",
+  "context": {
+    "active_tools": [
+      "meridian-ops__get_order",
+      "meridian-ops__find_delayed_orders",
+      "meridian-ops__search_policies"
+    ],
+    "compactions": 74,
+    "ledger_lines": 70,
+    "folded_calls": 4,
+    "stored_results": 0
+  }
+}

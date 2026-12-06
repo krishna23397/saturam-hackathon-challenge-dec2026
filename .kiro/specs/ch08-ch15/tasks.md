@@ -14,12 +14,22 @@
 - [x] 11. Docs: challenges, decisions, learning (+ .docx) for CH08; full regression 198/198; tag `ch08`
 
 ## CH09 Context engineering and memory
-- [ ] 1. Budget meter on top of `memory.estimate_tokens`; per-step breakdown in the trace
-- [ ] 2. Tool-result hygiene: write big payloads to a file, return summary + handle
-- [ ] 3. Compaction that keeps goal, decisions, open items, IDs
-- [ ] 4. Tool search: load definitions on demand
-- [ ] 5. Scratchpad `notes.md` and per-customer long-term memory
-- [ ] 6. 60-step task, flat tokens at step 50, yesterday's fact used today, before/after cost table; docs; tag `ch09`
+Outcome (PO): long tasks cost less and stay on track; Desk remembers a customer across days. Measure: tokens per step,
+instruction kept at step 60, yesterday's fact used, before/after token table. Baseline = CH08 agent, same model, same task.
+- [x] 1. Budget meter (`context_engine.meter`, built on CH02 `estimate_tokens`); per-step breakdown logged in every trace
+- [x] 2. Result hygiene: results > 1,500 chars stored as a file, model gets preview + handle; `read_result(query=...)`
+- [x] 3. Compaction: goal pinned verbatim; last 3 steps verbatim; older steps become ledger lines with IDs (no LLM call)
+- [x] 4. Tool search: harness tools only at start; `search_tools` loads at most 3; unloaded tool = `TOOL_NOT_LOADED`
+- [x] 5. `notes.md` per session + dated per-customer memory (`memory/`, gitignored, atomic writes, size caps)
+- [x] 6. Tests: 25 in `tests/test_ch09_context.py` pass (engine, memory, real-server loop wiring, retry, real result shape)
+- [x] 7. Live: definition tax 3,421 -> 602 input tokens per step (e4)
+- [x] 8. Live: large result, CH08 10,256 vs CH09 5,559 tokens, both correct (attempt 1 cost MORE: 13,502, fixed)
+- [x] 9. Live: yesterday's fact, new process. CH09 correct in 4,358 tokens; CH08 "no access" in 16,232
+- [x] 10. Fix found live: agent loops gave up on one HTTP 429; `llm.create_with_retry` (CH01 rules, Retry-After, time budget)
+- [x] 11. Live: 60-step task. CH08 60 steps, 769,985 tokens; CH09 78 steps, 355,913; both 59/59 and both rules kept
+      (attempt 1: 429; attempt 2: ledger lost statuses, fixed; open: 18 note steps)
+- [x] 12. Before/after cost table `reports/ch09/cost_table.md`; NOTES, SCORECARD, PRODUCT sections
+- [x] 13. Docs: challenges, decisions, learning (+ Word copy in Downloads); full regression 223/223; `dod_gate.py CH09` passes; tag `ch09`
 
 ## CH10 Harness
 - [ ] 1. Permission policy (allow/ask/deny, modes) wrapping `execute_tool`

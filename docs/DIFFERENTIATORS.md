@@ -12,6 +12,27 @@ Our objective is not to maximise the number of AI
 components, but to maximise their demonstrated
 business usefulness within defined risk boundaries.
 
+## Why Desk is different (read this first)
+
+Most teams will use an AI coding assistant (Kiro, Codex) for this hackathon, so working code is the baseline,
+not the difference. Ours is how we decide, prove and govern what gets built. A coding assistant can write a
+memory module. It won't tell you whether the memory saved money, where it made things worse, or who is allowed
+to use it.
+
+| # | Differentiator | What it means for the business | Evidence (measured, gpt-6.2-sol) |
+|---|---|---|---|
+| 1 | Every claim has a baseline | We show before and after on the same model and task, not "it works" | CH09 vs CH08 agent: yesterday's question answered in 4,358 tokens vs "no access" in 16,232 |
+| 2 | We publish where we got worse | Judges and buyers can trust the numbers that are good | Our first result-offloading cost 13,502 tokens vs 10,256 without it; root-caused and fixed to 5,559 |
+| 3 | Cost is engineered per step, not guessed | FinOps is designed in: we know which part of the prompt costs what | Tool definitions 3,421 → 602 tokens per step; batching gave the same answer for 13.8x fewer tokens (16,247 vs 223,919) |
+| 4 | Code decides, the LLM reads | Rules that matter can't be talked around; fewer model calls | A prompt rule ("one call per turn") lost to an API flag, so permissions, compaction, tool search and memory are plain code with no extra LLM calls |
+| 5 | Failures become product fixes | Reliability comes from real incidents, not checklists | A 429 rate limit ended a 32-step task; we reused the CH01 retry rules in the agent loop |
+| 6 | Governance is built into the way we work | Nothing ships half-done; customer data never leaks into git | A spec-driven task list, a definition-of-done gate that blocks commits, a seed-data guard, pinned third-party packages, gitignored customer memory |
+| 7 | Reuse, not rewrite | Lower risk: each challenge extends tested code | CH08–09 reuse the CH06 gateway, CH07 budgets, CH02 estimator and sessions, CH01 retry; 198 regression tests at CH08 |
+| 8 | Persona outcomes, not features | Each feature answers "who benefits and how we know" | "What did Apex ask yesterday?": recalled 12 × MS-PMP-0001 and checked stock (12 available, not reserved) |
+| 9 | Honest scope | No inflated ROI | Cost in currency is "unknown" until prices are verified; ROI is not claimed without a manual-handling baseline |
+
+| 10 | Long tasks stay correct and get cheaper | A 60-step job can be trusted and costs about half | 59/59 correct both ways; 769,985 → 355,913 tokens; step-50 input 19,031 → 5,096. Three attempts published (429; lost statuses; passed) |
+
 ## Executive Evidence Matrix
 
 | Differentiator | Demonstrated Outcome | Business Relevance |

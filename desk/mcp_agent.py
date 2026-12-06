@@ -14,7 +14,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 from desk.agent_budget import AgentBudget
-from desk.llm import build_client
+from desk.llm import build_client, create_with_retry
 from desk.mcp_client import McpHub
 from desk.metrics import calculate_cost, record_metrics
 
@@ -64,7 +64,8 @@ async def run_agent_mcp(question, hub: McpHub, budget=None, client=None, model=N
                            model=model, purpose="agent_step", turn=b.steps, attempts=1, simulated=False,
                            status="failed", usage_complete=False, estimated_input_tokens=estimated_input)
             try:
-                response = client.responses.create(
+                response, metrics["attempts"] = create_with_retry(  # CH09: retry 429s within the time budget
+                    client, b.remaining_seconds,
                     model=model, store=False, input=history, instructions=PROMPT, tools=definitions,
                     tool_choice="auto", parallel_tool_calls=parallel_tool_calls, max_output_tokens=output_cap,
                     timeout=min(30, max(0.001, b.remaining_seconds())))

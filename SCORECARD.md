@@ -507,3 +507,21 @@ The existing regression suite passed 173 tests. The 50-session load, provider ou
 | Cost in currency | Unknown (no verified prices) |
 
 See [CH08](docs/challenges/CH08.md) and NOTES.md CH08.
+
+<!-- CH09-PRODUCT-INCREMENT -->
+## CH09 — Context engineering and memory (measured, gpt-6.2-sol; baseline = CH08 agent)
+
+| Measure | Before (CH08) | After (CH09) |
+|---|---|---|
+| 60-step task: statuses correct / step-1 rules kept | 59/59 / both | 59/59 / both |
+| 60-step task: total tokens | 769,985 | 355,913 (54% fewer) |
+| Input tokens at step 50 / growth per step | 19,031 / 325 | 5,096 / 67 |
+| Steps for the 60-step task | 60 | 78 (18 spent copying results into notes: open) |
+| Tool definitions per step | 3,421 | 602 |
+| Large result (10.9 KB file) | 10,256, correct | 5,559, correct |
+| "What did Apex ask yesterday?" (new process) | 16,232, failed | 4,358, correct |
+| Extra LLM calls added | — | 0 |
+| Cumulative automated tests | 198 | 223/223 |
+| Cost in currency | unknown | unknown (no verified prices) |
+
+See [CH09](docs/challenges/CH09.md) and `reports/ch09/cost_table.md`.
