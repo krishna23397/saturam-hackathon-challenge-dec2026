@@ -525,3 +525,12 @@ See [CH08](docs/challenges/CH08.md) and NOTES.md CH08.
 | Cost in currency | unknown | unknown (no verified prices) |
 
 See [CH09](docs/challenges/CH09.md) and `reports/ch09/cost_table.md`.
+
+### CH09 follow-up (brief gap review, measured)
+| Measure | Result |
+|---|---|
+| Courier preference used the next day (brief Done-when) | CH09 Atlas Freight, correct (4,123 tokens); CH08 Meridian Express, wrong (16,092) |
+| 60-step task, shipped v2 layout | 71 steps, 322,844 tokens, 59/59, both step-1 rules kept |
+| Prompt caching saving | about 0 on this deployment (0-2.7% cached; 0 on identical 5,865-token probes): not claimed |
+| Break-it run | 4/4 brief experiments (clean-up request, code on CSV, kill at step 25, prompt lines) |
+| Never-store rule | cards, IBANs and credentials rejected in code (tested) |

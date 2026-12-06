@@ -24,6 +24,14 @@ def section(text, ch):
     return match.group(0) if match else ""
 
 
+def _has_breakit(notes: str, ch: str) -> bool:
+    """True if any '## CHnn ...' section of NOTES.md contains a '### Break-it' heading."""
+    for match in re.finditer(rf"^## {ch}\b.*?(?=^## |\Z)", notes, re.S | re.M):
+        if re.search(r"^### Break-it", match.group(0), re.M | re.I):
+            return True
+    return False
+
+
 def checks(ch: str):
     ch = ch.upper()
     tasks = section(TASKS.read_text(encoding="utf-8"), ch)
@@ -37,7 +45,9 @@ def checks(ch: str):
         *[(f"docs/{kind}/{ch}.md written", (ROOT / f"docs/{kind}/{ch}.md").is_file()
            and (ROOT / f"docs/{kind}/{ch}.md").stat().st_size > 500, "")
           for kind in ("challenges", "decisions", "learning")],
-        ("Break-it / results recorded in NOTES.md", f"## {ch}" in notes, ""),
+        ("results recorded in NOTES.md", f"## {ch}" in notes, ""),
+        # Brief ground rule 4 + product rule 4. Tightened after CH09 passed the gate without its Break-it runs.
+        ("Break-it section under this challenge in NOTES.md", _has_breakit(notes, ch), "add '### Break-it' with results"),
         ("SCORECARD.md has a section", f"## {ch}" in (ROOT / "SCORECARD.md").read_text(encoding="utf-8"), ""),
         ("PRODUCT.md has a product-owner section", f"## {ch}" in (ROOT / "PRODUCT.md").read_text(encoding="utf-8"), ""),
         ("no forbidden files staged (bursar, .env, memory, outbox, node_modules)",

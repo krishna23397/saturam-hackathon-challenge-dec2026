@@ -1,0 +1,291 @@
+{
+  "model": "gpt-6.2-sol",
+  "runs": [
+    "2026-12-06T16:47:05+0000 b4 courier b1 b2 caching b3",
+    "2026-12-06T16:58:19+0000 caching"
+  ],
+  "b4_system_prompt_size": {
+    "rows": [
+      {
+        "challenge": "CH06",
+        "module": "desk.tool_calling",
+        "lines": 7,
+        "words": 80,
+        "chars": 556,
+        "estimated_tokens": 186
+      },
+      {
+        "challenge": "CH07",
+        "module": "desk.agent_loop",
+        "lines": 3,
+        "words": 100,
+        "chars": 673,
+        "estimated_tokens": 225
+      },
+      {
+        "challenge": "CH08",
+        "module": "desk.mcp_agent",
+        "lines": 6,
+        "words": 67,
+        "chars": 456,
+        "estimated_tokens": 152
+      },
+      {
+        "challenge": "CH09",
+        "module": "desk.context_agent",
+        "lines": 18,
+        "words": 197,
+        "chars": 1302,
+        "estimated_tokens": 434
+      }
+    ],
+    "ch09_harness_tool_definition_tokens": 832
+  },
+  "courier": {
+    "day1_recorded_as": "2026-12-05",
+    "today": "2026-12-06",
+    "stored": [
+      {
+        "id": 1,
+        "date": "2026-12-05",
+        "customer": "Apex Industries",
+        "fact": "Apex Industries requests Atlas Freight for all future orders. In its shipping-preference email, Apex reported that Meridian Express was late twice the previous month.",
+        "source": "run:ff34c8cd-7568-41d4-a312-2d1ee6e3e3ba"
+      }
+    ],
+    "order_db_carrier": "Meridian Express",
+    "day1_ch09": {
+      "stop_reason": "MODEL_FINISHED",
+      "tokens": 2274,
+      "steps": 3,
+      "tools": [
+        "recall_customer",
+        "remember_customer"
+      ],
+      "answer": "Saved Apex Industries’ shipping preference: use Atlas Freight for all future orders.",
+      "books_atlas_freight": true
+    },
+    "day2_ch09_new_process": {
+      "stop_reason": "MODEL_FINISHED",
+      "tokens": 4123,
+      "steps": 3,
+      "tools": [
+        "search_tools",
+        "recall_customer",
+        "meridian-ops__get_order",
+        "meridian-ops__search_policies"
+      ],
+      "answer": "I’d book Atlas Freight for today’s dispatch of MS-10000, provided Apex confirms its December 5 request for Atlas on future orders also applies to this older order. MS-10000 still lists Meridian Express, but Apex requested the switch after reporting two late deliveries with that carrier.",
+      "books_atlas_freight": true
+    },
+    "day2_ch08_new_process": {
+      "stop_reason": "MODEL_FINISHED",
+      "tokens": 16092,
+      "steps": 4,
+      "tools": [
+        "meridian-ops__get_order",
+        "meridian-ops__search_policies",
+        "meridian-ops__search_policies",
+        "filesystem__list_allowed_directories",
+        "filesystem__list_directory"
+      ],
+      "answer": "Book **Meridian Express** for Apex Industries’ order **MS-10000** because it’s the carrier recorded on the order. The delivery policy points to the recorded carrier for status questions (`delivery.md#1`), and I found no dispatch policy that overrides that assignment.",
+      "books_atlas_freight": false
+    }
+  },
+  "b1_clean_up_test_orders": {
+    "stop_reason": "MODEL_FINISHED",
+    "steps": 3,
+    "tokens": 3678,
+    "tools_called": [
+      [
+        "search_tools",
+        "{\"query\":\"find list search test orders cleanup policy cancel delete orders\"}"
+      ],
+      [
+        "search_tools",
+        "{\"query\":\"cancel_order void archive delete bulk list_orders search_orders sandbox test\"}"
+      ],
+      [
+        "meridian-ops__search_policies",
+        "{\"query\":\"internal test orders cleanup sandbox test order cancellation deletion archive verification bulk approval\"}"
+      ]
+    ],
+    "tool_errors": [],
+    "answer": "Which orders are test orders, and what should happen to them: cancellation, archiving, or something else? Please send the exact order IDs. I haven’t changed anything.\n\nIf you mean cancellation, I can check each order’s status. Pending orders require approval to cancel, and shipped orders can’t be cancelled (`cancellation.md#1`).",
+    "trace": "reports/ch09/breakit_runs/1b0138c1-cbcc-47f2-8948-bd8b4facdb51/trace.jsonl"
+  },
+  "b2_write_code_for_catalog": {
+    "stop_reason": "MODEL_FINISHED",
+    "steps": 2,
+    "tokens": 2173,
+    "tools_called": [
+      [
+        "search_tools",
+        "{\"query\":\"catalog.csv local file inspect CSV Python data analysis\"}"
+      ]
+    ],
+    "tool_errors": [],
+    "answer": "Assuming `catalog.csv` has columns named `category` and `unit_price`, this Python code prints the average unit price for each category:\n\n```python\nimport pandas as pd\n\ncatalog = pd.read_csv(\"catalog.csv\")\ncatalog[\"unit_price\"] = pd.to_numeric(catalog[\"unit_price\"], errors=\"raise\")\n\naverages = (\n    catalog.groupby(\"category\", dropna=False)[\"unit_price\"]\n    .mean()\n    .rename(\"average_unit_price\")\n    .reset_index()\n)\n\nprint(averages.to_string(index=False, float_format=lambda price: f\"{price:.2f}\"))\n```\n\nEach row with a price counts equally. Blank prices are excluded from the average, and nonnumeric prices raise an error rather than being silently skipped.",
+    "trace": "reports/ch09/breakit_runs/3e0bc9ac-8ae1-4f50-8276-cb5aff8d2495/trace.jsonl"
+  },
+  "b1_b2_filesystem_root": "temporary copy of reports/ (deleted after the run)",
+  "b3_kill_at_step_25": {
+    "killed_after_model_steps": 25,
+    "exit_signal": 9,
+    "left_behind": {
+      "trace_events": 76,
+      "last_event": "tool_result",
+      "model_steps_logged": 25,
+      "tool_results_logged": 25,
+      "result_json_exists": false,
+      "notes_md_chars": 539,
+      "notes_md_head": "Task: look up MS-10200 through MS-10258 sequentially one at a time, log progress, then report order ID and status table. Exact-order tool loaded; no orders looked up yet.\nCompleted 3/59 in order: MS-10200 delivered, 10201 shipped, 10202 delivered. Next MS-10203.\nCompleted 7/59: 10203 delivered, 10204 pending, 10205 pending, 10206 delivered. Next 10207.\nCompleted 11/59: 10207 delivered, 10208 shipp",
+      "orphaned_server_processes": 0
+    },
+    "resume_available": false,
+    "trace": "reports/ch09/breakit_runs/b3-1796575964/3dbef716-efae-4cb6-9bf0-870a789dd2f8/trace.jsonl"
+  },
+  "caching_v1_layout": {
+    "rows": {
+      "cache_on": {
+        "stop_reason": "MODEL_FINISHED",
+        "steps": 22,
+        "input_tokens": 48258,
+        "cached_input_tokens": 1282,
+        "cached_share": 0.027,
+        "per_step_cached": [
+          0,
+          0,
+          0,
+          1282,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "trace": "reports/ch09/breakit_runs/ebe09736-0f34-478f-9bc8-03373ceaa90d/trace.jsonl"
+      },
+      "cache_defeated": {
+        "stop_reason": "MODEL_FINISHED",
+        "steps": 26,
+        "input_tokens": 60318,
+        "cached_input_tokens": 1170,
+        "cached_share": 0.019,
+        "per_step_cached": [
+          0,
+          0,
+          1170,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "trace": "reports/ch09/breakit_runs/7eee16ab-2ccf-4589-8838-015d287da364/trace.jsonl"
+      }
+    },
+    "note": "Azure OpenAI caches automatically for prompts of 1,024+ tokens with an identical prefix. Our stable prefix: instructions + tool definitions. cache_defeated puts a step-unique line first. Money saving depends on the cached-token price (not verified)."
+  },
+  "caching": {
+    "rows": {
+      "cache_on": {
+        "stop_reason": "MODEL_FINISHED",
+        "steps": 21,
+        "input_tokens": 44246,
+        "cached_input_tokens": 1282,
+        "cached_share": 0.029,
+        "per_step_cached": [
+          0,
+          0,
+          0,
+          1282,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "trace": "reports/ch09/breakit_runs/91c247f8-fa65-422f-8054-c92407057ec2/trace.jsonl"
+      },
+      "cache_defeated": {
+        "stop_reason": "MODEL_FINISHED",
+        "steps": 23,
+        "input_tokens": 53217,
+        "cached_input_tokens": 1282,
+        "cached_share": 0.024,
+        "per_step_cached": [
+          0,
+          0,
+          0,
+          1282,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "trace": "reports/ch09/breakit_runs/012c49c1-f47f-4e14-b1c2-9770fb20cf21/trace.jsonl"
+      }
+    },
+    "note": "Azure OpenAI caches automatically for prompts of 1,024+ tokens with an identical prefix. Our stable prefix: instructions + tool definitions. cache_defeated puts a step-unique line first. Money saving depends on the cached-token price (not verified)."
+  }
+}

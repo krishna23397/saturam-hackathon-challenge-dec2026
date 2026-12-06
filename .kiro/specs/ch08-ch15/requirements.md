@@ -22,9 +22,17 @@ Builds on: `desk/memory.py` (`estimate_tokens`, `select_context`, pinning), `ses
 2. Large tool results SHALL go to a file; the agent gets a summary and a handle.
 3. Old turns SHALL be compacted keeping goal, decisions, open items and IDs (extends CH02's drop-oldest window).
 4. Tool definitions SHALL load on demand via a tool-search step (uses MCP `list_tools` from R8).
-5. A `notes.md` scratchpad and a per-customer long-term memory SHALL survive restarts.
-6. Done when: a 60-step task obeys a step-1 instruction; tokens per step at step 50 are roughly flat; yesterday's fact
-   is used today; a before/after cost table exists.
+5. A `notes.md` scratchpad and a per-customer long-term memory with read, write AND update tools SHALL survive restarts;
+   memory is retrieved when relevant, not dumped into every prompt.
+6. Prompt caching on the stable prefix (system prompt and tools) SHALL be used and its saving measured.
+7. Done when: a 60-step task obeys a step-1 instruction; tokens per step at step 50 are roughly flat; a fact from
+   yesterday's session ("this customer prefers a specific courier") is used today; a before/after cost table exists.
+8. Stretch: the agent decides what to remember; audit it; a rule for what must never be stored.
+9. Break-it (brief, verbatim intent): say "clean up the test orders" and watch which tools it calls without asking;
+   ask it to analyse catalog.csv by writing code (where would it run?); kill the process at step 25 (what is left?);
+   count the lines in the system prompt.
+Source of truth: the official brief PDF ("agentic-ai-15-challenges"), Challenge 9. Lesson: the spec missed items 6, 8
+and 9 the first time because it was written from memory, not copied from the brief.
 
 ## R10 Harness (shortfall: nothing controls what the agent may do)
 Builds on: `desk/tool_gateway.execute_tool` (wrap, do not replace), `agent_loop.py` trace, `sessions.py` atomic writes, `agent_tools.draft_email`.

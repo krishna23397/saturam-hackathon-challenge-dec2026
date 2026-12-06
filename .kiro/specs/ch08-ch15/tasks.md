@@ -31,6 +31,13 @@ instruction kept at step 60, yesterday's fact used, before/after token table. Ba
 - [x] 12. Before/after cost table `reports/ch09/cost_table.md`; NOTES, SCORECARD, PRODUCT sections
 - [x] 13. Docs: challenges, decisions, learning (+ Word copy in Downloads); full regression 223/223; `dod_gate.py CH09` passes; tag `ch09`
 
+Gap review against the official brief (after tag `ch09`): the items below were missing and are added in a follow-up.
+- [x] 14. Memory `update_customer` tool (brief: read, write AND update) + never-store rule in code (cards, IBAN, credentials)
+- [x] 15. Prompt caching: cache-friendly layout + cached tokens per step; saving measured about 0 on this deployment (0-2.7%; identical 1,119/5,865-token probes cached 0). Not claimed
+- [x] 16. Courier preference used next day: CH09 Atlas Freight (4,123 tokens) vs CH08 Meridian Express (16,092)
+- [x] 17. Break-it 4/4 run for real (reports/ch09/break_it.json); 60-step re-run on v2 layout: 71 steps, 322,844, 59/59
+- [x] 18. NOTES `### Break-it`, docs updated; DoD gate now checks for it; regression 228/228; commit; tag `ch09-breakit`
+
 ## CH10 Harness
 - [ ] 1. Permission policy (allow/ask/deny, modes) wrapping `execute_tool`
 - [ ] 2. Hooks: audit log, verify-before-finish

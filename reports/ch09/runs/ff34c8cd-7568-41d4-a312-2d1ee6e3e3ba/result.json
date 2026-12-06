@@ -1,0 +1,39 @@
+{
+  "run_id": "ff34c8cd-7568-41d4-a312-2d1ee6e3e3ba",
+  "session_id": "courier-day1",
+  "stop_reason": "MODEL_FINISHED",
+  "status": "model_finished",
+  "answer": "Saved Apex Industries’ shipping preference: use Atlas Freight for all future orders.",
+  "completed": [
+    {
+      "tool": "recall_customer",
+      "call_id": "call_J5JXwiuvdZ7HIEyC0kyWnWth"
+    },
+    {
+      "tool": "remember_customer",
+      "call_id": "call_0m8ERFraIQU5EkT4jGa0dK4L"
+    }
+  ],
+  "budget": {
+    "steps": 3,
+    "tokens": 2274,
+    "tool_calls": 2,
+    "usage_complete": true,
+    "known_cost_usd": null,
+    "elapsed_seconds": 8.489,
+    "max_steps": 15,
+    "max_tokens": 60000,
+    "max_seconds": 180,
+    "max_tool_calls": 50,
+    "max_cost_usd": null,
+    "max_identical_calls": 2
+  },
+  "trace": "reports/ch09/runs/ff34c8cd-7568-41d4-a312-2d1ee6e3e3ba/trace.jsonl",
+  "context": {
+    "active_tools": [],
+    "compactions": 0,
+    "ledger_lines": 0,
+    "folded_calls": 0,
+    "stored_results": 0
+  }
+}

@@ -101,11 +101,40 @@ class CustomerMemory:
         rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
         return rows[-limit:]
 
+    def _write(self, customer, rows):
+        _atomic_write(self._path(customer), "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
+
     def remember(self, customer, fact, source="agent") -> dict:
-        fact = _clean(fact, MAX_FACT_CHARS)
-        row = {"date": today(), "customer": str(customer)[:120], "fact": fact, "source": str(source)[:80]}
-        path = self._path(customer)
-        rows = self.recall(customer, limit=MAX_FACTS_PER_CUSTOMER - 1) if path.exists() else []
-        rows.append(row)
-        _atomic_write(path, "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
+        fact = _never_store(_clean(fact, MAX_FACT_CHARS))
+        rows = self.recall(customer, limit=MAX_FACTS_PER_CUSTOMER - 1)
+        next_id = max([r.get("id", 0) for r in self.recall(customer, limit=10_000)] + [0]) + 1
+        row = {"id": next_id, "date": today(), "customer": str(customer)[:120], "fact": fact,
+               "source": str(source)[:80]}
+        self._write(customer, rows + [row])
         return row
+
+    def update(self, customer, fact_id, fact, source="agent") -> dict:
+        """Replace one fact (for example a changed courier preference). The old text is kept in `previous`."""
+        fact = _never_store(_clean(fact, MAX_FACT_CHARS))
+        rows = self.recall(customer, limit=10_000)
+        for row in rows:
+            if row.get("id") == fact_id:
+                row.update(previous=row["fact"], fact=fact, date=today(), source=str(source)[:80])
+                self._write(customer, rows)
+                return row
+        raise ValueError("UNKNOWN_FACT: use an id returned by recall_customer")
+
+
+# Brief stretch: "add a rule for what must never be stored". Enforced in code, not only in the prompt.
+NEVER_STORE = [
+    (re.compile(r"\b(?:\d[ -]?){13,19}\b"), "a payment card or account number"),
+    (re.compile(r"\b[A-Z]{2}\d{2}[A-Z0-9]{11,30}\b"), "an IBAN"),
+    (re.compile(r"(?i)\b(password|passcode|otp|one[- ]time code|cvv|pin)\b"), "a credential"),
+]
+
+
+def _never_store(fact: str) -> str:
+    for pattern, what in NEVER_STORE:
+        if pattern.search(fact):
+            raise ValueError(f"NOT_STORED: facts must never contain {what}")
+    return fact

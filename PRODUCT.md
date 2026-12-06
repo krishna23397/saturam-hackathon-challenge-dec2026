@@ -277,3 +277,12 @@ failed answer in 16,232 tokens to a correct one in 4,358. Tool definitions went 
 A large-result task went from 10,256 to 5,559 tokens. No extra LLM calls were added; the context logic is code.
 Not claimed: ROI (no manual-handling baseline) or cost in currency (no verified prices). Risk carried to CH14:
 memory poisoning. See [CH09](docs/challenges/CH09.md).
+
+### CH09 follow-up: gap review against the official brief
+After the first `ch09` tag we re-read the brief and closed its gaps with real runs. The brief's own continuity test
+("this customer prefers a specific courier") passes: the next day, CH09 booked Atlas Freight from memory (4,123 tokens),
+while CH08 booked the carrier on the order, which is wrong for the customer (16,092). The memory can be updated and
+refuses card numbers, IBANs and credentials in code. The 60-step task on the shipped layout: 322,844 tokens vs 769,985,
+59/59 correct. Prompt caching: built and measured, but the saving on this deployment is about 0, so it isn't claimed
+and isn't in any forecast. Break-it showed that Desk would act without asking (it went looking for delete tools), has
+nowhere safe to run code, loses a run on a crash, and has a prompt that tripled in size. That is the case for CH10.

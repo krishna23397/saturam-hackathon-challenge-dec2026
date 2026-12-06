@@ -31,6 +31,8 @@ to use it.
 | 8 | Persona outcomes, not features | Each feature answers "who benefits and how we know" | "What did Apex ask yesterday?": recalled 12 × MS-PMP-0001 and checked stock (12 available, not reserved) |
 | 9 | Honest scope | No inflated ROI | Cost in currency is "unknown" until prices are verified; ROI is not claimed without a manual-handling baseline |
 
+| 11 | We audit ourselves against the brief | Nothing is quietly skipped | After tagging CH09 we found 4 missing brief items (caching, memory update, courier test, Break-it), ran them, and made the commit gate require a Break-it section |
+| 12 | We don't claim savings we can't see | Cost forecasts can be trusted | Prompt caching was built and measured at about 0 on our deployment, so it's left out of every forecast |
 | 10 | Long tasks stay correct and get cheaper | A 60-step job can be trusted and costs about half | 59/59 correct both ways; 769,985 → 355,913 tokens; step-50 input 19,031 → 5,096. Three attempts published (429; lost statuses; passed) |
 
 ## Executive Evidence Matrix

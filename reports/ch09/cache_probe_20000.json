@@ -1,0 +1,62 @@
+{
+  "model": "gpt-6.2-sol",
+  "prefix_chars": 20000,
+  "rows": [
+    {
+      "variant": "no_cache_key",
+      "attempt": 1,
+      "input_tokens": 5865,
+      "cached_tokens": 0,
+      "latency_seconds": 3.206
+    },
+    {
+      "variant": "no_cache_key",
+      "attempt": 2,
+      "input_tokens": 5865,
+      "cached_tokens": 0,
+      "latency_seconds": 2.261
+    },
+    {
+      "variant": "no_cache_key",
+      "attempt": 3,
+      "input_tokens": 5865,
+      "cached_tokens": 0,
+      "latency_seconds": 1.399
+    },
+    {
+      "variant": "no_cache_key",
+      "attempt": 4,
+      "input_tokens": 5865,
+      "cached_tokens": 0,
+      "latency_seconds": 1.923
+    },
+    {
+      "variant": "with_prompt_cache_key",
+      "attempt": 1,
+      "input_tokens": 5865,
+      "cached_tokens": 0,
+      "latency_seconds": 1.476
+    },
+    {
+      "variant": "with_prompt_cache_key",
+      "attempt": 2,
+      "input_tokens": 5865,
+      "cached_tokens": 0,
+      "latency_seconds": 2.818
+    },
+    {
+      "variant": "with_prompt_cache_key",
+      "attempt": 3,
+      "input_tokens": 5865,
+      "cached_tokens": 0,
+      "latency_seconds": 1.497
+    },
+    {
+      "variant": "with_prompt_cache_key",
+      "attempt": 4,
+      "input_tokens": 5865,
+      "cached_tokens": 0,
+      "latency_seconds": 2.142
+    }
+  ]
+}

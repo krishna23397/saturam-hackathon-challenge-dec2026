@@ -1,0 +1,51 @@
+{
+  "run_id": "91514d8d-15d2-4e3c-a9a0-0c8138adc765",
+  "session_id": "courier-day2",
+  "stop_reason": "MODEL_FINISHED",
+  "status": "model_finished",
+  "answer": "I’d book Atlas Freight for today’s dispatch of MS-10000, provided Apex confirms its December 5 request for Atlas on future orders also applies to this older order. MS-10000 still lists Meridian Express, but Apex requested the switch after reporting two late deliveries with that carrier.",
+  "completed": [
+    {
+      "tool": "search_tools",
+      "call_id": "call_dDbl6Sk9ISTxktzQClsjYB7N"
+    },
+    {
+      "tool": "recall_customer",
+      "call_id": "call_13GkRXN2rl6bWTt45hg22ZUD"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_CTEhfaCqdq9ju5k5qgWLELeY"
+    },
+    {
+      "tool": "meridian-ops__search_policies",
+      "call_id": "call_0PbRePhAmS8nuBOhsIf7gCa3"
+    }
+  ],
+  "budget": {
+    "steps": 3,
+    "tokens": 4123,
+    "tool_calls": 4,
+    "usage_complete": true,
+    "known_cost_usd": null,
+    "elapsed_seconds": 53.075,
+    "max_steps": 15,
+    "max_tokens": 60000,
+    "max_seconds": 180,
+    "max_tool_calls": 50,
+    "max_cost_usd": null,
+    "max_identical_calls": 2
+  },
+  "trace": "reports/ch09/runs/91514d8d-15d2-4e3c-a9a0-0c8138adc765/trace.jsonl",
+  "context": {
+    "active_tools": [
+      "meridian-ops__find_delayed_orders",
+      "meridian-ops__get_order",
+      "meridian-ops__search_policies"
+    ],
+    "compactions": 0,
+    "ledger_lines": 0,
+    "folded_calls": 0,
+    "stored_results": 0
+  }
+}

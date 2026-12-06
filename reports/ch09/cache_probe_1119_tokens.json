@@ -1,0 +1,61 @@
+{
+  "model": "gpt-6.2-sol",
+  "rows": [
+    {
+      "variant": "no_cache_key",
+      "attempt": 1,
+      "input_tokens": 1119,
+      "cached_tokens": 0,
+      "latency_seconds": 2.808
+    },
+    {
+      "variant": "no_cache_key",
+      "attempt": 2,
+      "input_tokens": 1119,
+      "cached_tokens": 0,
+      "latency_seconds": 1.695
+    },
+    {
+      "variant": "no_cache_key",
+      "attempt": 3,
+      "input_tokens": 1119,
+      "cached_tokens": 0,
+      "latency_seconds": 1.105
+    },
+    {
+      "variant": "no_cache_key",
+      "attempt": 4,
+      "input_tokens": 1119,
+      "cached_tokens": 0,
+      "latency_seconds": 1.817
+    },
+    {
+      "variant": "with_prompt_cache_key",
+      "attempt": 1,
+      "input_tokens": 1119,
+      "cached_tokens": 0,
+      "latency_seconds": 18.061
+    },
+    {
+      "variant": "with_prompt_cache_key",
+      "attempt": 2,
+      "input_tokens": 1119,
+      "cached_tokens": 0,
+      "latency_seconds": 1.262
+    },
+    {
+      "variant": "with_prompt_cache_key",
+      "attempt": 3,
+      "input_tokens": 1119,
+      "cached_tokens": 0,
+      "latency_seconds": 1.19
+    },
+    {
+      "variant": "with_prompt_cache_key",
+      "attempt": 4,
+      "input_tokens": 1119,
+      "cached_tokens": 0,
+      "latency_seconds": 1.236
+    }
+  ]
+}

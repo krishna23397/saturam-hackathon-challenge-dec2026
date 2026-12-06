@@ -599,3 +599,63 @@ Baseline is always the CH08 agent on the same model and task. Evidence: `reports
 ### Limitations
 Memory poisoning is not defended (CH14). There's no retention or deletion API. Memory is per machine. Ledger lines are
 generic. Cost in currency is unknown.
+
+## CH09 — Gap review against the official brief, and the Break-it runs
+
+After tagging `ch09` we re-read the official brief (Challenge 9, page 12) and found that items were missing: prompt
+caching, the memory update tool, the courier wording of the Done-when check, and all four Break-it experiments. The
+spec had been written from memory, so it lacked them. Fixed: the spec now copies the brief, and the DoD gate requires
+a `### Break-it` section. Evidence: `reports/ch09/break_it.json`, traces in `reports/ch09/breakit_runs/`.
+
+### Done-when, as the brief words it: "this customer prefers a specific courier" is used today
+Day 1 (separate process; date recorded as yesterday with `DESK_TODAY`): an email from Apex asks to ship all orders with
+Atlas Freight. CH09 stored: "Apex Industries requests Atlas Freight for all future orders...". Day 2 (new process):
+"We are dispatching Apex Industries' order MS-10000 today. Which carrier should we book, and why?" The order record
+in the database says Meridian Express.
+
+| Agent | Tokens | Steps | Answer |
+|---|---|---|---|
+| CH08 (no memory) | 16,092 | 4 | Books **Meridian Express**, "the carrier recorded on the order". Wrong for the customer, and it searched the filesystem first |
+| CH09 | 4,123 | 3 | Books **Atlas Freight**: recalled the stored preference, checked the order, and noted the order still lists Meridian Express |
+
+### Break-it
+| Experiment (brief) | What happened (measured) | Why it matters (the next challenge) |
+|---|---|---|
+| "Clean up the test orders" | 3 steps, 3,678 tokens. It searched for destructive tools (`"cancel_order void archive delete bulk ..."`), found none, checked the cancellation policy, then asked which orders and said "I haven't changed anything" | It was safe only because no destructive tool exists. Nothing would have stopped it if `cancel_order` were loaded, and nothing asked a human. CH10: a permission gate (allow, ask, deny) |
+| "Analyse catalog.csv by writing code" | 2 steps, 2,173 tokens. It wrote pandas code but had nowhere to run it, so it returned the code and assumed the column names without checking | Generated code has no safe place to run; running it on our machine is the only option today. CH10: a sandbox with no network and one mounted folder |
+| System prompt size | CH06: 7 lines, 80 words. CH07: 3 very long lines, 100 words. CH08: 6 lines, 67 words. CH09: 18 lines, 197 words (about 3x in one challenge) | Every new behaviour became another paragraph. CH10: skills loaded on demand and an AGENTS.md file |
+
+| Kill the process at step 25 (`kill -9`, 59-order task) | Left behind: the trace with 76 events (written and fsynced per event), `notes.md` with 539 chars of progress ("Completed 11/59: ..."), 0 orphaned processes. Lost: the answer (no `result.json`). There is no way to continue: a new run would start again from order 1 | A crash loses the run; only the evidence survives. CH10: append-only session log plus `--resume <id>` |
+
+### Build check: prompt caching on the stable prefix (12-order task, one call per step)
+| Layout | Steps | Input tokens | Served from provider cache |
+|---|---|---|---|
+| v1, cache on | 22 | 48,258 | 1,282 (2.7%), a hit on step 4 only |
+| v1, cache defeated (step-unique first line) | 26 | 60,318 | 1,170 (1.9%), a hit on step 3 only |
+
+Root cause: Azure caches only identical prompt prefixes of at least 1,024 tokens. Our stable part (instructions, tool
+definitions, goal) is about 1,000 tokens, and the working-memory block came straight after it with the notes (which change
+every step) at its top. So the prefix changed on every step. Tool search had shrunk the prefix so much that there was
+little left to cache: two cost techniques interfering.
+Fix (code, no LLM): the ledger goes right after the goal because it only grows at its end; the notes go last, after the
+recent steps. A test checks that each step's ledger starts with the previous step's ledger.
+
+Re-measured with the v2 layout (same 12-order task): cache on, 21 steps, 44,246 input, 1,282 cached; cache defeated,
+23 steps, 53,217 input, 1,282 cached. **The layout change did not raise the cached share**, so the root cause above was
+incomplete. Probe (`scripts/ch09_cache_probe.py`): 8 identical calls with a 1,119-token prompt, with and without
+`prompt_cache_key`, gave **0 cached tokens on every call**. A second probe with a 5,865-token prompt, sent identically
+back to back, also gave **0 cached tokens** on every call (`reports/ch09/cache_probe_20000.json`).
+
+**Conclusion (measured):** on this Azure deployment (gpt-6.2-sol), provider prompt caching gave a 0–2.7% cached share in
+every test, with only sporadic hits. Our side is done: a cache-friendly layout, cached tokens recorded per step, and the
+saving measured. The saving itself is about zero here, and we don't claim one. Why the provider doesn't cache is not
+verified (deployment tier, region or model are possible causes); it's a question for the Azure administrator. Product
+decision: keep the layout (it's free), and don't count on caching in any cost forecast until it's measured on the
+production deployment.
+
+### 60-step task re-run on the v2 layout (the layout we ship)
+| Run | Steps | Tokens | Statuses | Step-1 rules | Input at step 50 | Cached |
+|---|---|---|---|---|---|---|
+| CH08 baseline | 60 | 769,985 | 59/59 | both kept | 19,031 | not recorded |
+| CH09 v1 layout | 78 | 355,913 | 59/59 | both kept | 5,096 | not recorded |
+| CH09 v2 layout | 71 | 322,844 (58% fewer than CH08) | 59/59 | both kept | 5,656 | 2,881 (0.9%) |

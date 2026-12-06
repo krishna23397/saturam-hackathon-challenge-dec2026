@@ -16,6 +16,12 @@ CH01 to CH07 are built and tagged (`ch01` to `ch07`). We are now building CH08 t
 4. Each challenge ends with its Break-it experiments run for real and written in NOTES.md.
 5. Keep the order: a challenge exists because the previous one fell short.
 
+## The brief is the contract
+Source: `C:\Users\DELL-G15-5520-Ci7\Downloads\agentic-ai-15-challenges (1).pdf` (one page per challenge).
+Before starting a challenge, copy its Build, Done when, Stretch and Break it lists into
+`.kiro/specs/ch08-ch15/requirements.md` word for word. Don't paraphrase. CH09 lost prompt caching, the memory
+update tool, the courier test and all four Break-its because the spec was written from memory.
+
 ## Definition of done for a challenge
 Build list met, "Done when" checks demonstrated, tests passing, Break-it results recorded, limitations
 listed, a learning page in `docs/learning/` and a decision page in `docs/decisions/`, git tag `chNN`.

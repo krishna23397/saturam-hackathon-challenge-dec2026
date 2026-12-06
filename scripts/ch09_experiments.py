@@ -47,7 +47,8 @@ def save_report(report):
 def per_step(trace_path):
     rows = [json.loads(line) for line in Path(trace_path).read_text(encoding="utf-8").splitlines()]
     return [dict(step=r["step"], input_tokens=r["metrics"].get("input_tokens"),
-                 output_tokens=r["metrics"].get("output_tokens"), meter=r.get("meter"))
+                 output_tokens=r["metrics"].get("output_tokens"),
+                 cached_input_tokens=r["metrics"].get("cached_input_tokens"), meter=r.get("meter"))
             for r in rows if r.get("event") == "model"]
 
 
@@ -66,6 +67,7 @@ def summarise(result, extra=None):
                                        sum(s["output_tokens"] or 0 for s in steps)),
                per_step=[{k: s[k] for k in ("step", "input_tokens", "output_tokens")} for s in steps],
                meter_at_step_50=steps[49]["meter"] if len(steps) >= 50 else None,
+               cached_input_tokens=sum(s.get("cached_input_tokens") or 0 for s in steps),
                answer=(result["answer"] or "")[:6000])
     out.update(result.get("context") and {"context": result["context"]} or {})
     out.update(extra or {})

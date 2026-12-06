@@ -63,15 +63,20 @@ HARNESS = [
         {"mode": {"type": "string", "enum": ["append", "replace"]}, "text": {"type": "string"}}, ["mode", "text"]),
     _fn("remember_customer", "Save one dated fact about a customer to long-term memory (kept across days).",
         {"customer": {"type": "string"}, "fact": {"type": "string", "maxLength": 500}}, ["customer", "fact"]),
-    _fn("recall_customer", "Read the dated facts saved about a customer on earlier days.",
+    _fn("recall_customer", "Read the dated facts saved about a customer on earlier days (each has an id).",
         {"customer": {"type": "string"}}, ["customer"]),
+    _fn("update_customer", "Replace one saved customer fact that has changed, by its id from recall_customer.",
+        {"customer": {"type": "string"}, "fact_id": {"type": "integer"}, "fact": {"type": "string", "maxLength": 500}},
+        ["customer", "fact_id", "fact"]),
 ]
 HARNESS_NAMES = {d["name"] for d in HARNESS}
 
 
 async def run_agent_ctx(question, hub: McpHub, session_id="default", budget=None, client=None, model=None,
                         trace_root=Path("reports/ch09/runs"), parallel_tool_calls=True, memory_dir=None,
-                        keep_steps=3, result_threshold=1500, ledger_token_cap=4000):
+                        keep_steps=3, result_threshold=1500, ledger_token_cap=4000, cache_breaker=None):
+    """cache_breaker: experiment-only. A step-unique line is put BEFORE the instructions so the prompt prefix is
+    never identical between steps, which defeats provider prompt caching. Used only to measure the caching saving."""
     load_dotenv()
     b = budget or AgentBudget()
     run_id = str(uuid.uuid4())
@@ -109,7 +114,10 @@ async def run_agent_ctx(question, hub: McpHub, session_id="default", budget=None
             return False, json.dumps({"saved": True, "notes_chars": len(notes.read())})
         if name == "remember_customer":
             row = customers.remember(args.get("customer"), args.get("fact"), source=f"run:{run_id}")
-            return False, json.dumps({"saved": True, "date": row["date"]})
+            return False, json.dumps({"saved": True, "id": row["id"], "date": row["date"]})
+        if name == "update_customer":
+            row = customers.update(args.get("customer"), args.get("fact_id"), args.get("fact"), source=f"run:{run_id}")
+            return False, json.dumps({"updated": True, "id": row["id"], "date": row["date"]})
         rows = customers.recall(args.get("customer"))
         return False, json.dumps({"customer": args.get("customer"), "facts": rows} if rows
                                  else {"customer": args.get("customer"), "facts": [],
@@ -127,9 +135,12 @@ async def run_agent_ctx(question, hub: McpHub, session_id="default", budget=None
              "session_id": session_id, "notes_chars_at_start": len(notes.read())})
         while True:
             definitions = HARNESS + catalog.active_definitions()
-            working = memory.render(notes.read())
+            # Order matters for prompt caching: stable things first (goal, append-only ledger), changing things last.
+            ledger, notes_text = memory.render_ledger(), memory.render_notes(notes.read())
+            working = "\n\n".join(p for p in (ledger, notes_text) if p)  # for the meter
             recent = memory.recent_items()
-            inputs = [goal] + ([{"role": "user", "content": working}] if working else []) + recent
+            inputs = ([goal] + ([{"role": "user", "content": ledger}] if ledger else []) + recent
+                      + ([{"role": "user", "content": notes_text}] if notes_text else []))
             estimated_input = len(json.dumps([PROMPT, inputs, definitions], ensure_ascii=False).encode()) + 512
             output_cap = 4096
             reason = b.before_model(estimated_input + output_cap, calculate_cost("azure", estimated_input, output_cap))
@@ -143,7 +154,8 @@ async def run_agent_ctx(question, hub: McpHub, session_id="default", budget=None
             try:
                 response, metrics["attempts"] = create_with_retry(  # retry 429s within the time budget
                     client, b.remaining_seconds,
-                    model=model, store=False, input=inputs, instructions=PROMPT, tools=definitions,
+                    model=model, store=False, input=inputs, tools=definitions,
+                    instructions=(f"[cache-breaker {cache_breaker}-{b.steps}]\n" if cache_breaker else "") + PROMPT,
                     tool_choice="auto", parallel_tool_calls=parallel_tool_calls, max_output_tokens=output_cap,
                     timeout=min(30, max(0.001, b.remaining_seconds())))
                 i = getattr(response.usage, "input_tokens", None)
@@ -151,8 +163,11 @@ async def run_agent_ctx(question, hub: McpHub, session_id="default", budget=None
                 total = i + o if type(i) is int and type(o) is int else None
                 cost = calculate_cost("azure", i, o)
                 b.record_usage(total, cost)
+                details = getattr(response.usage, "input_tokens_details", None)
                 metrics.update(input_tokens=i, output_tokens=o, total_tokens=total, estimated_cost_usd=cost,
                                usage_complete=total is not None,
+                               # prompt caching: input tokens the provider served from its cache (stable prefix)
+                               cached_input_tokens=getattr(details, "cached_tokens", None),
                                status="success" if response.status == "completed" else "incomplete",
                                stop_reason=response.status)
             except Exception as error:

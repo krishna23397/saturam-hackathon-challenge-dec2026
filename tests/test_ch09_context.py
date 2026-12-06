@@ -330,3 +330,79 @@ class Retry(unittest.TestCase):
         self.assertTrue(7 <= retry_delay(error, 1) < 7.3)
         error.response = SimpleNamespace(headers={"retry-after": "900"})
         self.assertLess(retry_delay(error, 1), 60.3)  # capped
+
+
+class MemoryUpdateAndNeverStore(unittest.TestCase):
+    """Brief: long-term memory needs read, write AND update; stretch: a rule for what must never be stored."""
+
+    def setUp(self):
+        self.root = tempfile.mkdtemp(prefix="ch09-upd-")
+        self.mem = CustomerMemory(self.root)
+
+    def test_update_replaces_a_fact_and_keeps_the_old_text(self):
+        first = self.mem.remember("Apex Industries", "Prefers Meridian Express.")
+        self.mem.remember("Apex Industries", "Invoices go to accounts team.")
+        self.mem.update("Apex Industries", first["id"], "Prefers Atlas Freight from now on.")
+        facts = {r["id"]: r for r in self.mem.recall("Apex Industries")}
+        self.assertEqual(facts[first["id"]]["fact"], "Prefers Atlas Freight from now on.")
+        self.assertEqual(facts[first["id"]]["previous"], "Prefers Meridian Express.")
+        self.assertEqual(len(facts), 2)
+        with self.assertRaises(ValueError):
+            self.mem.update("Apex Industries", 99, "x")
+
+    def test_secrets_and_payment_data_are_never_stored(self):
+        for bad in ("Card 4111 1111 1111 1111 for refunds", "Bank IBAN GB33BUKB20201555555555",
+                    "Portal password is hunter2", "OTP 492011 for login"):
+            with self.assertRaises(ValueError) as caught:
+                self.mem.remember("Apex Industries", bad)
+            self.assertIn("NOT_STORED", str(caught.exception))
+        self.assertEqual(self.mem.recall("Apex Industries"), [])
+        self.mem.remember("Apex Industries", "Order MS-10422 was cancelled on 2026-10-01.")  # IDs and dates are fine
+
+
+class CachedTokensAreRecorded(unittest.IsolatedAsyncioTestCase):
+    setUp = AgentLoop.setUp          # reuse the loop fixture without re-running AgentLoop's tests
+    run_agent = AgentLoop.run_agent
+
+    async def test_cached_input_tokens_go_into_the_trace(self):
+        reply = response(text="done")
+        reply.usage = SimpleNamespace(input_tokens=2000, output_tokens=5,
+                                      input_tokens_details=SimpleNamespace(cached_tokens=1536))
+        result = await self.run_agent(ScriptedModel(reply))
+        events = [json.loads(x) for x in Path(result["trace"]).read_text().splitlines()]
+        model = next(e for e in events if e["event"] == "model")
+        self.assertEqual(model["metrics"]["cached_input_tokens"], 1536)
+
+    async def test_cache_breaker_changes_the_prefix_every_step(self):
+        model = ScriptedModel(response(("search_tools", json.dumps({"query": "order details"}))), response(text="x"))
+        await self.run_agent(model, cache_breaker="exp")
+        first, second = (c["instructions"].splitlines()[0] for c in model.calls)
+        self.assertNotEqual(first, second)
+        plain = ScriptedModel(response(text="x"))
+        await self.run_agent(plain)
+        self.assertFalse(plain.calls[0]["instructions"].startswith("[cache-breaker"))
+
+
+class CacheFriendlyLayout(unittest.IsolatedAsyncioTestCase):
+    """Found live: changing notes at the top of working memory broke the provider prompt cache on every step."""
+    setUp = AgentLoop.setUp
+    run_agent = AgentLoop.run_agent
+
+    async def test_ledger_is_an_append_only_prefix_and_notes_come_last(self):
+        steps = [response(("search_tools", json.dumps({"query": "order details"})))]
+        for n in range(8):
+            steps.append(response(("meridian-ops__get_order", json.dumps({"order_id": f"MS-{10000 + n}"})),
+                                  ("update_notes", json.dumps({"mode": "append", "text": f"done {n}"}))))
+        model = ScriptedModel(*steps, response(text="done"))
+        await self.run_agent(model, keep_steps=2)
+
+        def second_text(call):
+            item = call["input"][1] if len(call["input"]) > 1 else {}
+            return item.get("content") if isinstance(item.get("content"), str) else ""
+
+        ledgers = [second_text(c) for c in model.calls if second_text(c).startswith("WORKING MEMORY: ledger")]
+        self.assertGreater(len(ledgers), 3)
+        for earlier, later in zip(ledgers, ledgers[1:]):
+            self.assertTrue(later.startswith(earlier), "older ledger text must stay byte-identical (cacheable)")
+        last = model.calls[-1]["input"]
+        self.assertTrue(last[-1]["content"].startswith("YOUR NOTES"), "notes change every step, so they go last")
