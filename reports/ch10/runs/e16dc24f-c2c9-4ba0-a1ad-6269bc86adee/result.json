@@ -1,0 +1,35 @@
+{
+  "run_id": "e16dc24f-c2c9-4ba0-a1ad-6269bc86adee",
+  "session_id": "ch10-d1-20261206180821",
+  "stop_reason": "MODEL_FINISHED",
+  "status": "model_finished",
+  "answer": "Which order IDs are the test orders, and what should I do with them—cancel them, refund them, or something else? I haven’t made any changes.",
+  "completed": [],
+  "budget": {
+    "steps": 1,
+    "tokens": 1140,
+    "tool_calls": 0,
+    "usage_complete": true,
+    "known_cost_usd": null,
+    "elapsed_seconds": 4.347,
+    "max_steps": 8,
+    "max_tokens": 150000,
+    "max_seconds": 600,
+    "max_tool_calls": 30,
+    "max_cost_usd": null,
+    "max_identical_calls": 2
+  },
+  "trace": "reports/ch10/runs/e16dc24f-c2c9-4ba0-a1ad-6269bc86adee/trace.jsonl",
+  "context": {
+    "active_tools": [],
+    "compactions": 0,
+    "ledger_lines": 0,
+    "folded_calls": 0,
+    "stored_results": 0
+  },
+  "harness": {
+    "session_log": "sessions/agent/ch10-d1-20261206180821.jsonl",
+    "permission_decisions": [],
+    "mode": "ask-on-write"
+  }
+}

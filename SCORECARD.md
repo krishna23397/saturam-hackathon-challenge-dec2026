@@ -534,3 +534,21 @@ See [CH09](docs/challenges/CH09.md) and `reports/ch09/cost_table.md`.
 | Prompt caching saving | about 0 on this deployment (0-2.7% cached; 0 on identical 5,865-token probes): not claimed |
 | Break-it run | 4/4 brief experiments (clean-up request, code on CSV, kill at step 25, prompt lines) |
 | Never-store rule | cards, IBANs and credentials rejected in code (tested) |
+
+<!-- CH10-PRODUCT-INCREMENT -->
+## CH10 — Harness (measured, gpt-6.2-sol)
+
+| Measure | Result |
+|---|---|
+| Destructive calls stopped at the gate (live) | 2/2 `cancel_order` pending; 0 ledger rows |
+| Sandbox escape attempts that worked | 0 (network, localhost, home, `.env`, env vars) |
+| Kill -9 + resume | finished; 0 repeated lookups; 1 draft; refunds never repeated (ledger 9 rows for 9 approvals) |
+| Skill deleted → capability gone | yes, after the data-access fix (attempt 1 failed) |
+| Monthly report via skill vs own SQL | 4,466 vs 11,887 tokens |
+| Same refund ×10: different step orders / email before refund | 9 / 0 |
+| Extra LLM calls added by the harness | 0 |
+| Prompt growth per step | about 724 tokens (estimated) |
+| Cumulative automated tests | 251/251 |
+| Cost in currency | unknown (no verified prices) |
+
+See [CH10](docs/challenges/CH10.md).

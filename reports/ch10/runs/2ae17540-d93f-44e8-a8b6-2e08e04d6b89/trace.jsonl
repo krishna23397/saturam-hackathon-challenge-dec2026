@@ -1,0 +1,2 @@
+{"event": "tools_discovered", "count": 9, "servers": ["meridian-actions", "meridian-ops"], "failed_servers": {}, "all_definition_bytes": 4840, "session_id": "ch10-b1r-20261206182325", "notes_chars_at_start": 0, "harness": true, "run_id": "2ae17540-d93f-44e8-a8b6-2e08e04d6b89", "step": 0}
+{"event": "resumed", "steps_restored": 4, "pending_finished": false, "reused_tool_results": 0, "run_id": "2ae17540-d93f-44e8-a8b6-2e08e04d6b89", "step": 4}

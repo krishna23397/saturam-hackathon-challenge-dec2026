@@ -79,6 +79,19 @@ class McpHub:
             "strict": False,
         } for qualified, (_, tool) in self.tools.items()]
 
+    def is_read_only(self, qualified: str) -> bool:
+        """CH10: write-ness comes from the server's own MCP annotations. Missing annotation = treated as a write
+        (deny by default, the same rule the CH08 scope middleware uses)."""
+        if qualified not in self.tools:
+            return False
+        annotations = getattr(self.tools[qualified][1], "annotations", None)
+        if annotations is None:
+            return False
+        for name in ("read_only_hint", "readOnlyHint"):
+            if hasattr(annotations, name):
+                return bool(getattr(annotations, name))
+        return False
+
     async def call(self, qualified: str, arguments: dict) -> tuple[bool, str]:
         """Return (is_error, text). Unknown tools are an error result, not an exception."""
         if qualified not in self.tools:

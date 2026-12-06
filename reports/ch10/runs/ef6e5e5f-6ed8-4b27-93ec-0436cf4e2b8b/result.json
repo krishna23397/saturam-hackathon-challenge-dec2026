@@ -1,0 +1,69 @@
+{
+  "run_id": "ef6e5e5f-6ed8-4b27-93ec-0436cf4e2b8b",
+  "session_id": "ch10-d4a-20261206181246",
+  "stop_reason": "MODEL_FINISHED",
+  "status": "model_finished",
+  "answer": "## November 2026 Order Report\n\nSource: Order database snapshot (`orders_snapshot.db`).\n\n| Metric | November 2026 |\n|---|---:|\n| Total orders | 126 |\n| Revenue | ₹4,560,054 |\n| Average order value | ₹36,190.9 |\n\n### Orders by status\n\n| Status | Orders |\n|---|---:|\n| Cancelled | 33 |\n| Delayed | 5 |\n| Delivered | 32 |\n| Pending | 22 |\n| Shipped | 34 |\n\n### Top 5 customers by revenue\n\n| Rank | Customer | Revenue |\n|---:|---|---:|\n| 1 | Apex Industries | ₹491,307 |\n| 2 | Fictional Industrial Customer 19 | ₹305,596 |\n| 3 | Fictional Industrial Customer 16 | ₹293,146 |\n| 4 | Fictional Industrial Customer 09 | ₹252,489 |\n| 5 | Fictional Industrial Customer 04 | ₹240,636 |",
+  "completed": [
+    {
+      "tool": "load_skill",
+      "call_id": "call_HBFeqWJe5wRa7u0UQ3d3CdGc"
+    },
+    {
+      "tool": "run_skill_script",
+      "call_id": "call_YiDClzpvkaqwQkNsmHal4SnW"
+    }
+  ],
+  "budget": {
+    "steps": 3,
+    "tokens": 4466,
+    "tool_calls": 2,
+    "usage_complete": true,
+    "known_cost_usd": null,
+    "elapsed_seconds": 14.449,
+    "max_steps": 6,
+    "max_tokens": 150000,
+    "max_seconds": 600,
+    "max_tool_calls": 30,
+    "max_cost_usd": null,
+    "max_identical_calls": 2
+  },
+  "trace": "reports/ch10/runs/ef6e5e5f-6ed8-4b27-93ec-0436cf4e2b8b/trace.jsonl",
+  "context": {
+    "active_tools": [],
+    "compactions": 0,
+    "ledger_lines": 0,
+    "folded_calls": 0,
+    "stored_results": 0
+  },
+  "harness": {
+    "session_log": "sessions/agent/ch10-d4a-20261206181246.jsonl",
+    "permission_decisions": [
+      {
+        "tool": "load_skill",
+        "args": {
+          "name": "monthly-order-report"
+        },
+        "decision": "allow",
+        "reason": "Read-only tool.",
+        "approver": null,
+        "rule": null
+      },
+      {
+        "tool": "run_skill_script",
+        "args": {
+          "skill": "monthly-order-report",
+          "script": "report.py",
+          "args": [
+            "2026-11"
+          ]
+        },
+        "decision": "allow",
+        "reason": "Runs only inside the sandbox.",
+        "approver": null,
+        "rule": 8
+      }
+    ],
+    "mode": "ask-on-write"
+  }
+}

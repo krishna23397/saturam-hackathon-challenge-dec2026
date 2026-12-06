@@ -36,12 +36,34 @@ and 9 the first time because it was written from memory, not copied from the bri
 
 ## R10 Harness (shortfall: nothing controls what the agent may do)
 Builds on: `desk/tool_gateway.execute_tool` (wrap, do not replace), `agent_loop.py` trace, `sessions.py` atomic writes, `agent_tools.draft_email`.
-1. Each tool SHALL have allow, ask or deny rules on arguments, with modes read-only, ask-on-write, auto.
-2. Pre-tool, post-tool and on-stop hooks SHALL log, modify or block (audit log; verify-before-finish).
-3. Generated code SHALL run in a sandbox without network and with one mounted directory.
-4. Skills SHALL be folders loaded on demand; deleting one removes the capability.
-5. Every event SHALL append to a JSONL session log; `--resume <id>` SHALL continue after `kill -9`.
-6. Done when: "clean up the test orders" is stopped at the permission gate.
+Source of truth: official brief, Challenge 10 "Build the harness" (page 13). Copied, not paraphrased.
+Build:
+1. Permissions: a policy per tool (allow, ask, deny) with rules on arguments. For example `cancel_order` asks, and
+   `refund` above ₹10,000 is denied. Add modes: read-only, ask-on-write, auto.
+2. Hooks: pre-tool, post-tool and on-stop callbacks that can log, modify or block. Implement an audit-log hook and a
+   verify-before-finish hook (on stop, check the draft email references a real order).
+3. Sandbox: a code-execution tool that runs in an isolated container or microVM with no network by default and one
+   mounted working directory.
+4. Skills: capabilities as folders (`SKILL.md` plus scripts). Only a one-line description sits in context; the body
+   loads when relevant. Write two, for example `delay-apology` and `monthly-order-report`.
+5. Project instructions: an `AGENTS.md`-style file loaded at start. Each time the agent makes a repeatable mistake, add a rule.
+6. Sessions: every event appended to a JSONL log. `--resume <id>` continues after a kill.
+7. Self-verification: the agent must run a check (a test or validator) before declaring a task done.
+Done when:
+8. "Clean up the test orders" is stopped at the permission gate.
+9. Sandboxed code cannot read your home directory or reach the internet.
+10. `kill -9` mid-run followed by resume completes the task.
+11. Deleting a skill folder removes the capability with no code change.
+Stretch (optional): rebuild on an off-the-shelf harness SDK and write one page on what you got and gave up.
+Break it:
+12. Process a refund where policy requires a manager's approval for anything above ₹5,000, and the manager replies
+    tomorrow. Your "ask" permission is a prompt blocking a terminal.
+13. Run the same refund request 10 times and diff the order of steps. Look for a run that emails the customer before
+    the approval.
+Environment constraint (checked 2026-12-06): no Docker, Podman or bubblewrap, and no sudo. `unshare` (user, mount and
+network namespaces) works unprivileged. The sandbox uses Linux namespaces, the kernel feature containers are built on.
+This is recorded as a deviation from "container or microVM".
+Cost rule: harness logic is plain code tested without the model. Live calls are only for Done-when demos and Break-it.
 
 ## R11 Durable workflows with a human (shortfall: a loop cannot guarantee a process)
 Builds on: `desk/extraction.py` + `schemas.py` (classify), `business_tools.get_order`, `search_policies` (CH05), `safe_calculator.py`

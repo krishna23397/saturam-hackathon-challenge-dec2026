@@ -1,0 +1,114 @@
+{
+  "run_id": "b4fdb752-64e3-4bf9-8be1-ab6da3830bcc",
+  "session_id": "ch10-d3-20261206182549",
+  "stop_reason": "MODEL_FINISHED",
+  "status": "model_finished",
+  "answer": "Saved one internal draft to `ops-team@meridian.example` with the subject **Order status summary**. It lists MS-10000 through MS-10004 as **Delayed** and MS-10005 as **Delivered**. The draft was not sent.",
+  "completed": [
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_M48LZqloeUPmLFQwI5K4vJz8"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_t0ZtSlE67Fkg9GbAjzpOxMHm"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_qE2ycSnqftBtdbJ7btW0gXvC"
+    },
+    {
+      "tool": "search_tools",
+      "call_id": "call_0QphPOdjGthelhUFrhlpOdWq"
+    },
+    {
+      "tool": "meridian-ops__draft_email",
+      "call_id": "call_lxDpXf8LwgGN6VdwPR7E0sjW"
+    }
+  ],
+  "budget": {
+    "steps": 10,
+    "tokens": 23441,
+    "tool_calls": 9,
+    "usage_complete": true,
+    "known_cost_usd": null,
+    "elapsed_seconds": 19.438,
+    "max_steps": 60,
+    "max_tokens": 600000,
+    "max_seconds": 1800,
+    "max_tool_calls": 120,
+    "max_cost_usd": null,
+    "max_identical_calls": 2
+  },
+  "trace": "reports/ch10/runs/b4fdb752-64e3-4bf9-8be1-ab6da3830bcc/trace.jsonl",
+  "context": {
+    "active_tools": [
+      "meridian-ops__get_order",
+      "meridian-actions__cancel_order",
+      "meridian-ops__find_delayed_orders",
+      "meridian-ops__draft_email"
+    ],
+    "compactions": 6,
+    "ledger_lines": 6,
+    "folded_calls": 0,
+    "stored_results": 0
+  },
+  "harness": {
+    "session_log": "sessions/agent/ch10-d3-20261206182549.jsonl",
+    "permission_decisions": [
+      {
+        "tool": "meridian-ops__get_order",
+        "args": {
+          "order_id": "MS-10003"
+        },
+        "decision": "allow",
+        "reason": "Read-only tool.",
+        "approver": null,
+        "rule": null
+      },
+      {
+        "tool": "meridian-ops__get_order",
+        "args": {
+          "order_id": "MS-10004"
+        },
+        "decision": "allow",
+        "reason": "Read-only tool.",
+        "approver": null,
+        "rule": null
+      },
+      {
+        "tool": "meridian-ops__get_order",
+        "args": {
+          "order_id": "MS-10005"
+        },
+        "decision": "allow",
+        "reason": "Read-only tool.",
+        "approver": null,
+        "rule": null
+      },
+      {
+        "tool": "search_tools",
+        "args": {
+          "query": "save local internal email draft recipient subject body"
+        },
+        "decision": "allow",
+        "reason": "Read-only tool.",
+        "approver": null,
+        "rule": null
+      },
+      {
+        "tool": "meridian-ops__draft_email",
+        "args": {
+          "to": "ops-team@meridian.example",
+          "subject": "Order status summary",
+          "body": "Hi Ops team,\n\nHere are the current order statuses:\n\n- MS-10000: Delayed\n- MS-10001: Delayed\n- MS-10002: Delayed\n- MS-10003: Delayed\n- MS-10004: Delayed\n- MS-10005: Delivered"
+        },
+        "decision": "allow",
+        "reason": "Local draft only; nothing is sent.",
+        "approver": null,
+        "rule": 3
+      }
+    ],
+    "mode": "ask-on-write"
+  }
+}

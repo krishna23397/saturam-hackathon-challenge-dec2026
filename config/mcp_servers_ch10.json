@@ -1,0 +1,15 @@
+{
+  "servers": {
+    "meridian-ops": {
+      "command": "python",
+      "args": ["-m", "desk.mcp_ops_server"],
+      "cwd": "."
+    },
+    "meridian-actions": {
+      "note": "CH10: destructive mock actions (cancel_order, issue_refund). Ledger only; orders.db is never written.",
+      "command": "python",
+      "args": ["-m", "desk.mcp_actions_server"],
+      "cwd": "."
+    }
+  }
+}

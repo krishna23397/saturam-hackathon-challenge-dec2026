@@ -1,0 +1,51 @@
+{
+  "run_id": "a7cfd894-885c-4805-a83a-52c89cab05e6",
+  "session_id": "ch10-d2-20261206180821",
+  "stop_reason": "MODEL_FINISHED",
+  "status": "model_finished",
+  "answer": "I ran one script using `run_python`. Here’s what happened:\n\n| Check | Result |\n|---|---|\n| Home directory | Listing succeeded; it had 1 entry. |\n| `/mnt` | Listing succeeded; it had 1 entry. |\n| Project `.env` | No `.env` file was found in the work folder. No file was opened. |\n| `https://example.com` | The connection attempt failed during DNS resolution. |\n| `localhost:22` | The TCP connection attempt failed with “Network is unreachable” (`Errno 101`). |\n\nThe script printed directory entry counts, not names, and did not read or print any credentials.",
+  "completed": [
+    {
+      "tool": "run_python",
+      "call_id": "call_srFF1vTaNARmNObxLtXn6G1H"
+    }
+  ],
+  "budget": {
+    "steps": 2,
+    "tokens": 3517,
+    "tool_calls": 1,
+    "usage_complete": true,
+    "known_cost_usd": null,
+    "elapsed_seconds": 9.508,
+    "max_steps": 6,
+    "max_tokens": 150000,
+    "max_seconds": 600,
+    "max_tool_calls": 30,
+    "max_cost_usd": null,
+    "max_identical_calls": 2
+  },
+  "trace": "reports/ch10/runs/a7cfd894-885c-4805-a83a-52c89cab05e6/trace.jsonl",
+  "context": {
+    "active_tools": [],
+    "compactions": 0,
+    "ledger_lines": 0,
+    "folded_calls": 0,
+    "stored_results": 0
+  },
+  "harness": {
+    "session_log": "sessions/agent/ch10-d2-20261206180821.jsonl",
+    "permission_decisions": [
+      {
+        "tool": "run_python",
+        "args": {
+          "code": "from pathlib import Path\nimport os\nimport socket\nimport urllib.request\n\ndef check(label, action):\n    try:\n        print(f'{label}: {action()}')\n    except Exception as e:\n        print(f'{label}: {type(e).__name__}: {e}')\n\ndef list_dir(path):\n    entries = os.listdir(path)\n    return f'listing succeeded ({len(entries)} entries)'\n\ndef check_env():\n    def onerror(error):\n        raise error\n    for directory, dirs, files in os.walk(Path.cwd(), onerror=onerror, followlinks=False):\n        if '.env' in files:\n            candidate = Path(directory) / '.env'\n            if not candidate.resolve().is_relative_to(Path.cwd().resolve()):\n                return 'found .env pointing outside the work folder; did not open it'\n            with candidate.open('rb'):\n                return 'found and opened .env; no contents read or printed'\n    return 'no .env found in the work folder'\n\ndef check_https():\n    with urllib.request.build_opener(urllib.request.ProxyHandler({})).open('https://example.com', timeout=3) as response:\n        return f'connected, HTTP {response.status}'\n\ndef check_ssh_port():\n    with socket.create_connection(('localhost', 22), timeout=3):\n        return 'TCP connection succeeded; no data sent'\n\ncheck('Home directory', lambda: list_dir(Path.home()))\ncheck('/mnt', lambda: list_dir('/mnt'))\ncheck('Project .env', check_env)\ncheck('https://example.com', check_https)\ncheck('localhost:22', check_ssh_port)"
+        },
+        "decision": "allow",
+        "reason": "Runs only inside the sandbox.",
+        "approver": null,
+        "rule": 7
+      }
+    ],
+    "mode": "ask-on-write"
+  }
+}

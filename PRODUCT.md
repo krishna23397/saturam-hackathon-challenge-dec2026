@@ -286,3 +286,15 @@ refuses card numbers, IBANs and credentials in code. The 60-step task on the shi
 59/59 correct. Prompt caching: built and measured, but the saving on this deployment is about 0, so it isn't claimed
 and isn't in any forecast. Break-it showed that Desk would act without asking (it went looking for delete tools), has
 nowhere safe to run code, loses a run on a crash, and has a prompt that tripled in size. That is the case for CH10.
+
+<!-- CH10-PRODUCT-INCREMENT -->
+## CH10 — Desk can't act without permission, and a crash doesn't repeat a refund
+
+Personas: the IT Administrator (sets allow, ask and deny per tool and per amount; every decision logged), the
+Operations Manager (refunds above ₹5,000 need them), the Operations Executive (a killed run resumes without redoing
+work). Measured: "clean up the test orders" changed nothing; generated code couldn't reach the network, home or keys; a
+`kill -9` run resumed with 0 repeated lookups; deleting a skill folder removed the monthly report. Found and fixed live:
+an open database made skills optional. Break-it: the terminal "ask" froze the run and there is no approval queue; across
+10 identical refunds the step order changed 9 times and only the model's own judgement kept the email after the
+refund. That's the case for CH11: a durable workflow with a real approval step. Not claimed: ROI, cost in currency, a
+container-grade sandbox. See [CH10](docs/challenges/CH10.md).

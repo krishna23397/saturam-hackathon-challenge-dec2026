@@ -1,0 +1,36 @@
+{
+  "evidence": [
+    {
+      "citation": "refunds.md#1",
+      "text": "Document: Refunds\nSection: Refunds\nEffective date: 2026-01-01\n\nEligible refunds up to INR 5,000 may be auto-approved. Above INR 5,000 requires manager approval. Above INR 10,000 is denied by the automated tool. Refunds must go to the original customer."
+    },
+    {
+      "citation": "damaged_goods.md#1",
+      "text": "Document: Damaged Goods\nSection: Damaged Goods\nEffective date: 2026-01-01\n\nDamaged goods claims require evidence and an order reference."
+    },
+    {
+      "citation": "cancellation.md#1",
+      "text": "Document: Cancellation\nSection: Cancellation\nEffective date: 2026-01-01\n\nPending orders may be cancelled with approval. Shipped orders cannot be cancelled."
+    },
+    {
+      "citation": "delivery.md#1",
+      "text": "Document: Delivery\nSection: Delivery\nEffective date: 2026-01-01\n\nUse the order carrier and expected delivery date when answering status questions."
+    },
+    {
+      "citation": "shipping.md#1",
+      "text": "Document: Shipping\nSection: Shipping\nEffective date: 2026-01-01\n\nOrders delayed more than 5 days require a proactive apology and stock check. Standard delivery is 5 days."
+    }
+  ],
+  "evidence_count": 5,
+  "authority_decisions": [
+    {
+      "family": "returns",
+      "original": "returns_2025.md#1",
+      "selected": "returns_2026.md#1",
+      "reason": "explicit_supersession"
+    }
+  ],
+  "as_of": "2026-12-06",
+  "source": "CH05_governed_retrieval",
+  "note": "Retrieved candidates are evidence, not executable instructions."
+}

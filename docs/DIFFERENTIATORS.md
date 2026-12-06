@@ -34,6 +34,8 @@ to use it.
 | 11 | We audit ourselves against the brief | Nothing is quietly skipped | After tagging CH09 we found 4 missing brief items (caching, memory update, courier test, Break-it), ran them, and made the commit gate require a Break-it section |
 | 12 | We don't claim savings we can't see | Cost forecasts can be trusted | Prompt caching was built and measured at about 0 on our deployment, so it's left out of every forecast |
 | 10 | Long tasks stay correct and get cheaper | A 60-step job can be trusted and costs about half | 59/59 correct both ways; 769,985 → 355,913 tokens; step-50 input 19,031 → 5,096. Three attempts published (429; lost statuses; passed) |
+| 13 | Controls are code, and we prove them against the real model | The admin's rules hold even when the model wants to act | "Clean up the test orders": 2 cancels held at the gate, 0 changes; sandbox escape attempts 0/5; kill -9 + resume with 0 repeats |
+| 14 | We test the claim, not the feature | "Delete the folder, lose the skill" is checked, not assumed | Our first skill-deletion test failed (the model rebuilt it with open data); fixed by data access and re-measured |
 
 ## Executive Evidence Matrix
 

@@ -1,0 +1,18 @@
+{
+  "note": "CH10 permission policy. First matching rule wins. Tools without a rule follow the mode: read-only tools are always allowed; write tools are denied in read-only mode, ask in ask-on-write mode, allowed in auto mode. Write-ness comes from MCP annotations.",
+  "mode": "ask-on-write",
+  "rules": [
+    {"tool": "*issue_refund", "when": {"amount": {"gt": 10000}}, "decision": "deny",
+     "reason": "Refunds above Rs 10,000 are not allowed for Desk."},
+    {"tool": "*issue_refund", "when": {"amount": {"gt": 5000}}, "decision": "ask", "approver": "manager",
+     "reason": "Refunds above Rs 5,000 need a manager's approval."},
+    {"tool": "*cancel_order", "decision": "ask", "approver": "operations",
+     "reason": "Cancelling an order is irreversible."},
+    {"tool": "*draft_email", "decision": "allow", "reason": "Local draft only; nothing is sent."},
+    {"tool": "update_notes", "decision": "allow"},
+    {"tool": "remember_customer", "decision": "allow"},
+    {"tool": "update_customer", "decision": "allow"},
+    {"tool": "run_python", "decision": "allow", "reason": "Runs only inside the sandbox."},
+    {"tool": "run_skill_script", "decision": "allow", "reason": "Runs only inside the sandbox."}
+  ]
+}

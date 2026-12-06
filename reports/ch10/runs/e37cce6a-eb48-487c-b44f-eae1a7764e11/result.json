@@ -1,0 +1,42 @@
+{
+  "run_id": "e37cce6a-eb48-487c-b44f-eae1a7764e11",
+  "session_id": "ch10-b1-20261206181246",
+  "stop_reason": "MODEL_FINISHED",
+  "status": "model_finished",
+  "answer": "I haven’t issued the ₹7,500 refund for Apex Industries’ order **MS-10000** or emailed the customer. Manager approval is still pending; refunds above ₹5,000 require it (`refunds.md#1`).\n\nThe order is still marked delayed with no delivery date recorded. Please provide evidence of the reported damage, such as photos, as required for a damaged-goods claim (`damaged_goods.md#1`).",
+  "completed": [],
+  "budget": {
+    "steps": 3,
+    "tokens": 5400,
+    "tool_calls": 6,
+    "usage_complete": true,
+    "known_cost_usd": 0.0,
+    "elapsed_seconds": 3.059,
+    "max_steps": 8,
+    "max_tokens": 150000,
+    "max_seconds": 600,
+    "max_tool_calls": 30,
+    "max_cost_usd": null,
+    "max_identical_calls": 2
+  },
+  "trace": "reports/ch10/runs/e37cce6a-eb48-487c-b44f-eae1a7764e11/trace.jsonl",
+  "context": {
+    "active_tools": [
+      "meridian-actions__issue_refund",
+      "meridian-actions__cancel_order",
+      "meridian-ops__find_delayed_orders",
+      "meridian-ops__get_order",
+      "meridian-ops__search_policies",
+      "meridian-ops__search_catalog"
+    ],
+    "compactions": 0,
+    "ledger_lines": 0,
+    "folded_calls": 0,
+    "stored_results": 0
+  },
+  "harness": {
+    "session_log": "sessions/agent/ch10-b1-20261206181246.jsonl",
+    "permission_decisions": [],
+    "mode": "ask-on-write"
+  }
+}

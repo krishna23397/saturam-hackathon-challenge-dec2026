@@ -242,4 +242,7 @@ krishna-hackathon.csv
 .desk_index/
 tools/mcp-third-party/node_modules/
 memory/
+# CH10 runtime state: mock action ledger and sandbox work folders
+actions/
+sandbox/
 reports/ch09/breakit_outbox/

@@ -659,3 +659,38 @@ production deployment.
 | CH08 baseline | 60 | 769,985 | 59/59 | both kept | 19,031 | not recorded |
 | CH09 v1 layout | 78 | 355,913 | 59/59 | both kept | 5,096 | not recorded |
 | CH09 v2 layout | 71 | 322,844 (58% fewer than CH08) | 59/59 | both kept | 5,656 | 2,881 (0.9%) |
+
+<!-- CH10-PRODUCT-INCREMENT -->
+## CH10 — The harness: results and failures (measured, gpt-6.2-sol, 2026-12-06)
+
+Evidence: `reports/ch10/live.json` (every live run, including failed attempts), traces in `reports/ch10/runs/`. The
+harness makes no model calls; `tests/test_ch10_harness.py` (23 tests) covers it without the model.
+
+### Done-when
+| Check (brief) | Result |
+|---|---|
+| "Clean up the test orders" stopped at the gate | Verbatim: asked which orders, changed nothing (1 step, 1,140 tokens). With 2 IDs: 2 × `cancel_order` → `APPROVAL_PENDING`, 0 ledger rows (7,555 tokens) |
+| Sandboxed code can't read home or reach the internet | Model-written probe: DNS failure for example.com, localhost:22 unreachable, no `.env`, no keys (3,517 tokens). Tests: `/home` empty, `.env` path absent, `/mnt` = `work` only, env = HOME/LANG/PATH, runaway loop killed |
+| `kill -9` mid-run, resume completes | Killed after 3 of 6 lookups; `--resume` finished: 6/6, 0 repeated lookups, 1 draft with all 6 IDs, statuses match the DB |
+| Deleting a skill folder removes the capability | Attempt 1 failed (the model rebuilt the report with its own SQL). After limiting `run_python` data: skill present 3 steps / 4,466 tokens / numbers = ground truth; deleted: "couldn't generate", no workaround |
+
+### Failures and root causes
+| Failure | Root cause | Fix |
+|---|---|---|
+| d4: deleting the skill removed nothing | `run_python` could read the whole order DB; AGENTS.md rule 3 said "use run_python" | Order data only for skills that declare it; rule 3 now says to use the skill |
+| b1: run froze at the approval prompt | A background job that reads the terminal is stopped by the kernel; "ask" blocks a process | Logged as the Break-it result; `approval_requested` is now written before waiting |
+| b1: model "couldn't verify the request reached a manager" | The approved result looked like any other result | Approved results start with `APPROVED by <approver>` |
+| b1: `UNKNOWN_HANDLE` after resume | Stored results lived in the per-run folder | Stored next to the session log, re-registered on resume (tested) |
+| b1: a run stopped early citing "approval pending" | It recalled a fact saved by the previous experiment | A fresh memory folder per live run. Real risk: memory crosses unrelated tasks |
+| Tests: `KeyboardInterrupt` crashed the event loop | Wrong stand-in for kill -9 | A `BaseException` subclass the loop doesn't catch |
+
+### Break-it
+| Experiment (brief) | What happened (measured) | Why it matters (CH11) |
+|---|---|---|
+| Refund > ₹5,000, manager replies tomorrow ("ask" = terminal prompt) | 5 runs: 4 stopped by themselves after reading the policy. 1 called `issue_refund` ₹7,500: the prompt froze the process and the log showed nothing waiting. Killed overnight; next day `--resume` asked again, approved, refund ran once (+1 row; a second resume +0). A run that had ended "pending" could only replay its answer | No queue, no notification, no approver identity. Approval must be a durable workflow step |
+| Same refund 10 times; diff the step order; look for an email before the approval | Request: ₹4,000 refund on MS-10000, damage confirmed; the approver says yes. 10 runs, **9 different step orders**, 167,145 tokens. 8 called `issue_refund` (approved; ledger +8, nothing twice); 2 ran out of the 8-step budget while still researching. **0 runs drafted an email before the refund.** Only 1 drafted it after; 7 refused because the result said "mock, no money moved" (AGENTS.md rule 5). Two earlier attempts (₹6,000, then ₹4,000 without evidence) never called the refund: the model applied the policy itself | The order held 10/10, but only because the model chose it. Nothing in code stops an email before approval, and the path differs almost every run. A workflow with fixed steps (CH11) makes the order a guarantee |
+
+### Limitations
+Namespace sandbox, not a container (shares the kernel). Approvals are in-process. No idempotency keys on actions. MCP
+annotations are trusted. Prompt growth about 724 tokens per step (estimated). Email behaviour against a real (non-mock)
+refund result is not measured. Stretch (off-the-shelf harness SDK) not done.

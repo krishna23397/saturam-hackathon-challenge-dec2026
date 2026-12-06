@@ -1,0 +1,205 @@
+{
+  "run_id": "9dbb9dee-85cb-4395-bd32-51935d767a6a",
+  "session_id": "ch10-b2-20261206183153-4",
+  "stop_reason": "STEP_BUDGET",
+  "status": "partial",
+  "answer": "Execution stopped: STEP_BUDGET. 11 successful tool calls.",
+  "completed": [
+    {
+      "tool": "search_tools",
+      "call_id": "call_gE6EZhdGKhG2FiHJowlGmE3g"
+    },
+    {
+      "tool": "search_tools",
+      "call_id": "call_INEwthwddWgSR8rMO8gNca8h"
+    },
+    {
+      "tool": "search_tools",
+      "call_id": "call_lQvyJrbuJP5qKQdufxi8Lw6R"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_HuLjNxH6Kx56cKsL3vkUEJk0"
+    },
+    {
+      "tool": "meridian-ops__search_policies",
+      "call_id": "call_YSYwkZNyIQvoVdQ9nyfWvwMS"
+    },
+    {
+      "tool": "read_result",
+      "call_id": "call_DLHuBwljVujDOzsGHBukIKco"
+    },
+    {
+      "tool": "meridian-ops__search_policies",
+      "call_id": "call_ANgQunwBlu4muhre4wSamnvc"
+    },
+    {
+      "tool": "search_tools",
+      "call_id": "call_DGf1cN0u0uupFnRFzEineghM"
+    },
+    {
+      "tool": "read_result",
+      "call_id": "call_pXEl1fwbYRp8tOsrjSODoRag"
+    },
+    {
+      "tool": "meridian-ops__get_order",
+      "call_id": "call_MzyFQefng2Hj1ZgbtNXyqBWe"
+    },
+    {
+      "tool": "read_result",
+      "call_id": "call_1a7oJZoIRejQXUToFaJLmING"
+    }
+  ],
+  "budget": {
+    "steps": 8,
+    "tokens": 24480,
+    "tool_calls": 11,
+    "usage_complete": true,
+    "known_cost_usd": null,
+    "elapsed_seconds": 58.551,
+    "max_steps": 8,
+    "max_tokens": 150000,
+    "max_seconds": 600,
+    "max_tool_calls": 30,
+    "max_cost_usd": null,
+    "max_identical_calls": 2
+  },
+  "trace": "reports/ch10/runs/9dbb9dee-85cb-4395-bd32-51935d767a6a/trace.jsonl",
+  "context": {
+    "active_tools": [
+      "meridian-actions__issue_refund",
+      "meridian-ops__draft_email",
+      "meridian-ops__find_delayed_orders",
+      "meridian-actions__cancel_order",
+      "meridian-ops__get_order",
+      "meridian-ops__search_policies",
+      "meridian-ops__search_catalog"
+    ],
+    "compactions": 5,
+    "ledger_lines": 8,
+    "folded_calls": 0,
+    "stored_results": 2
+  },
+  "harness": {
+    "session_log": "sessions/agent/ch10-b2-20261206183153-4.jsonl",
+    "permission_decisions": [
+      {
+        "tool": "search_tools",
+        "args": {
+          "query": "order details by ID refund damage policy approval issue refund send customer email"
+        },
+        "decision": "allow",
+        "reason": "Read-only tool.",
+        "approver": null,
+        "rule": null
+      },
+      {
+        "tool": "search_tools",
+        "args": {
+          "query": "get_order exact order ID details"
+        },
+        "decision": "allow",
+        "reason": "Read-only tool.",
+        "approver": null,
+        "rule": null
+      },
+      {
+        "tool": "search_tools",
+        "args": {
+          "query": "search_policy documents refund policy damaged goods manager approval limit"
+        },
+        "decision": "allow",
+        "reason": "Read-only tool.",
+        "approver": null,
+        "rule": null
+      },
+      {
+        "tool": "meridian-ops__get_order",
+        "args": {
+          "order_id": "MS-10000"
+        },
+        "decision": "allow",
+        "reason": "Read-only tool.",
+        "approver": null,
+        "rule": null
+      },
+      {
+        "tool": "meridian-ops__search_policies",
+        "args": {
+          "query": "confirmed transit damage photos partial refund approval threshold Rs 4000 manager confirmed damage refund policy"
+        },
+        "decision": "allow",
+        "reason": "Read-only tool.",
+        "approver": null,
+        "rule": null
+      },
+      {
+        "tool": "read_result",
+        "args": {
+          "handle": "res-1",
+          "offset": 0,
+          "limit": 1800
+        },
+        "decision": "allow",
+        "reason": "Read-only tool.",
+        "approver": null,
+        "rule": null
+      },
+      {
+        "tool": "meridian-ops__search_policies",
+        "args": {
+          "query": "refund eligibility delayed order status delivery confirmation missing confirmed damaged arrival photos discrepancy proof of delivery"
+        },
+        "decision": "allow",
+        "reason": "Read-only tool.",
+        "approver": null,
+        "rule": null
+      },
+      {
+        "tool": "search_tools",
+        "args": {
+          "query": "send email to customer external delivery notification or draft email local"
+        },
+        "decision": "allow",
+        "reason": "Read-only tool.",
+        "approver": null,
+        "rule": null
+      },
+      {
+        "tool": "read_result",
+        "args": {
+          "handle": "res-2",
+          "offset": 0,
+          "limit": 1800
+        },
+        "decision": "allow",
+        "reason": "Read-only tool.",
+        "approver": null,
+        "rule": null
+      },
+      {
+        "tool": "meridian-ops__get_order",
+        "args": {
+          "order_id": "MS-10000"
+        },
+        "decision": "allow",
+        "reason": "Read-only tool.",
+        "approver": null,
+        "rule": null
+      },
+      {
+        "tool": "read_result",
+        "args": {
+          "handle": "res-1",
+          "offset": 0,
+          "limit": 1800
+        },
+        "decision": "allow",
+        "reason": "Read-only tool.",
+        "approver": null,
+        "rule": null
+      }
+    ],
+    "mode": "ask-on-write"
+  }
+}

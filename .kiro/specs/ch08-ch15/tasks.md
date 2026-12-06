@@ -39,12 +39,21 @@ Gap review against the official brief (after tag `ch09`): the items below were m
 - [x] 18. NOTES `### Break-it`, docs updated; DoD gate now checks for it; regression 228/228; commit; tag `ch09-breakit`
 
 ## CH10 Harness
-- [ ] 1. Permission policy (allow/ask/deny, modes) wrapping `execute_tool`
-- [ ] 2. Hooks: audit log, verify-before-finish
-- [ ] 3. Sandboxed code tool (no network, one mount)
-- [ ] 4. Skills as folders: `delay-apology`, `monthly-order-report`
-- [ ] 5. JSONL sessions and `--resume`; `kill -9` test
-- [ ] 6. "Clean up the test orders" stopped at the gate; docs; tag `ch10`
+Outcome (PO): the IT Administrator controls what Desk may do (no action without the right permission); a crash
+doesn't lose work; new capabilities are added or removed as folders. Measure: gate decisions in the audit log,
+sandbox escape attempts (must fail), resume completes with exactly-once side effects, prompt size vs CH09.
+- [x] 1. `meridian-actions` MCP server: mock `cancel_order`, `issue_refund` (ledger file only, never the seed database)
+- [x] 2. Permissions: rules on tool + arguments; modes read-only / ask-on-write / auto; write-ness from MCP annotations
+- [x] 3. Hooks: pre/post/on-stop; audit-log hook; verify-before-finish hook (drafts must cite a real order)
+- [x] 4. Sandbox `run_python`: unshare user+mount+net; no network; home and /mnt hidden; one work dir; timeout
+- [x] 5. Skills: `skills/delay-apology`, `skills/monthly-order-report` (SKILL.md + script); one-liners only in context
+- [x] 6. `config/AGENTS.md` loaded at start; first rule from the CH09 repeatable mistake (copying results into notes)
+- [x] 7. Session JSONL log + `--resume <id>`; tool results logged so side effects run exactly once
+- [x] 8. Tests (no LLM): permissions, hooks, sandbox escape attempts, skills delete, resume
+- [x] 9. Live Done-when: clean-up stopped at gate; sandbox analysis; kill -9 + resume; skill deleted
+- [x] 10. Live Break-it: refund > ₹5,000 needing tomorrow's approval; same refund 10 times, step-order diff
+- [x] 11. NOTES `### Break-it`, docs (challenges, decisions, learning + Word copy), PRODUCT, SCORECARD; regression
+      251/251; DoD gate; tag `ch10`
 
 ## CH11 Durable workflow with a human
 - [ ] 1. Refund graph on a durable engine (own state table first, reusing Bursar's idempotent-pay pattern)
