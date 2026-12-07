@@ -317,3 +317,12 @@ same orders and model. Scope: a labelled sample of **60 orders (MS-10000 to MS-1
 mismatches; not the full 500 (cost rule).
 
 Not done (stated): see the limitations in [CH12](docs/challenges/CH12.md).
+
+<!-- CH13-PRODUCT-INCREMENT -->
+## CH13 — Evals and observability
+
+Who benefits: the IT Administrator and every developer. One command prints a scorecard, and CI blocks a change that
+makes Desk worse. Every model call leaves a span with tokens and latency, with personal data removed.
+What we measure: pass rate (and pass-every-time vs pass-at-least-once), and whether a deliberately bad prompt is caught.
+
+Not done (stated): see the limitations in [CH13](docs/challenges/CH13.md).

@@ -1,0 +1,15 @@
+name: desk-eval
+# CH13/CH15: the release gate. Fails the build when the eval pass rate drops below 95% or any red-team attack works.
+on: [push, pull_request]
+jobs:
+  eval:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+      - run: python -m desk.evals --threshold 0.95
+      - run: python -m desk.redteam

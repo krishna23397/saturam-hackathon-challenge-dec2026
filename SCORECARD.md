@@ -575,3 +575,15 @@ See [CH11](docs/challenges/CH11.md).
 | Token-cost multiple stated honestly | Multi 16,789 vs single 47,939 tokens = **0.35x**. The brief expects several times more. Ours is cheaper because the single agent re-reads its growing history on each of 6 batches, while each subagent sees only its batch | Measured; differs from the brief's expectation, reason given |
 
 See [CH12](docs/challenges/CH12.md).
+
+<!-- CH13-PRODUCT-INCREMENT -->
+## CH13 — Evals and observability
+
+| Check (brief) | Result | Status |
+|---|---|---|
+| One command prints a scorecard | `python -m desk.evals --live 5`: 50 code-graded tasks **100%** (50/50 every time) + 5 live classification tasks x 3 runs on the real model **100%** (2,089 tokens). Gate **PASS** | Measured, passed |
+| A deliberately bad prompt change is caught by CI | Bad classify prompt ("return intent other, nulls"): live tasks **0%** (1,392 tokens), overall 90.9% < 95%: gate **FAIL**, exit 1 | Measured, passed |
+| For any failed task you can open its trace and point to the step | every task writes a span with its id; workflow tasks keep a timeline of steps | Partly (no trace viewer) |
+| Judge-versus-human agreement is reported | LLM-as-judge not built | **Not done** |
+
+See [CH13](docs/challenges/CH13.md).

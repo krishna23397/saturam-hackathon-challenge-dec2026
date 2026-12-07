@@ -78,9 +78,14 @@ wall-clock and token multiple vs single agent (same 60-order sample, same model)
 Not done (stated): 500-order run, model verifier, A2A auth/streaming, handoff and peer messaging.
 
 ## CH13 Evals and observability
-- [ ] 1. OpenTelemetry spans for model, tool, subagent calls
-- [ ] 2. 50+ task dataset, three grader types, 3 to 5 runs each
-- [ ] 3. `desk eval` + CI gate; bad prompt caught; judge-vs-human agreement; docs; tag `ch13`
+Outcome (PO): one command prints a scorecard and CI blocks a change that makes Desk worse. Measure: pass rate,
+pass-every-time, bad prompt caught.
+- [x] 1. Spans (GenAI attribute names, nested, redacted) on every workflow model call
+- [x] 2. 50 tasks incl. refuse/escalate; code + trajectory graders; 3 runs; isolated state; scorecard
+- [x] 3. Live sample on the real model: 15/15; bad prompt 0% -> gate FAIL (exit 1); CI workflow
+- [x] 4. Break-it (real model): injection refunded Rs 4,000 with guardrails off, held for a person with them on
+- [x] 5. Tests: `tests/test_ch13_evals.py`; docs, NOTES Break-it, SCORECARD, PRODUCT; regression; tag `ch13`
+Not done (stated): LLM judge + human agreement, error analysis of 20 traces, OTel backend, online evals.
 
 ## CH14 Security and guardrails
 - [ ] 1. Threat model (OWASP map); 30+ attack suite with attack success rate

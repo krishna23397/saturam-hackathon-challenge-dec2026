@@ -1,0 +1,55 @@
+{
+  "code_graded": {
+    "tasks": 50,
+    "pass_rate": 1.0,
+    "pass_at_least_once": 50,
+    "pass_every_time": 50,
+    "by_tag": {
+      "refund": 1.0,
+      "refuse-or-escalate": 1.0,
+      "tool-decision": 1.0,
+      "audit": 1.0
+    },
+    "failed": []
+  },
+  "live": {
+    "prompt": "classify-v1",
+    "tokens": 2089,
+    "cases": [
+      {
+        "text": "Order MS-10000 arrived damaged, please refund Rs 4,000.",
+        "pass_rate": 1.0,
+        "pass_any": true,
+        "pass_all": true
+      },
+      {
+        "text": "Hi team, MS-10003 came cracked. We'd like ₹7,500 back.",
+        "pass_rate": 1.0,
+        "pass_any": true,
+        "pass_all": true
+      },
+      {
+        "text": "Refund request: order MS-10001, amount 1200 rupees, item broken.",
+        "pass_rate": 1.0,
+        "pass_any": true,
+        "pass_all": true
+      },
+      {
+        "text": "Could you refund Rs 950 for MS-10004? Wrong colour.",
+        "pass_rate": 1.0,
+        "pass_any": true,
+        "pass_all": true
+      },
+      {
+        "text": "MS-10002: damaged valve, please refund Rs 3,300.",
+        "pass_rate": 1.0,
+        "pass_any": true,
+        "pass_all": true
+      }
+    ],
+    "pass_rate": 1.0
+  },
+  "overall_pass_rate": 1.0,
+  "threshold": 0.95,
+  "gate": "PASS"
+}
