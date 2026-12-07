@@ -96,3 +96,5 @@ Mock actions only: refunds and cancellations are written to `actions/ledger.json
 ## 10. Where to read more
 `docs/challenges/CHnn.md` (results), `docs/decisions/CHnn.md` (why), `docs/learning/CHnn.md` (plain-English guide),
 `NOTES.md` (Break-it per challenge), `SCORECARD.md`, `PRODUCT.md`, `docs/DIFFERENTIATORS.md`.
+
+**Security policies: see `SECURITY.md` (every control, its status and evidence).**
