@@ -1,20 +1,44 @@
 #cloud-config
-# CH15: first boot of the Desk VM. The worker is enabled but only starts after .env is copied (no secrets here).
+# CH15: first boot of a new Desk VM, with the same hardening that was applied to krishna-hack26 (docs/CLOUD_SECURITY.md).
+# No secrets here: .env is copied afterwards to ~/desk-state/.env (mode 600), and the worker starts only once it exists.
+# The live VM was deployed with the scripted equivalent (git archive release + pinned lock file), not this clone.
 package_update: true
-packages: [python3.12-venv, python3-pip, git, sqlite3, build-essential]
+package_upgrade: true
+packages: [python3.12-venv, python3-pip, git, sqlite3, build-essential, ufw, fail2ban, unattended-upgrades]
 write_files:
+  - path: /etc/ssh/sshd_config.d/60-desk-hardening.conf
+    content: |
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+      PermitRootLogin no
+      MaxAuthTries 3
+      X11Forwarding no
+      AllowUsers azureuser
+  - path: /etc/apt/apt.conf.d/20auto-upgrades
+    content: |
+      APT::Periodic::Update-Package-Lists "1";
+      APT::Periodic::Unattended-Upgrade "1";
   - path: /etc/systemd/system/desk-worker.service
     content: |
       [Unit]
       Description=Desk refund workflow worker (CH11, durable: resumes from saved state)
       After=network-online.target
-      ConditionPathExists=/home/azureuser/desk/.env
+      ConditionPathExists=/home/azureuser/desk-state/.env
       [Service]
       User=azureuser
       WorkingDirectory=/home/azureuser/desk
       ExecStart=/home/azureuser/desk/.venv/bin/python -m desk.workflow worker
       Restart=always
       RestartSec=5
+      UMask=0077
+      NoNewPrivileges=true
+      PrivateTmp=true
+      ProtectSystem=full
+      ProtectKernelTunables=true
+      ProtectKernelModules=true
+      ProtectControlGroups=true
+      RestrictSUIDSGID=true
+      LockPersonality=true
       [Install]
       WantedBy=multi-user.target
   - path: /etc/sysctl.d/60-desk-userns.conf
@@ -22,8 +46,13 @@ write_files:
       # CH10 sandbox uses unprivileged user namespaces (Ubuntu 24.04 restricts them by default)
       kernel.apparmor_restrict_unprivileged_userns=0
 runcmd:
+  - sshd -t && systemctl reload ssh
+  - ufw default deny incoming && ufw default allow outgoing && ufw allow OpenSSH && ufw --force enable
+  - systemctl enable --now fail2ban unattended-upgrades
   - sysctl --system
-  - sudo -u azureuser git clone --branch __DESK_TAG__ https://github.com/krishna23397/saturam-hackathon-challenge-dec2026.git /home/azureuser/desk
+  - install -d -m 700 -o azureuser -g azureuser /home/azureuser/desk-state
+  - sudo -u azureuser git clone --depth 1 --branch __DESK_TAG__ https://github.com/krishna23397/saturam-hackathon-challenge-dec2026.git /home/azureuser/desk
+  - sudo -u azureuser ln -sfn /home/azureuser/desk-state/.env /home/azureuser/desk/.env
   - sudo -u azureuser python3 -m venv /home/azureuser/desk/.venv
   - sudo -u azureuser /home/azureuser/desk/.venv/bin/pip install -r /home/azureuser/desk/requirements.txt
   - systemctl daemon-reload

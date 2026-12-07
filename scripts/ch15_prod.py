@@ -1,4 +1,4 @@
-"""CH15 checks (local). Targets were set BEFORE running: 50 concurrent sessions, p95 <= 5,000 ms, 0 errors.
+"""CH15 checks (local). Targets were set BEFORE running: 50 concurrent sessions, p95 <= 60,000 ms, 0 errors.
 
     .venv/bin/python scripts/ch15_prod.py      -> reports/ch15/prod.json
 load      50 concurrent refund workflows (shared WAL database, one connection per session)

@@ -9,7 +9,7 @@ One page with every security control in this solution: what it is, where it live
 |---|---|---|
 | Keys never in git | `.env` is gitignored; DoD gate blocks `.env` on every commit | Verified (DoD gate, every tag) |
 | Keys never in a release package | VM release is a `git archive` of a tagged commit, checked for `.env`, `bursar/`, `memory/` | Verified (deploy log) |
-| Keys only on the server, owner-only | `~/desk/.env` mode `600`, owner `azureuser`; upload copy shredded | Verified (`600 azureuser .env`) |
+| Keys only on the server, owner-only, one copy | `~/desk-state/.env` mode `600` in a `700` folder, owner `azureuser`; release folders only link to it; upload copy shredded | See section 7 |
 | Keys never printed | deploy and test logs contain no values | By design |
 | Keys never in prompts or traces | prompts built from code; spans redacted at write time | Tested (CH13, CH14) |
 | Generated code can't reach keys | CH10 sandbox: empty environment, no `.env`, home hidden, no network | Verified (CH10 tests, CH14 red team) |
@@ -66,3 +66,58 @@ Never share the owner key (`~/.ssh/desk_azure`).
 | No file browsing | only `reports/**/*.json` and the two policy pages can be viewed (path checked) | Applied |
 | No secrets in errors or logs | errors show only the exception type; request bodies are not logged | Applied |
 | Login, HTTPS, systemd unit, approvals screen | — | **Not done** (the SSH key is the login) |
+
+## 7. Hardening pass after the CH15 review (no Azure-portal or evaluator action needed)
+**Containers:** Desk does not use containers, so no API key is baked into any image. It runs as a systemd service on
+the VM; the key is read from one file at process start (`python-dotenv`) and is not written anywhere else.
+
+| Finding in the review | Fix | Evidence |
+|---|---|---|
+| No concurrency cap or backoff in front of the model (root cause of 48/50 HTTP 429 in CH15) | `desk/gateway.py`: shared per-provider cap (`DESK_PROVIDER_CONCURRENCY`, default 8); 429 → `Retry-After` or exponential backoff with jitter, then failover | Unit tests in `tests/test_ch15_gateway.py`. Live load test **not re-run**: the effect on 48/50 is expected, not measured |
+| Failover caught every exception, hiding bugs and bad requests | only rate limits and outages (connection, timeout, 5xx) fail over; anything else is raised | Unit test `test_bugs_are_not_hidden_by_failover` |
+| No automated secret scan | `tests/test_security_hygiene.py`: no `.env`, private keys, `bursar/` or `memory/` tracked; no key-like values in tracked files; `.env` gitignored | Passes; runs first in CI |
+| CI token had default permissions | `permissions: contents: read`, `persist-credentials: false`, job timeout, concurrency group | `.github/workflows/desk-eval.yml` |
+| A copy of `.env` in every old release folder | one copy in `~/desk-state/.env` (mode 600, folder 700); old copies shredded and replaced by links | Deploy log: "secret copies left in release folders: 0" |
+| systemd unit lightly sandboxed | added `UMask=0077`, `ProtectKernelTunables`, `ProtectKernelModules`, `ProtectControlGroups`, `RestrictSUIDSGID`, `LockPersonality` | Deploy log: service active as `azureuser` |
+| `cloud-init.yaml` lacked the hardening the docs claim | same SSH, firewall, fail2ban, auto-update and systemd settings as the live VM | File review and YAML check; not booted (no new VM created) |
+| Wrong rollback hint; inconsistent load-test target | rollback = switch the `~/desk` link; target p95 60,000 ms everywhere | `deploy/azure/deploy.sh`, `scripts/ch15_prod.py` |
+
+Full test suite after the fixes: 281/281 passed (dev machine).
+Still open (need the owner or a paid service): NSG source-IP rule, Key Vault + managed identity, key rotation after the
+evaluation, GitHub Actions pinned to commit SHAs, a separate evaluator account, backups and central logging.
+
+## 7. Hardening pass after the CH15 review (no Azure-portal or evaluator action needed)
+**Containers:** Desk does not use containers, so no API key is baked into any image. It runs as a systemd service on
+the VM; the key is read from one file at process start (`python-dotenv`) and is not written anywhere else.
+
+| Finding in the review | Fix | Evidence |
+|---|---|---|
+| No concurrency cap or backoff in front of the model (root cause of 48/50 HTTP 429 in CH15) | `desk/gateway.py`: shared per-provider cap (`DESK_PROVIDER_CONCURRENCY`, default 8); 429 → `Retry-After` or exponential backoff with jitter, then failover | Unit tests in `tests/test_ch15_gateway.py`. Live load test **not re-run**: the effect on 48/50 is expected, not measured |
+| Failover caught every exception, hiding bugs and bad requests | only rate limits and outages (connection, timeout, 5xx) fail over; anything else is raised | Unit test `test_bugs_are_not_hidden_by_failover` |
+| No automated secret scan | `tests/test_security_hygiene.py`: no `.env`, private keys, `bursar/` or `memory/` tracked; no key-like values in tracked files; `.env` gitignored | Passes; runs first in CI |
+| CI token had default permissions | `permissions: contents: read`, `persist-credentials: false`, job timeout, concurrency group | `.github/workflows/desk-eval.yml` |
+| A copy of `.env` in every old release folder | one copy in `~/desk-state/.env`; old copies shredded and replaced by links | Deploy log: "secret copies left in release folders: 0" |
+| systemd unit lightly sandboxed | added `UMask=0077`, `ProtectKernelTunables`, `ProtectKernelModules`, `ProtectControlGroups`, `RestrictSUIDSGID`, `LockPersonality` | Deploy log: service active as `azureuser` |
+| `cloud-init.yaml` lacked the hardening the docs claim | same SSH, firewall, fail2ban, auto-update and systemd settings as the live VM | File review and YAML check; not booted (no new VM created) |
+| Wrong rollback hint; inconsistent load-test target | rollback = switch the `~/desk` link; target p95 60,000 ms everywhere | `deploy/azure/deploy.sh`, `scripts/ch15_prod.py` |
+
+Full test suite after the fixes: 281/281 passed (dev machine).
+Still open (need the owner or a paid service): NSG source-IP rule, Key Vault + managed identity, key rotation after the
+evaluation, GitHub Actions pinned to commit SHAs, a separate evaluator account, backups and central logging.
+## 7. Hardening pass after the CH15 review (independent of Azure-portal or evaluator actions)
+**Containers:** Desk does not use containers, so no API key is baked into any image. It runs as a systemd service on the
+VM; the key is read from one file at process start (`python-dotenv`) and never written anywhere else.
+
+| Finding in the review | Fix | Evidence |
+|---|---|---|
+| No concurrency cap or backoff in front of the model (root cause of 48/50 HTTP 429 in CH15) | `desk/gateway.py`: shared per-provider cap (`DESK_PROVIDER_CONCURRENCY`, default 8); 429 → `Retry-After` or exponential backoff with jitter, then failover | Unit tests (`tests/test_ch15_gateway.py`). Live load test **not re-run**: the effect on the 48/50 result is expected, not measured |
+| Failover caught every exception, hiding bugs and bad requests | only rate limits and outages (connection, timeout, 5xx) fail over; everything else is raised | Unit test `test_bugs_are_not_hidden_by_failover` |
+| No automated secret scan | `tests/test_security_hygiene.py`: no `.env`, private keys or `bursar/`/`memory/` tracked; no key-like values in any tracked file; `.env` gitignored | Passes on the full history head; runs first in CI |
+| CI token had default permissions | `permissions: contents: read`, `persist-credentials: false`, timeout, concurrency group | `.github/workflows/desk-eval.yml` |
+| A copy of `.env` in every old release folder | one copy in `~/desk-state/.env`; old copies shredded and replaced by links | Deploy log line "secret copies left in release folders: 0" |
+| systemd unit lightly sandboxed | added `UMask=0077`, `ProtectKernelTunables`, `ProtectKernelModules`, `ProtectControlGroups`, `RestrictSUIDSGID`, `LockPersonality` | Deploy log: service active as `azureuser` |
+| `cloud-init.yaml` had none of the hardening the docs claim | same SSH, firewall, fail2ban, auto-update and systemd settings as the live VM | File review; not booted (no new VM created) |
+| Wrong rollback hint and target in docs/scripts | rollback = switch the `~/desk` link; load-test target p95 60,000 ms everywhere | `deploy/azure/deploy.sh`, `scripts/ch15_prod.py` |
+
+Still open (need the owner or a paid service): NSG source-IP rule, Key Vault + managed identity, key rotation after the
+evaluation, pinning GitHub Actions to commit SHAs, a separate evaluator account, backups and central logging.

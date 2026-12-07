@@ -1,14 +1,24 @@
 name: desk-eval
-# CH13/CH15: the release gate. Fails the build when the eval pass rate drops below 95% or any red-team attack works.
+# CH13/CH15 release gate. Fails the build when the repository leaks a secret, any unit test fails,
+# the eval pass rate drops below 95%, or any red-team attack works. No model keys are used in CI.
 on: [push, pull_request]
+permissions:
+  contents: read            # least privilege: the job can only read the repository
+concurrency:
+  group: desk-eval-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   eval:
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - run: python -m unittest tests.test_security_hygiene      # secret scan first, before installing anything
       - run: pip install -r requirements.txt
       - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
       - run: python -m desk.evals --threshold 0.95

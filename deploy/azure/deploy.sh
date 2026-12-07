@@ -20,5 +20,5 @@ az vm create --resource-group "$AZ_RG" --name "$VM" --location "$AZ_LOCATION" \
   --ssh-key-values "$KEY" --public-ip-sku Standard --nsg-rule SSH --custom-data /tmp/desk-cloud-init.yaml \
   --tags app=desk release="$DESK_TAG" -o table
 IP=$(az vm show -d -g "$AZ_RG" -n "$VM" --query publicIps -o tsv)
-echo "Next: scp -i ~/.ssh/desk_azure .env azureuser@$IP:~/desk/.env && ssh -i ~/.ssh/desk_azure azureuser@$IP sudo systemctl start desk-worker"
-echo "Rollback (one step): ssh ... 'cd ~/desk && git checkout <previous-tag> && sudo systemctl restart desk-worker'"
+echo "Next: scp -i ~/.ssh/desk_azure .env azureuser@$IP:/tmp/desk.env && ssh -i ~/.ssh/desk_azure azureuser@$IP 'install -m 600 /tmp/desk.env ~/desk-state/.env && shred -u /tmp/desk.env && sudo systemctl start desk-worker'"
+echo "Rollback (one step, scripted releases): ssh ... 'ln -sfn ~/desk-releases/<previous-commit> ~/desk && sudo systemctl restart desk-worker'"
