@@ -61,11 +61,31 @@ def cancel_order(order_id, reason):
             "note": "Recorded in the actions ledger only; the order database was not changed."}
 
 
-def issue_refund(order_id, amount, reason):
+def find_by_key(key):
+    """CH11: the ledger entry already written for this idempotency key, if any."""
+    if not key or not LEDGER.exists():
+        return None
+    for line in LEDGER.read_text(encoding="utf-8").splitlines():
+        try:
+            entry = json.loads(line)
+        except ValueError:
+            continue
+        if entry.get("idempotency_key") == key:
+            return entry
+    return None
+
+
+def issue_refund(order_id, amount, reason, idempotency_key=None):
+    # CH11: the same key never refunds twice, even if the caller crashed after the refund and retried.
+    done = find_by_key(idempotency_key)
+    if done:
+        return {"recorded": True, "action_id": done["action_id"], "mock": True, "replayed": True,
+                "note": "Already done for this idempotency key; not repeated."}
     order = _order(order_id)
     if amount > (order["total"] or 0):
         raise BusinessToolError("REFUND_EXCEEDS_TOTAL", "Refund amount is more than the order total.")
-    entry = _record("issue_refund", order_id=order_id, amount=amount, reason=reason, customer=order["customer"])
+    entry = _record("issue_refund", order_id=order_id, amount=amount, reason=reason, customer=order["customer"],
+                    **({"idempotency_key": idempotency_key} if idempotency_key else {}))
     return {"recorded": True, "action_id": entry["action_id"], "mock": True,
             "note": "Mock refund recorded in the actions ledger only; no money moved."}
 

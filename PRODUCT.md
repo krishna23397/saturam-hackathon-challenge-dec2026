@@ -298,3 +298,12 @@ an open database made skills optional. Break-it: the terminal "ask" froze the ru
 10 identical refunds the step order changed 9 times and only the model's own judgement kept the email after the
 refund. That's the case for CH11: a durable workflow with a real approval step. Not claimed: ROI, cost in currency, a
 container-grade sandbox. See [CH10](docs/challenges/CH10.md).
+
+<!-- CH11-PRODUCT-INCREMENT -->
+## CH11 — Durable workflow with a human in the loop
+
+Who benefits: the Operations Manager (approves, rejects or edits a refund hours later; nothing waits on a terminal)
+and the Operations Executive (the same steps every time, a timeline for every run, no double refunds).
+What we measure: the kill-while-waiting drill, ten runs with the same step order, the edit-the-amount path, a timeline.
+
+Not done (stated): see the limitations in [CH11](docs/challenges/CH11.md).

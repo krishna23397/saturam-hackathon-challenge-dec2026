@@ -246,3 +246,5 @@ memory/
 actions/
 sandbox/
 reports/ch09/breakit_outbox/
+# CH11 durable workflow state
+workflows/

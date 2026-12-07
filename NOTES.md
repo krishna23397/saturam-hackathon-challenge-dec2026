@@ -694,3 +694,27 @@ harness makes no model calls; `tests/test_ch10_harness.py` (23 tests) covers it 
 Namespace sandbox, not a container (shares the kernel). Approvals are in-process. No idempotency keys on actions. MCP
 annotations are trusted. Prompt growth about 724 tokens per step (estimated). Email behaviour against a real (non-mock)
 refund result is not measured. Stretch (off-the-shelf harness SDK) not done.
+
+<!-- CH11-PRODUCT-INCREMENT -->
+## CH11 — Durable workflow with a human in the loop (measured, gpt-6.2-sol)
+
+### Done-when
+| Check (brief) | Result | Status |
+|---|---|---|
+| Kill the worker while it waits for approval, restart, approve: completes, refund exactly once | Worker killed with SIGKILL while `waiting_approval`; approved by `priya.manager`; a new worker finished it (`done`); refunds with that key: **1** (₹7,500); a second restart did nothing | Measured, passed |
+| Ten runs of the same request produce the same step order | **10/10** identical: classify > fetch_order > checks > compute_amount > route > execute_refund > notify > done (50 model calls, 8,128 tokens) | Measured, passed |
+| The edit-the-amount path works | Requested ₹8,000 → paused → manager edited to ₹6,000 → refunded **₹6,000** once | Measured, passed |
+| A timeline prints for any run | `python -m desk.workflow timeline <run>`: 14 events for the kill-drill run | Measured |
+
+### Break-it
+| Experiment (brief) | What happened (measured) | Why it matters (CH12) |
+|---|---|---|
+| "Audit all 500 orders from last quarter. Find pricing mismatches ... summarise by customer." on the CH10 agent | 30.3 s, 11,431 tokens, 4 steps, **0 orders looked up**. It said the order tool needs exact IDs and asked for an export. Order 3 vs order 300 couldn't even be compared | One agent with one context and one-at-a-time lookups can't do a wide task. CH12 splits it across agents |
+
+### Limitations
+- Stretch not done: escalation after 24 hours without approval; replay from a checkpoint with a changed prompt.
+- The approval channel is a CLI, not a web endpoint (CH15).
+- In all 10 runs the first email draft was revised (round 2). The critic is strict, which costs one extra pair of model calls per refund. Not tuned.
+- A kill inside the mock refund call itself is covered by the ledger's idempotency key (tested), not by a real payment provider.
+
+Full page: [docs/challenges/CH11.md](docs/challenges/CH11.md).

@@ -56,10 +56,15 @@ sandbox escape attempts (must fail), resume completes with exactly-once side eff
       251/251; DoD gate; tag `ch10`
 
 ## CH11 Durable workflow with a human
-- [ ] 1. Refund graph on a durable engine (own state table first, reusing Bursar's idempotent-pay pattern)
-- [ ] 2. Chaining, routing, parallel fraud and policy check, evaluator-optimiser (max 2 rounds)
-- [ ] 3. Pause, approve, reject, edit amount via CLI/endpoint
-- [ ] 4. Kill-and-resume exactly once; ten runs same order; timeline print; docs; tag `ch11`
+Outcome (PO): the manager approves, rejects or edits a refund later; the refund runs exactly once; same steps every
+time. Measure: kill-while-waiting drill, 10-run step order, edit path, timeline. Brief text: requirements.md appendix.
+- [x] 1. Refund graph on our own SQLite state table: classify, fetch, policy || fraud, compute, route, refund, notify
+- [x] 2. Patterns: prompt chaining, routing, parallelisation, evaluator-optimiser (max 2 rounds, code checks added)
+- [x] 3. Pause at approval; approve, reject or edit the amount via CLI; idempotency keys; per-step retries; timeline
+- [x] 4. Tests: 8 in `tests/test_ch11_workflow.py` (scripted model)
+- [x] 5. Live: kill drill (1 refund), 10/10 same order, edit 8,000 -> 6,000; Break-it 500-order audit (0 looked up)
+- [x] 6. Docs (challenges, decisions, learning + Word copy), NOTES Break-it, SCORECARD, PRODUCT; regression; tag `ch11`
+Not done (stated): 24-hour escalation, replay with a changed prompt, web approval endpoint.
 
 ## CH12 Multi-agent
 - [ ] 1. Orchestrator + pricing, policy, summary subagents (isolated context, budgets)

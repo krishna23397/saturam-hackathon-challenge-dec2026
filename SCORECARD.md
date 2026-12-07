@@ -552,3 +552,15 @@ See [CH09](docs/challenges/CH09.md) and `reports/ch09/cost_table.md`.
 | Cost in currency | unknown (no verified prices) |
 
 See [CH10](docs/challenges/CH10.md).
+
+<!-- CH11-PRODUCT-INCREMENT -->
+## CH11 — Durable workflow with a human in the loop
+
+| Check (brief) | Result | Status |
+|---|---|---|
+| Kill the worker while it waits for approval, restart, approve: completes, refund exactly once | Worker killed with SIGKILL while `waiting_approval`; approved by `priya.manager`; a new worker finished it (`done`); refunds with that key: **1** (₹7,500); a second restart did nothing | Measured, passed |
+| Ten runs of the same request produce the same step order | **10/10** identical: classify > fetch_order > checks > compute_amount > route > execute_refund > notify > done (50 model calls, 8,128 tokens) | Measured, passed |
+| The edit-the-amount path works | Requested ₹8,000 → paused → manager edited to ₹6,000 → refunded **₹6,000** once | Measured, passed |
+| A timeline prints for any run | `python -m desk.workflow timeline <run>`: 14 events for the kill-drill run | Measured |
+
+See [CH11](docs/challenges/CH11.md).
