@@ -67,9 +67,15 @@ time. Measure: kill-while-waiting drill, 10-run step order, edit path, timeline.
 Not done (stated): 24-hour escalation, replay with a changed prompt, web approval endpoint.
 
 ## CH12 Multi-agent
-- [ ] 1. Orchestrator + pricing, policy, summary subagents (isolated context, budgets)
-- [ ] 2. Verifier sample; A2A for the pricing auditor
-- [ ] 3. Score against the 10 planted mismatches; wall-clock and token multiple; docs; tag `ch12`
+Outcome (PO): the pricing analyst gets the audit faster with verified findings. Measure: planted found of 10,
+wall-clock and token multiple vs single agent (same 60-order sample, same model).
+- [x] 1. Orchestrator (code) + pricing, policy, summariser subagents with fresh contexts; blackboard files
+- [x] 2. Concurrency limit, per-call token cap, retry once or partial result; code verifier on a sample
+- [x] 3. Pricing auditor over A2A (agent card + JSON-RPC message/send)
+- [x] 4. Tests: 5 in `tests/test_ch12_multi_agent.py` (scripted model)
+- [x] 5. Live: 10/10 found, 2.33x faster, 0.35x tokens; Break-it one-line prompt change, token breakdown
+- [x] 6. Docs, NOTES Break-it, SCORECARD, PRODUCT; regression; tag `ch12`
+Not done (stated): 500-order run, model verifier, A2A auth/streaming, handoff and peer messaging.
 
 ## CH13 Evals and observability
 - [ ] 1. OpenTelemetry spans for model, tool, subagent calls

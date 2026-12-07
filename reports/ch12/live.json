@@ -1,0 +1,265 @@
+{
+  "audit": {
+    "orders": 60,
+    "sample": "MS-10000 + 60 orders (the 10 planted mismatches are in this range)",
+    "multi": {
+      "run": "ma-459aa067",
+      "seconds": 11.5,
+      "batches": 6,
+      "partial": [],
+      "pricing_findings": 10,
+      "policy_findings": 2,
+      "score": {
+        "planted": 10,
+        "found": 10,
+        "missed": [],
+        "false_positives": []
+      },
+      "verified_sample": [
+        {
+          "order_id": "MS-10010",
+          "line_no": 1,
+          "confirmed": true
+        },
+        {
+          "order_id": "MS-10011",
+          "line_no": 1,
+          "confirmed": true
+        },
+        {
+          "order_id": "MS-10012",
+          "line_no": 1,
+          "confirmed": true
+        },
+        {
+          "order_id": "MS-10013",
+          "line_no": 1,
+          "confirmed": true
+        },
+        {
+          "order_id": "MS-10014",
+          "line_no": 1,
+          "confirmed": true
+        }
+      ],
+      "summary": "Customer information was not provided, so findings are grouped by issue. All pricing findings are for line 1.\n- Charged 100 above catalog each: MS-10011, MS-10013, MS-10015, MS-10017, MS-10019.\n- Charged 50 below catalog each: MS-10010, MS-10012, MS-10014, MS-10016, MS-10018.\n- Cancelled but still have nonzero totals: MS-10007, MS-10009. Amounts not provided.",
+      "blackboard": "reports/ch12/blackboard/ma-459aa067"
+    },
+    "single": {
+      "seconds": 26.8,
+      "score": {
+        "planted": 10,
+        "found": 10,
+        "missed": [],
+        "false_positives": []
+      },
+      "findings": 10
+    },
+    "multi_tokens": 16789,
+    "single_tokens": 47939,
+    "token_multiple": 0.35,
+    "speedup": 2.33,
+    "tokens_by_agent": {
+      "a2a-pricing-batch-0": {
+        "calls": 1,
+        "input": 904,
+        "output": 9,
+        "seconds": 2.79
+      },
+      "a2a-pricing-batch-1": {
+        "calls": 1,
+        "input": 1369,
+        "output": 433,
+        "seconds": 3.92
+      },
+      "a2a-pricing-batch-2": {
+        "calls": 1,
+        "input": 1246,
+        "output": 9,
+        "seconds": 1.69
+      },
+      "a2a-pricing-batch-3": {
+        "calls": 1,
+        "input": 1248,
+        "output": 9,
+        "seconds": 2.03
+      },
+      "a2a-pricing-batch-4": {
+        "calls": 1,
+        "input": 1114,
+        "output": 9,
+        "seconds": 2.34
+      },
+      "a2a-pricing-batch-5": {
+        "calls": 1,
+        "input": 1200,
+        "output": 9,
+        "seconds": 1.41
+      },
+      "policy-0": {
+        "calls": 1,
+        "input": 1292,
+        "output": 265,
+        "seconds": 4.49
+      },
+      "policy-1": {
+        "calls": 1,
+        "input": 1287,
+        "output": 32,
+        "seconds": 2.79
+      },
+      "policy-2": {
+        "calls": 1,
+        "input": 1289,
+        "output": 149,
+        "seconds": 2.49
+      },
+      "policy-3": {
+        "calls": 1,
+        "input": 1315,
+        "output": 171,
+        "seconds": 2.22
+      },
+      "policy-4": {
+        "calls": 1,
+        "input": 1277,
+        "output": 33,
+        "seconds": 1.42
+      },
+      "policy-5": {
+        "calls": 1,
+        "input": 1290,
+        "output": 171,
+        "seconds": 2.62
+      },
+      "summariser": {
+        "calls": 1,
+        "input": 511,
+        "output": 148,
+        "seconds": 2.14
+      }
+    },
+    "a2a_card": {
+      "name": "meridian-pricing-auditor",
+      "description": "Compares order-line prices with the catalogue.",
+      "version": "1.0.0",
+      "protocolVersion": "0.3.0",
+      "capabilities": {
+        "streaming": false
+      },
+      "defaultInputModes": [
+        "application/json"
+      ],
+      "defaultOutputModes": [
+        "application/json"
+      ],
+      "skills": [
+        {
+          "id": "price-audit",
+          "name": "Price audit",
+          "description": "You are a pricing auditor. For each order line compare unit_price with catalog_price. Report every line where they diffe",
+          "tags": [
+            "pricing",
+            "audit"
+          ]
+        }
+      ],
+      "url": "http://127.0.0.1:40579/"
+    },
+    "at": "2026-12-07T05:12:13.647697+00:00"
+  },
+  "breakit": {
+    "changed_line": "Report every line where they differ. -> Report lines where they differ significantly.",
+    "score": {
+      "planted": 10,
+      "found": 10,
+      "missed": [],
+      "false_positives": []
+    },
+    "missed_by_subagent": {},
+    "tokens": 17060,
+    "tokens_by_agent": {
+      "policy-0": {
+        "calls": 1,
+        "input": 1292,
+        "output": 255,
+        "seconds": 4.08
+      },
+      "policy-1": {
+        "calls": 1,
+        "input": 1287,
+        "output": 32,
+        "seconds": 2.54
+      },
+      "policy-2": {
+        "calls": 1,
+        "input": 1289,
+        "output": 138,
+        "seconds": 2.15
+      },
+      "policy-3": {
+        "calls": 1,
+        "input": 1315,
+        "output": 187,
+        "seconds": 3.58
+      },
+      "policy-4": {
+        "calls": 1,
+        "input": 1277,
+        "output": 111,
+        "seconds": 2.36
+      },
+      "policy-5": {
+        "calls": 1,
+        "input": 1290,
+        "output": 261,
+        "seconds": 4.01
+      },
+      "pricing-0": {
+        "calls": 1,
+        "input": 904,
+        "output": 9,
+        "seconds": 2.02
+      },
+      "pricing-1": {
+        "calls": 1,
+        "input": 1369,
+        "output": 478,
+        "seconds": 4.45
+      },
+      "pricing-2": {
+        "calls": 1,
+        "input": 1246,
+        "output": 9,
+        "seconds": 1.86
+      },
+      "pricing-3": {
+        "calls": 1,
+        "input": 1248,
+        "output": 9,
+        "seconds": 1.14
+      },
+      "pricing-4": {
+        "calls": 1,
+        "input": 1114,
+        "output": 9,
+        "seconds": 0.83
+      },
+      "pricing-5": {
+        "calls": 1,
+        "input": 1200,
+        "output": 9,
+        "seconds": 1.28
+      },
+      "summariser": {
+        "calls": 1,
+        "input": 517,
+        "output": 205,
+        "seconds": 3.58
+      }
+    },
+    "seconds": 12.9,
+    "blackboard": "reports/ch12/blackboard/ma-4bafbf90",
+    "at": "2026-12-07T05:12:26.614010+00:00"
+  }
+}

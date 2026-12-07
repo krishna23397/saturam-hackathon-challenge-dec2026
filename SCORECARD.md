@@ -564,3 +564,14 @@ See [CH10](docs/challenges/CH10.md).
 | A timeline prints for any run | `python -m desk.workflow timeline <run>`: 14 events for the kill-drill run | Measured |
 
 See [CH11](docs/challenges/CH11.md).
+
+<!-- CH12-PRODUCT-INCREMENT -->
+## CH12 — Multi-agent audit
+
+| Check (brief) | Result | Status |
+|---|---|---|
+| The audit completes; how many of the 10 planted mismatches it found | Multi-agent **10/10**, 0 false positives, verifier confirmed 5/5 sampled; pricing auditor called **over A2A**. Single agent also 10/10 | Measured, passed |
+| Wall-clock clearly better than single agent | **11.5 s vs 26.8 s (2.33x faster)** | Measured, passed |
+| Token-cost multiple stated honestly | Multi 16,789 vs single 47,939 tokens = **0.35x**. The brief expects several times more. Ours is cheaper because the single agent re-reads its growing history on each of 6 batches, while each subagent sees only its batch | Measured; differs from the brief's expectation, reason given |
+
+See [CH12](docs/challenges/CH12.md).

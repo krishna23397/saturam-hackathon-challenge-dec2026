@@ -307,3 +307,13 @@ and the Operations Executive (the same steps every time, a timeline for every ru
 What we measure: the kill-while-waiting drill, ten runs with the same step order, the edit-the-amount path, a timeline.
 
 Not done (stated): see the limitations in [CH11](docs/challenges/CH11.md).
+
+<!-- CH12-PRODUCT-INCREMENT -->
+## CH12 — Multi-agent audit
+
+Who benefits: the Finance and Pricing Analyst (a pricing audit that finishes faster, with findings re-checked against
+the database). What we measure: planted mismatches found (of 10), wall-clock and tokens against a single agent on the
+same orders and model. Scope: a labelled sample of **60 orders (MS-10000 to MS-10059)**, which contains all 10 planted
+mismatches; not the full 500 (cost rule).
+
+Not done (stated): see the limitations in [CH12](docs/challenges/CH12.md).

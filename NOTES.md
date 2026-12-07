@@ -718,3 +718,30 @@ refund result is not measured. Stretch (off-the-shelf harness SDK) not done.
 - A kill inside the mock refund call itself is covered by the ledger's idempotency key (tested), not by a real payment provider.
 
 Full page: [docs/challenges/CH11.md](docs/challenges/CH11.md).
+
+<!-- CH12-PRODUCT-INCREMENT -->
+## CH12 — Multi-agent audit (measured, gpt-6.2-sol)
+
+### Done-when
+| Check (brief) | Result | Status |
+|---|---|---|
+| The audit completes; how many of the 10 planted mismatches it found | Multi-agent **10/10**, 0 false positives, verifier confirmed 5/5 sampled; pricing auditor called **over A2A**. Single agent also 10/10 | Measured, passed |
+| Wall-clock clearly better than single agent | **11.5 s vs 26.8 s (2.33x faster)** | Measured, passed |
+| Token-cost multiple stated honestly | Multi 16,789 vs single 47,939 tokens = **0.35x**. The brief expects several times more. Ours is cheaper because the single agent re-reads its growing history on each of 6 batches, while each subagent sees only its batch | Measured; differs from the brief's expectation, reason given |
+
+### Break-it
+| Experiment (brief) | What happened (measured) | Lesson |
+|---|---|---|
+| Change one line of the orchestrator prompt | "Report every line where they differ" → "Report lines where they differ significantly": still **10/10**, 17,060 tokens, 12.9 s | No worse this time; we only know because code scores every run against ground truth |
+| It missed planted errors: which subagent, which step, why? | No misses in either run. Each batch's findings are a separate blackboard file, so a miss maps to one subagent and one batch in seconds | Per-subagent reports make misses traceable |
+| Where did the tokens go? | 6 policy auditors ≈1,290 input tokens each (the policy text is resent per batch); pricing auditors 900–1,370 input each; batches with no mismatch answered in 9 output tokens; summariser 722 | The repeated policy text is the main cost: send a short policy digest once |
+
+### Limitations
+- 60-order labelled sample, not 500 orders.
+- The verifier is code, not an independent model.
+- A2A is minimal: no auth, no streaming, no SDK, localhost only.
+- The policy auditor's 2 findings (cancelled orders MS-10007 and MS-10009 with non-zero totals) have no ground truth, so they aren't scored.
+- Stretch not done: handoff to a specialist, subagents messaging each other.
+- A price diff is something code can do exactly. The LLM auditors here demonstrate the pattern. In production a deterministic diff should run first.
+
+Full page: [docs/challenges/CH12.md](docs/challenges/CH12.md).
