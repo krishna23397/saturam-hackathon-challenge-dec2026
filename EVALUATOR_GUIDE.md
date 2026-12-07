@@ -110,3 +110,4 @@ It listens on `127.0.0.1` only, so there is no public URL and no new firewall po
 `cd ~/desk && setsid nohup .venv/bin/python desk_ui.py > ~/desk-state/ui.log 2>&1 < /dev/null &`
 Limits: no login (the SSH key is the access control), 50 model calls per process, it does not survive a reboot
 (no systemd unit yet), classification only (no approvals screen).
+**Step-by-step usage with examples, the Git URL and all tags: `USER_GUIDE.md`.**
