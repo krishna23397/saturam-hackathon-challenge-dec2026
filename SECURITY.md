@@ -57,3 +57,12 @@ One page with every security control in this solution: what it is, where it live
 ## 5. Access for evaluators
 Access is issued by the owner, not published here. Revoke by removing the key from the VM's `authorized_keys`.
 Never share the owner key (`~/.ssh/desk_azure`).
+## 6. Web UI controls (`desk_ui.py`)
+| Policy | How | Status |
+|---|---|---|
+| Not exposed to the internet | binds `127.0.0.1:8080`; reached only through an SSH tunnel; ufw and NSG unchanged | Applied |
+| Keys can't be run up | 50 real model calls per process cap; input limited to 1,000 characters | Applied |
+| No injection into the page | all output HTML-escaped; Content-Security-Policy `default-src 'none'`; `nosniff` | Applied |
+| No file browsing | only `reports/**/*.json` and the two policy pages can be viewed (path checked) | Applied |
+| No secrets in errors or logs | errors show only the exception type; request bodies are not logged | Applied |
+| Login, HTTPS, systemd unit, approvals screen | — | **Not done** (the SSH key is the login) |

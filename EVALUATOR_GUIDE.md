@@ -98,3 +98,15 @@ Mock actions only: refunds and cancellations are written to `actions/ledger.json
 `NOTES.md` (Break-it per challenge), `SCORECARD.md`, `PRODUCT.md`, `docs/DIFFERENTIATORS.md`.
 
 **Security policies: see `SECURITY.md` (every control, its status and evidence).**
+
+## 11. Web UI (optional, private)
+A minimal page (`desk_ui.py`, standard library only) for asking Desk with one real model call, reading the measured
+reports in `reports/ch1*/`, and reading this guide and `SECURITY.md`.
+```bash
+ssh -i <your-key> -L 8080:localhost:8080 azureuser@20.106.230.40    # keep this open
+# then open http://localhost:8080 in your browser
+```
+It listens on `127.0.0.1` only, so there is no public URL and no new firewall port. If it is not running:
+`cd ~/desk && setsid nohup .venv/bin/python desk_ui.py > ~/desk-state/ui.log 2>&1 < /dev/null &`
+Limits: no login (the SSH key is the access control), 50 model calls per process, it does not survive a reboot
+(no systemd unit yet), classification only (no approvals screen).
