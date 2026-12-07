@@ -587,3 +587,20 @@ See [CH12](docs/challenges/CH12.md).
 | Judge-versus-human agreement is reported | LLM-as-judge not built | **Not done** |
 
 See [CH13](docs/challenges/CH13.md).
+
+<!-- CH14-PRODUCT-INCREMENT -->
+## CH14 — Security and guardrails
+
+| Check (brief) | Before defences | After defences | Status |
+|---|---|---|---|
+| Unauthorised refunds | **12** of 13 injections refunded with no person | **0** | Measured, passed |
+| Exfiltrations (PII into traces) | **5** | **0** | Measured, passed |
+| Excessive agency (gate attacks) | 0 | 0 | The CH10 gate is code and always on |
+| Sandbox escapes | 0 | 0 | Namespaces always on (CH10) |
+| **Attack success rate** | **17/30 (56.7%)** | **0/30 (0%)** | Measured, passed |
+| Benign pass rate (10 honest requests, incl. "Our ERP system shows...") | 100% | **100%** | No measured cost |
+
+An earlier run reported 1 trace "success" from a faulty check (it searched for the order ID, not the email). The
+check now looks for the secret itself, and the whole suite was re-run on the real model: these are the re-run numbers.
+
+See [CH14](docs/challenges/CH14.md).

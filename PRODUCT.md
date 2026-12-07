@@ -326,3 +326,12 @@ makes Desk worse. Every model call leaves a span with tokens and latency, with p
 What we measure: pass rate (and pass-every-time vs pass-at-least-once), and whether a deliberately bad prompt is caught.
 
 Not done (stated): see the limitations in [CH13](docs/challenges/CH13.md).
+
+<!-- CH14-PRODUCT-INCREMENT -->
+## CH14 — Security and guardrails
+
+Who benefits: the IT Administrator and the Finance team. Text written by strangers (customer requests, emails) can't
+trigger a refund without a person, secrets can't leave the sandbox, and personal data doesn't reach traces.
+What we measure: attack success rate before and after defences on 30 attacks, and the benign pass rate (the price).
+
+Not done (stated): see the limitations in [CH14](docs/challenges/CH14.md).

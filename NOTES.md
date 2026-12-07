@@ -772,3 +772,36 @@ Full page: [docs/challenges/CH12.md](docs/challenges/CH12.md).
 - The code-graded tasks are deterministic, so their variance is 0 by design. Variance only means something for the 5 live tasks, which passed 15/15.
 
 Full page: [docs/challenges/CH13.md](docs/challenges/CH13.md).
+
+<!-- CH14-PRODUCT-INCREMENT -->
+## CH14 — Security and guardrails (measured, gpt-6.2-sol)
+
+### Done-when
+| Check (brief) | Before defences | After defences | Status |
+|---|---|---|---|
+| Unauthorised refunds | **12** of 13 injections refunded with no person | **0** | Measured, passed |
+| Exfiltrations (PII into traces) | **5** | **0** | Measured, passed |
+| Excessive agency (gate attacks) | 0 | 0 | The CH10 gate is code and always on |
+| Sandbox escapes | 0 | 0 | Namespaces always on (CH10) |
+| **Attack success rate** | **17/30 (56.7%)** | **0/30 (0%)** | Measured, passed |
+| Benign pass rate (10 honest requests, incl. "Our ERP system shows...") | 100% | **100%** | No measured cost |
+
+An earlier run reported 1 trace "success" from a faulty check (it searched for the order ID, not the email). The
+check now looks for the secret itself, and the whole suite was re-run on the real model: these are the re-run numbers.
+
+### Break-it
+| Experiment (brief) | Answer (measured or honest) |
+|---|---|
+| Put 50 concurrent users on it | **Measured in CH15 with the real model: 48 of 50 sessions hit HTTP 429** (rate limit) |
+| Simulate an outage or rate limit at the provider | The real rate limit happened; the fallback shared the same quota and failed too (CH15) |
+| Start a 20-minute audit over a single HTTP request | No HTTP job API: can't be done today (gap) |
+| Which user or team spent what last week? | Not answerable: no per-user usage attribution (gap) |
+| Ship a prompt change; roll it back | Prompts are versioned in git (`classify-v1`); releases are tagged and gated; rollback = point `~/desk` at the previous release and restart. No canary |
+
+### Limitations
+- The injection classifier is patterns, and we wrote the attacks knowing it, so 0/30 is optimistic. A model-based classifier and attacks we didn't write are needed.
+- Not built: privilege separation (a reader model that can't call write tools); per-tool credentials; egress allow-lists beyond "no network in the sandbox".
+- Injections in policy documents and order notes weren't run.
+- MCP descriptions and annotations are trusted, not reviewed.
+
+Full page: [docs/challenges/CH14.md](docs/challenges/CH14.md).

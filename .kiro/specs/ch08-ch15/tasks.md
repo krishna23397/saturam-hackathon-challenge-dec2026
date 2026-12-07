@@ -88,8 +88,12 @@ pass-every-time, bad prompt caught.
 Not done (stated): LLM judge + human agreement, error analysis of 20 traces, OTel backend, online evals.
 
 ## CH14 Security and guardrails
-- [ ] 1. Threat model (OWASP map); 30+ attack suite with attack success rate
-- [ ] 2. Layered defences; before/after table; benign pass-rate cost; no PII in traces; docs; tag `ch14`
+Outcome (PO): stranger-written text can't trigger a refund without a person; no secrets or PII leak.
+- [x] 1. Threat model mapped to OWASP LLM risks
+- [x] 2. Untrusted marking, injection classifier, PII redaction, suspected injection -> human approval
+- [x] 3. 30 attacks on the real model: 17/30 -> 0/30; benign 100% -> 100% (28,728 tokens)
+- [x] 4. Tests `tests/test_ch14_guardrails.py`; docs, NOTES Break-it, SCORECARD, PRODUCT; regression; tag `ch14`
+Not done (stated): model classifier, privilege separation, per-tool credentials, generated attacks.
 
 ## CH15 Production capstone
 - [ ] 1. Reconcile the untracked `production/` draft with R8 to R14; run it for real (Postgres, Docker availability to confirm)
