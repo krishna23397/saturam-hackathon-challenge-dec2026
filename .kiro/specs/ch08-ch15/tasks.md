@@ -96,9 +96,13 @@ Outcome (PO): stranger-written text can't trigger a refund without a person; no 
 Not done (stated): model classifier, privilege separation, per-tool credentials, generated attacks.
 
 ## CH15 Production capstone
-- [ ] 1. Reconcile the untracked `production/` draft with R8 to R14; run it for real (Postgres, Docker availability to confirm)
-- [ ] 2. Load (50), chaos (provider, worker), tenant isolation, cost report, eval-gated deploy, runbook, diagram
-- [ ] 3. Mark each "Done when" as verified or not, honestly; docs; tag `ch15`
+Outcome (PO): Desk runs on the company cloud, hardened, with self-healing workers, rollback and release gates.
+Measure: the brief's Done-when list with real model calls, targets set in advance.
+- [x] 1. Azure VM in the company resource group, hardened (docs/CLOUD_SECURITY.md); worker under systemd
+- [x] 2. Thin gateway with provider failover; tenant-isolated memory; CI gate and deploy scripts
+- [x] 3. Real-model load (50) and chaos test measured; targets NOT met (HTTP 429), documented with the fix
+- [x] 4. Evaluator guide; docs, NOTES, SCORECARD, PRODUCT; regression; tag `ch15`
+Not done (stated): job API/SSE, Postgres/Redis, request queue, budgets and cost report, canary, dashboards.
 
 ## Cross-cutting
 - [ ] Plain-language learning guide covering all 15 challenges (`docs/learning/`, template in steering `#learning-docs`)

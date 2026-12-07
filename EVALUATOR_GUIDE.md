@@ -7,16 +7,19 @@ the docs is from a recorded run (`reports/chNN/`). Where something is not done o
 | Item | Status |
 |---|---|
 | CH01–CH12 | Built, tested, live-run on the real model (Azure gpt-6.2-sol), committed, tagged `ch01`–`ch12` |
-| CH13 Evals | Built and measured (real model for the live part); docs/tag pending at hand-over |
-| CH14 Guardrails | Built and measured; **the reported red-team run used the scripted test model** for the workflow attacks (a live re-run is scripted in `desk/redteam.py`). 1 trace-PII "success" was a faulty check (it looked for an order ID, not the email); fix noted, not re-run |
-| CH15 Production | Partial (about 45%): gateway failover, tenant isolation, deploy and CI files. **Load test used the scripted model** (engine only, not provider latency) |
-| VM deploy | Scripts in `deploy/azure/`. **Not yet executed by us on this VM** at the time of writing; steps below |
+| CH13 Evals | Tagged `ch13`. Real model: live tasks 15/15, gate PASS; a deliberately bad prompt → gate FAIL (exit 1) |
+| CH14 Guardrails | Tagged `ch14`. Real model, 30 attacks: 17/30 succeeded before defences → 0/30 after; benign 100% → 100% |
+| CH15 Production | Tagged `ch15`, **partial**. Real-model load test **failed**: 48/50 sessions hit HTTP 429 (Azure rate limit); failover 18/20 failed (same quota). Tenant isolation passed. Fix identified: request queue + second deployment |
+| VM deploy | **Deployed and hardened** (see section 9). 36/36 smoke tests passed on the VM. The worker runs under systemd as `azureuser` |
 
 ## 2. Connect
 ```bash
-ssh -i ~/.ssh/desk_azure azureuser@20.106.230.40
+ssh -i ~/.ssh/desk_azure azureuser@20.106.230.40      # ask the team for access; your public key is added for you
 cd ~/desk && source .venv/bin/activate
+python -c "from desk.workflow import AzureJudge; j=AzureJudge(); print(j.classify('Refund Rs 500 on MS-10000, cracked'))"
 ```
+The last line makes one real model call. If it shows `RateLimitError` (HTTP 429), the Azure quota is busy: wait a
+minute and retry (this is the CH15 finding).
 Only port 22 should be open (key login only). The app has no public web port; you use it from the shell.
 
 ## 3. If the app is not installed yet (5 minutes)

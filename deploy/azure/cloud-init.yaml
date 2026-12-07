@@ -1,0 +1,30 @@
+#cloud-config
+# CH15: first boot of the Desk VM. The worker is enabled but only starts after .env is copied (no secrets here).
+package_update: true
+packages: [python3.12-venv, python3-pip, git, sqlite3, build-essential]
+write_files:
+  - path: /etc/systemd/system/desk-worker.service
+    content: |
+      [Unit]
+      Description=Desk refund workflow worker (CH11, durable: resumes from saved state)
+      After=network-online.target
+      ConditionPathExists=/home/azureuser/desk/.env
+      [Service]
+      User=azureuser
+      WorkingDirectory=/home/azureuser/desk
+      ExecStart=/home/azureuser/desk/.venv/bin/python -m desk.workflow worker
+      Restart=always
+      RestartSec=5
+      [Install]
+      WantedBy=multi-user.target
+  - path: /etc/sysctl.d/60-desk-userns.conf
+    content: |
+      # CH10 sandbox uses unprivileged user namespaces (Ubuntu 24.04 restricts them by default)
+      kernel.apparmor_restrict_unprivileged_userns=0
+runcmd:
+  - sysctl --system
+  - sudo -u azureuser git clone --branch __DESK_TAG__ https://github.com/krishna23397/saturam-hackathon-challenge-dec2026.git /home/azureuser/desk
+  - sudo -u azureuser python3 -m venv /home/azureuser/desk/.venv
+  - sudo -u azureuser /home/azureuser/desk/.venv/bin/pip install -r /home/azureuser/desk/requirements.txt
+  - systemctl daemon-reload
+  - systemctl enable desk-worker

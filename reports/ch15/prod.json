@@ -1,0 +1,44 @@
+{
+  "model_tokens": 12271,
+  "model_calls": 85,
+  "targets": {
+    "sessions": 50,
+    "p95_ms": 60000,
+    "errors": 0
+  },
+  "load": {
+    "label": "normal (real Azure model)",
+    "sessions": 50,
+    "wall_seconds": 30.1,
+    "errors": 48,
+    "error_kinds": [
+      "error:RateLimitError"
+    ],
+    "p50_ms": 0.0,
+    "p95_ms": 0.0,
+    "met_target": false
+  },
+  "failover": {
+    "label": "primary provider down",
+    "sessions": 20,
+    "wall_seconds": 15.7,
+    "errors": 18,
+    "error_kinds": [
+      "error:RuntimeError"
+    ],
+    "p50_ms": 0.0,
+    "p95_ms": 9403.4,
+    "met_target": false,
+    "failovers": 135,
+    "answered_by": [
+      "secondary"
+    ]
+  },
+  "isolation": {
+    "tenant_a_sees": 1,
+    "tenant_b_sees": 0,
+    "bad_ids_accepted": [],
+    "passed": true
+  },
+  "refunds_recorded": 57
+}

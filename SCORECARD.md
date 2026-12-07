@@ -604,3 +604,17 @@ An earlier run reported 1 trace "success" from a faulty check (it searched for t
 check now looks for the secret itself, and the whole suite was re-run on the real model: these are the re-run numbers.
 
 See [CH14](docs/challenges/CH14.md).
+
+<!-- CH15-PRODUCT-INCREMENT -->
+## CH15 — Capstone: Desk in production (partial)
+
+| Check (brief) | Result | Status |
+|---|---|---|
+| Load test meets targets set in advance (50 sessions, p95 ≤ 60 s, 0 errors) | **48 of 50 sessions failed with HTTP 429** (Azure rate limit) in 30.1 s; 85 model calls, 12,271 tokens | **Measured, failed** |
+| Provider failover with no user-visible errors | Primary down (simulated) → fallback to the real Azure deployment: 135 failovers, but **18 of 20 sessions failed** (the fallback has the same quota and was already throttled) | **Measured, failed** |
+| A long job survives a worker restart | CH11 kill drill: SIGKILL while waiting, completed once | Measured (CH11) |
+| A per-tenant cost report exists | not built | **Not done** |
+| Tenant A can't retrieve tenant B's memories | B sees 0 of A's facts; 0 of 4 bad tenant ids accepted | Measured, passed (memory only) |
+| Deploy is one command; the eval gate blocks a bad release | Deployed and hardened on the VM; 36/36 smoke tests on the VM; the gate fails on a bad prompt (CH13) | Partly: the VM deploy used our deploy script without the gate step |
+
+See [CH15](docs/challenges/CH15.md).

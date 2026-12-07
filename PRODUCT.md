@@ -335,3 +335,12 @@ trigger a refund without a person, secrets can't leave the sandbox, and personal
 What we measure: attack success rate before and after defences on 30 attacks, and the benign pass rate (the price).
 
 Not done (stated): see the limitations in [CH14](docs/challenges/CH14.md).
+
+<!-- CH15-PRODUCT-INCREMENT -->
+## CH15 — Capstone: Desk in production (partial)
+
+Who benefits: the IT Administrator. Desk runs on a hardened Azure VM in the company resource group, with a self-healing
+worker, one-step rollback and release gates. What we measure: the brief's Done-when list, with real model calls, and
+targets set before running (50 sessions, p95 ≤ 60 s, 0 errors).
+
+Not done (stated): see the limitations in [CH15](docs/challenges/CH15.md).
