@@ -1,0 +1,58 @@
+name: decide_findings
+version: "0.1.0"
+summary: >
+  Applies the Statement 3 deduction finding rules in their fixed order (no agreement, duplicate, outside
+  dates, wrong stores, insufficient evidence, below compliance, over fee, otherwise valid) with exact INR
+  arithmetic, computes the disputable amount, routes each case under the auto-filing limit and cites the
+  evidence for every decision.
+use_when:
+  - Deductions are matched to agreements and you need the binding finding, reason, amount and route.
+  - Decisions must be reproducible and explainable rule by rule, with no model involved.
+not_when:
+  - You need to read agreements or match references (use extract_terms, resolve_amendments, match_deductions).
+  - The business rules differ from Statement 3 (they are code here, not settings).
+inputs:
+  deductions_table: clean deductions (default deductions)
+  matches_table: clean matches from match_deductions (default deduction_matches)
+  terms_table: clean effective terms (default effective_terms)
+  visits_table: clean interpreted visits with note-contradiction flags (default visits_interpreted)
+  sales_summary_table: optional kpi sales summary, attached as supporting evidence only (default promo_sales_summary)
+  findings_table: clean table to write (default findings)
+  issues_table: kpi issues table (default issues_decide_findings)
+outputs:
+  deductions: decided count
+  by_finding / by_route: counts
+  auto_filed_amount_inr: total disputable amount that would be filed automatically
+  complete: false when an input table is missing
+  store tables: "clean.<findings_table> rows: deduction_id, agreement_ids, finding, reason, disputable_amount, route, route_reason, decisive_rule, trace, evidence, facts, supporting"
+settings:
+  auto_file_limit_inr:
+    type: decimal > 0
+    default: "200000"
+    description: Filing limit from meta.json params; a dispute is filed automatically only at or below it.
+  display_field / price_field / share_field / stock_field:
+    type: str
+    default: display_present / promo_price_seen / shelf_share_pct / out_of_stock
+    description: Visit fields holding the original observations.
+  contradict_display_field / contradict_price_field:
+    type: str
+    default: notes_contradict_display / notes_contradict_price
+    description: Flags from interpret_field_notes; a flagged true checkbox does not show the mechanic.
+  max_visit_citations:
+    type: int
+    default: "10"
+    description: Most non-complying visits cited for a below-compliance decision.
+reads:
+  - run-scoped clean deductions, matches, effective terms and visits; optional kpi sales summary
+writes:
+  - run-scoped clean findings and kpi issues only; never the outbox
+needs_approval: false
+dry_run: Identical in dry run and live run; routing says what would be filed, nothing is sent.
+model_use:
+  uses_model: false
+  purpose: none (financial decisions are deterministic code)
+  expected_cost: "0"
+failure_mode: >
+  Deductions without a date, period or amount are reported and left to the analyst. Matches flagged
+  needs_analyst, agreements with missing terms and missing tables route the case to the analyst with a
+  route_reason; the rule result is kept as the finding. The engine never raises on bad data.

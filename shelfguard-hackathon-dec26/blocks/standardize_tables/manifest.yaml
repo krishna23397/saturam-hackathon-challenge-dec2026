@@ -1,0 +1,67 @@
+name: standardize_tables
+version: "0.1.0"
+summary: >
+  Turns raw string tables into typed clean tables using a schema given in settings: dates, Monday weeks,
+  exact decimals, three-valued booleans, pipe lists and verbatim text, with reference, ownership and
+  format checks. Original values are kept beside every typed value and only key defects are quarantined.
+use_when:
+  - You have raw CSV tables (from capture_raw) and need typed, validated tables for later steps.
+  - Empty cells must stay "no value" and must never silently become false or zero.
+  - Business records that look odd (repeats, unknown references) must be kept and only reported.
+not_when:
+  - You need business decisions (findings, thresholds, routes); this block applies no business rules.
+  - The data is free text that needs interpretation (use a note or document reader instead).
+inputs:
+  tables: raw table names to standardise, in any order (references are checked after all are typed)
+  include_meta: also type meta into clean.run_meta
+  meta_table: raw table holding meta (default meta)
+  issues_table: kpi table for issues (default issues_standardize_tables)
+  quarantine_table: clean table for quarantined rows (default quarantine)
+outputs:
+  tables: rows in, clean and quarantined per table
+  issue_counts: number of issues by severity
+  complete: false when a requested table was missing
+  issues: data-quality issues (format, range, reference, ownership, key defects)
+  store tables: clean.<table>, clean.run_meta, clean.agreement_documents, clean.<quarantine_table>, kpi.<issues_table>
+settings:
+  schemas:
+    type: mapping table -> TableSchema (primary_key, columns with type/required/ref/range/month checks, derived_month, unique_owner, list_owner, not_after_as_of)
+    default: none (required)
+    description: The data contract; Statement 3 uses usecase/config/statement3_schema.yaml.
+  list_separator:
+    type: str
+    default: "|"
+    description: Separator for list cells.
+  true_token:
+    type: str
+    default: "true"
+    description: Canonical true token; case variants are accepted with an info issue.
+  false_token:
+    type: str
+    default: "false"
+    description: Canonical false token.
+  meta:
+    type: MetaChecks (statement, required_params, numeric_params)
+    default: no checks
+    description: Checks applied to meta.json.
+  documents_table:
+    type: str or null
+    default: documents
+    description: Raw documents table to inventory into clean.agreement_documents (null to skip).
+  documents_source:
+    type: str
+    default: agreements
+    description: Source name used in issues about documents.
+reads:
+  - run-scoped raw layer tables and the data-store header of each table; never the answer key
+writes:
+  - run-scoped clean layer tables and one kpi issues table; nothing outside the run
+needs_approval: false
+dry_run: Identical in dry run and live run; it only writes run-scoped data-store tables.
+model_use:
+  uses_model: false
+  purpose: none
+  expected_cost: "0"
+failure_mode: >
+  Never raises on bad data: unusable values become None with an error issue, odd but usable values
+  are kept with a warning, and rows with an empty or repeated primary key are quarantined in full.

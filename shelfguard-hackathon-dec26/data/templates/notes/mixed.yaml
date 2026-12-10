@@ -1,0 +1,33 @@
+# Mixed Tamil-English (romanised) rep notes by category (spec 01 DF-R6.4).
+positive:
+  - "ellam correct ah irukku"
+  - "offer nalla poguthu"
+  - "setup ready sir"
+negative_display:
+  - "display illa"
+  - "innum display podala"
+  - "NutriVale stand illa"
+  - "display innum vekkavillai"
+  - "end cap vera brand ku kuduthutanga"
+  - "stand store room la irukku"
+  - "unit box la ye irukku, open pannala"
+  - "munnadi vera company stack than"
+negative_price:
+  - "offer price illa"
+  - "discount illa"
+  - "bill la full rate than"
+  - "offer rate apply pannala"
+  - "pazhaya rate tag than shelf la"
+  - "counter la kammi rate kudukala"
+stock:
+  - "stock illa"
+  - "stock theernthu pochu"
+  - "shelf kaali ah irukku"
+unrelated:
+  - "manager illa"
+  - "kadai busy ah irukku"
+  - "mazhai, customer kammi"
+ambiguous:
+  - "konjam display"
+  - "display paadhi than"
+  - "konjam price tag pazhaya"

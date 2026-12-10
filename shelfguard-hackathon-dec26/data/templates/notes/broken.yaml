@@ -1,0 +1,32 @@
+# Broken-English rep notes by category (spec 01 DF-R6.4).
+positive:
+  - "all is put correct"
+  - "promo going nice sir"
+  - "everything is ok as told"
+negative_display:
+  - "display not put sir"
+  - "no display put this week"
+  - "display yet to do they said"
+  - "stand not keeping in front"
+  - "endcap they giving other company"
+  - "our unit they keep inside godown"
+  - "front place other brand only"
+negative_price:
+  - "normal price only"
+  - "price not reduced"
+  - "offer rate not coming in bill"
+  - "customer paying full amount only"
+  - "old rate tag still hanging"
+  - "cashier not giving the less rate"
+stock:
+  - "stock over"
+  - "stock finish sir"
+  - "no stock coming"
+unrelated:
+  - "manager gone for lunch"
+  - "store closing early today"
+  - "owner not there"
+ambiguous:
+  - "display half half only"
+  - "price some places old some new"
+  - "little bit setup done"

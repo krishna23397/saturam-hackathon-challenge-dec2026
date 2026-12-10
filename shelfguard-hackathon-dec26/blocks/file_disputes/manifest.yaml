@@ -1,0 +1,50 @@
+name: file_disputes
+version: "0.1.0"
+summary: >
+  Final deterministic routing guard and local-only filing: files invalid or partial deductions automatically
+  when the disputable amount is within the INR limit and the evidence is verified, sends every other open
+  case to the analyst exception queue with a reason, and audits each decision idempotently.
+use_when:
+  - Findings and evidence checks exist and disputes should be filed within limits, without an approval step.
+  - You need a dry-run plan of what would be filed (make eval, make demo).
+not_when:
+  - You need to decide findings or verify evidence (use decide_findings, verify_evidence).
+  - Actions must reach a real retailer system (this block only writes to the local outbox).
+inputs:
+  packs_table: clean evidence packs (default evidence_packs)
+  checks_table: clean evidence checks (default evidence_checks)
+  routes_table: clean table to write (default dispute_routes)
+  audit_table: kpi audit table to write (default filing_audit)
+outputs:
+  deductions: routed count
+  by_route: counts for auto_filed, analyst, none
+  auto_filed_amount_inr: disputable total routed auto_filed (eligible, not recovered)
+  planned_writes / performed_writes: outbox writes planned and actually performed (0 in dry run)
+  conflicts: outbox items refused because a different payload already exists
+  dry_run: whether the run was a dry run
+  complete: false when an input table is missing
+  store tables: "clean.<routes_table> rows: deduction_id, route, route_reason; kpi.<audit_table> rows: deduction_id, action, route, reason, idempotency_key, outbox_target, performed, dry_run"
+settings:
+  auto_file_limit_inr:
+    type: decimal > 0
+    default: "200000"
+    description: Filing limit from meta.json params; filed automatically only at or below it.
+  write_analyst_queue:
+    type: bool
+    default: "true"
+    description: Also write analyst_queue/<deduction_id>.json items for exceptions in a live run.
+reads:
+  - run-scoped clean evidence packs and evidence checks
+writes:
+  - local outbox disputes/<deduction_id>.json and analyst_queue/<deduction_id>.json (live run only)
+  - run-scoped clean dispute routes and kpi filing audit
+needs_approval: false
+dry_run: Nothing is written to the outbox; writes are planned and audited with performed false.
+model_use:
+  uses_model: false
+  purpose: none (money and filing are decided by code)
+  expected_cost: "0"
+failure_mode: >
+  Any doubt lowers the route to analyst with a reason (unresolved finding, upstream escalation, over the
+  limit, zero amount, failed or missing evidence check, outbox conflict). The block never raises an
+  existing filing's payload; a conflicting payload is refused, not overwritten.

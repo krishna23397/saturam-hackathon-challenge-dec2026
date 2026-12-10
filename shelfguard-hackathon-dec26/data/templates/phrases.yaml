@@ -1,0 +1,225 @@
+# Phrase pools for agreement and amendment documents (spec 01 task 1.3, DF-R4.6-4.7, design D1-7).
+#
+# Rules that keep every document parseable by data/docparse.py (which shares no code with the renderer):
+# - Each term sits on its own line (sentence or table row).
+# - Only the signed/issued line uses the words signed, dated, issue(d) or signature.
+# - Only the mechanic's own words appear: display/end-cap for display; shelf placement, shelf share,
+#   share of shelf, facings, planogram for shelf_placement; price cut, promotional price, price reduction
+#   for price_cut. Generic lines use none of them.
+# - The threshold line says complian(ce|t) or threshold; the share line says shelf share, share of shelf
+#   or facings. Cluster lines say "cluster <value>".
+# - Money is written only for the fee; percentages only for threshold and share.
+
+formats:
+  date: [long, ordinal, iso, dmy_slash, us_long]
+  month: [long, short]
+  money: [inr_grouped, rs_plain, rupee_grouped, rupee_lakh]
+  percent: [symbol, per_cent, percent]
+  period: [dates, months]
+  join: [comma, comma_and]
+
+agreement:
+  title:
+    - "Promotion agreement ${agreement_id}"
+    - "Trade promotion agreement ${agreement_id}"
+    - "Agreement ${agreement_id}: in-store promotion"
+    - "NutriVale promotion terms, agreement ${agreement_id}"
+  intro:
+    - "This document records the trade terms agreed between NutriVale Foods and the retailer below."
+    - "The terms below were agreed by both parties for an in-store promotion."
+    - "Please find the agreed promotion terms set out below."
+    - "NutriVale Foods confirms the following promotion terms."
+  closing:
+    - "All other standard trading terms apply."
+    - "Please contact your NutriVale account manager with any questions."
+    - "Both parties agree to the terms above."
+    - "Kind regards, NutriVale Foods trade marketing."
+  sentences:
+    retailer:
+      - "Retailer: ${retailer_name} (${retailer_id})."
+      - "This agreement is between NutriVale Foods and ${retailer_name} (${retailer_id})."
+      - "Counterparty: ${retailer_name}, retailer id ${retailer_id}."
+      - "Agreed with ${retailer_name} (${retailer_id})."
+    stores_list:
+      - "Stores: ${stores}."
+      - "The promotion runs in these stores: ${stores}."
+      - "Participating outlets: ${stores}."
+      - "It covers stores ${stores}."
+    stores_cluster:
+      - "Stores: all stores in cluster ${cluster}."
+      - "The promotion runs in every store of cluster ${cluster}."
+      - "Participating outlets: the whole of cluster ${cluster}."
+      - "It covers all outlets in cluster ${cluster}."
+    products:
+      - "Products: ${products}."
+      - "Products covered: ${products}."
+      - "The promotion applies to SKUs ${products}."
+      - "Listed products: ${products}."
+    mechanic_display:
+      - "Mechanic: secondary display at the end-cap."
+      - "The retailer will set up an end-cap display for the listed products."
+      - "Activity: floor display near the entrance."
+      - "Execution: a dedicated display unit in each store."
+    mechanic_shelf_placement:
+      - "Mechanic: shelf placement at eye level."
+      - "The retailer will give the listed products the agreed shelf placement."
+      - "Activity: extra facings on the main aisle as per planogram."
+      - "Execution: shelf placement in the main aisle."
+    mechanic_price_cut:
+      - "Mechanic: price cut on the listed products."
+      - "The retailer will sell the listed products at the promotional price."
+      - "Activity: temporary price reduction at the till."
+      - "Execution: promotional price shown on the price tag."
+    period_dates:
+      - "Promotion period: ${start} to ${end}."
+      - "The promotion runs from ${start} until ${end}."
+      - "Valid from ${start} to ${end}, both days included."
+      - "Term: ${start} – ${end}."
+    period_months:
+      - "Promotion period: ${start_month} to ${end_month}."
+      - "The promotion runs for the months ${start_month} to ${end_month}."
+      - "Valid for ${start_month} through ${end_month}."
+      - "Term: ${start_month} – ${end_month}."
+    period_one_month:
+      - "Promotion period: the month of ${start_month}."
+      - "The promotion runs for ${start_month} only."
+      - "Valid for the month of ${start_month}."
+      - "Term: ${start_month}."
+    fee:
+      - "Monthly fee: ${fee}."
+      - "NutriVale will pay a fee of ${fee} per month."
+      - "Fee: ${fee} for each month of the promotion."
+      - "The monthly promotion fee is ${fee}."
+    threshold:
+      - "Compliance threshold: ${threshold}."
+      - "At least ${threshold} of visited stores must be compliant."
+      - "The agreed compliance threshold is ${threshold} of visited stores."
+      - "Minimum compliance: ${threshold} of stores visited in the month."
+    share:
+      - "Agreed shelf share: ${share}."
+      - "The listed products must hold at least ${share} share of shelf."
+      - "Minimum shelf share: ${share}."
+      - "Agreed facings: ${share} of the category space."
+    promo:
+      - "Promo code: ${promo_code}."
+      - "Quote promo code ${promo_code} on every claim."
+      - "Reference code for claims: ${promo_code}."
+      - "Promotion code: ${promo_code}."
+    signed:
+      - "Signed on ${signed}."
+      - "Dated ${signed}."
+      - "Date signed: ${signed}"
+      - "This agreement was signed on ${signed}."
+  table:
+    retailer:
+      labels: [Retailer, Counterparty, Retail partner, Customer]
+      values: ["${retailer_name} (${retailer_id})", "${retailer_name}, id ${retailer_id}"]
+    stores_list:
+      labels: &store_labels [Stores, Participating stores, Outlets, Store coverage]
+      values: ["${stores}"]
+    stores_cluster:
+      labels: *store_labels
+      values: ["all stores in cluster ${cluster}", "cluster ${cluster} (all stores)"]
+    products:
+      labels: [Products, SKUs, Products covered, Listed products]
+      values: ["${products}"]
+    mechanic_display:
+      labels: &mechanic_labels [Mechanic, Activity, Execution, Promotion type]
+      values: ["Secondary display (end-cap)", "Floor display", "End-cap display"]
+    mechanic_shelf_placement:
+      labels: *mechanic_labels
+      values: ["Shelf placement at eye level", "Extra facings (planogram)", "Shelf placement"]
+    mechanic_price_cut:
+      labels: *mechanic_labels
+      values: ["Price cut", "Promotional price", "Temporary price reduction"]
+    period_dates:
+      labels: &period_labels [Promotion period, Term, Validity, Dates]
+      values: ["${start} to ${end}", "${start} – ${end}", "from ${start} until ${end}"]
+    period_months:
+      labels: *period_labels
+      values: ["${start_month} to ${end_month}", "${start_month} – ${end_month}"]
+    period_one_month:
+      labels: *period_labels
+      values: ["${start_month}", "the month of ${start_month}"]
+    fee:
+      labels: [Monthly fee, Fee per month, Monthly consideration, Monthly promotion fee]
+      values: ["${fee}", "${fee} per month"]
+    threshold:
+      labels: [Compliance threshold, Minimum compliance, Compliance target, Required compliance]
+      values: ["${threshold}", "${threshold} of visited stores"]
+    share:
+      labels: [Agreed shelf share, Minimum shelf share, Shelf share target, Share of shelf]
+      values: ["${share}"]
+    promo:
+      labels: [Promo code, Promotion code, Claim reference code, Reference code]
+      values: ["${promo_code}"]
+    signed:
+      labels: [Date signed, Signed on, Signature date, Signed]
+      values: ["${signed}"]
+
+amendment:
+  title:
+    - "Amendment ${n} to agreement ${agreement_id}"
+    - "Agreement ${agreement_id}: amendment no. ${n}"
+    - "Amendment No. ${n} – agreement ${agreement_id}"
+    - "${agreement_id} amendment ${n}"
+  intro:
+    - "The parties agree to change agreement ${agreement_id} as follows."
+    - "These changes apply to every month of agreement ${agreement_id}."
+    - "This amendment changes the terms of agreement ${agreement_id} listed below."
+  closing:
+    - "All other terms remain unchanged."
+    - "Every other term of the agreement stays the same."
+    - "Nothing else in the agreement changes."
+  sentences:
+    dates:
+      - "The promotion period is changed to ${start} to ${end}."
+      - "New promotion period: ${start} – ${end}."
+      - "The agreement now runs from ${start} until ${end}."
+    dates_months:
+      - "The promotion period is changed to ${start_month} to ${end_month}."
+      - "New promotion period: ${start_month} – ${end_month}."
+      - "The agreement now runs for ${start_month} through ${end_month}."
+    stores_list:
+      - "The participating stores are now ${stores}."
+      - "Stores are changed to: ${stores}."
+      - "From now on the promotion covers stores ${stores}."
+    stores_cluster:
+      - "The participating stores are now all stores in cluster ${cluster}."
+      - "Stores are changed to: every store of cluster ${cluster}."
+      - "From now on the promotion covers cluster ${cluster}."
+    fee:
+      - "The monthly fee is changed to ${fee}."
+      - "New monthly fee: ${fee}."
+      - "NutriVale will now pay ${fee} per month."
+    threshold:
+      - "The compliance threshold is changed to ${threshold}."
+      - "New compliance threshold: ${threshold}."
+      - "At least ${threshold} of visited stores must now be compliant."
+    issued:
+      - "Issued on ${issued}."
+      - "Date of issue: ${issued}"
+      - "Dated ${issued}."
+      - "This amendment was signed on ${issued}."
+  table:
+    dates:
+      labels: &am_period_labels [New promotion period, Promotion period (amended), Revised term]
+      values: ["${start} to ${end}", "${start} – ${end}"]
+    dates_months:
+      labels: *am_period_labels
+      values: ["${start_month} to ${end_month}", "${start_month} – ${end_month}"]
+    stores_list:
+      labels: &am_store_labels [Stores (amended), New store coverage, Revised outlets]
+      values: ["${stores}"]
+    stores_cluster:
+      labels: *am_store_labels
+      values: ["all stores in cluster ${cluster}", "cluster ${cluster} (all stores)"]
+    fee:
+      labels: [New monthly fee, Monthly fee (amended), Revised monthly fee]
+      values: ["${fee}", "${fee} per month"]
+    threshold:
+      labels: [New compliance threshold, Compliance threshold (amended), Revised compliance target]
+      values: ["${threshold}", "${threshold} of visited stores"]
+    issued:
+      labels: [Date of issue, Issued on, Signed on]
+      values: ["${issued}"]

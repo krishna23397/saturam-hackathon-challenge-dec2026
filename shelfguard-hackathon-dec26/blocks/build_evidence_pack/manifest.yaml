@@ -1,0 +1,43 @@
+name: build_evidence_pack
+version: "0.1.0"
+summary: >
+  Builds one evidence pack per deduction from the decided findings, resolving every citation to a verbatim
+  quote from the data (deduction reference text, the agreement or amendment line that set the deciding
+  term, the visit's original checkbox values and note, store ids).
+use_when:
+  - Findings are decided and each claim needs a self-contained, quoted evidence bundle for filing or review.
+  - Any claim-dispute use case where citations must be resolved to source text.
+not_when:
+  - You need to decide findings (use decide_findings) or check that evidence supports them (use verify_evidence).
+inputs:
+  findings_table: clean reviewed findings (default findings_reviewed)
+  fallback_findings_table: clean findings used when no review ran (default findings)
+  deductions_table: clean deductions (default deductions)
+  terms_table: clean effective terms with per-term provenance and quotes (default effective_terms)
+  documents_table: clean agreement documents (default agreement_documents)
+  visits_table: clean interpreted visits (default visits_interpreted)
+  packs_table: clean table to write (default evidence_packs)
+outputs:
+  packs: number of packs written
+  citations / unresolved_citations: citation counts; unresolved means the cited id was not found
+  findings_source: which findings table was used
+  complete: false when no findings table exists
+  store tables: "clean.<packs_table> rows: deduction_id, retailer_id, invoice_id, period, amount_claimed_inr, agreement_ids, finding, reason, disputable_amount_inr, route, route_reason, decisive_rule, trace, facts, evidence[source, id, quote, exists]"
+settings:
+  max_quote_chars:
+    type: int
+    default: "400"
+    description: Longest quote copied into a citation (copied, never rewritten).
+reads:
+  - run-scoped clean findings, deductions, effective terms, agreement documents and visits
+writes:
+  - run-scoped clean evidence packs only; never the outbox
+needs_approval: false
+dry_run: Identical in dry run and live run; nothing leaves the run.
+model_use:
+  uses_model: false
+  purpose: none (quotes are copied from the data)
+  expected_cost: "0"
+failure_mode: >
+  A citation whose id is not in the data is kept with exists false and quote null, so verify_evidence
+  rejects the pack. Missing input tables give empty lookups and an error in the run record.

@@ -1,0 +1,81 @@
+name: data_quality_report
+version: "0.1.0"
+summary: >
+  Merges the data-quality issues reported by earlier blocks into one de-duplicated report, links each
+  issue to the deductions it structurally affects (the deduction itself, deductions citing an affected
+  store or store-month, or deductions whose reference names an affected document), and summarises
+  counts by severity, check and source, plus quarantined rows and deductions touched by errors.
+use_when:
+  - Several blocks report issues and an analyst needs one technical-defect report for a run.
+  - You need to know which business records may be unreliable because their source data is defective.
+not_when:
+  - You want business findings (duplicates, wrong stores, compliance); those are not data-quality issues.
+  - Issues are not in the shared issue shape (issue_id, severity, check, source, record_id, field, raw_value, message).
+inputs:
+  issue_tables: kpi tables holding issue rows from earlier blocks
+  deductions_table: clean deductions used for linking (default deductions)
+  visits_table: clean visits used to place visit issues in a store-month (default visits)
+  quarantine_table: clean quarantine table to count (default quarantine)
+  output_table: kpi table to write (default data_quality_issues)
+outputs:
+  total_issues: merged issue count
+  by_severity / by_check / by_source: counts
+  quarantined: number of quarantined rows
+  deductions_with_errors: deductions linked to at least one error
+  complete: false when an issue table was missing
+  issues: merged issues with affected_deduction_ids
+  store tables: kpi.<output_table>
+settings:
+  deduction_sources:
+    type: list of source names
+    default: "[deductions]"
+    description: Issues from these sources affect the deduction named by record_id.
+  store_sources:
+    type: list of source names
+    default: "[stores]"
+    description: Issues from these sources affect deductions citing the store.
+  visit_sources:
+    type: list of source names
+    default: "[visits, visits_interpreted]"
+    description: Issues from these sources affect deductions citing the visit's store for its month.
+  document_sources:
+    type: list of source names
+    default: "[agreements, documents, effective_terms]"
+    description: Issues from these sources affect deductions whose reference text names the document's base id.
+  amendment_pattern:
+    type: regex with a named group base
+    default: "^(?P<base>.+)_amend_(?P<n>\\d+)$"
+    description: Maps an amendment document id to its base agreement id.
+  stores_field:
+    type: str
+    default: stores_cited
+    description: List of cited store ids on a clean deduction.
+  month_field:
+    type: str
+    default: month
+    description: Deduction month (YYYY-MM).
+  reference_field:
+    type: str
+    default: reference_text_raw
+    description: Verbatim reference text on a clean deduction.
+  visit_store_field:
+    type: str
+    default: store_id
+    description: Store column on clean visits.
+  visit_month_field:
+    type: str
+    default: month
+    description: Month column on clean visits.
+reads:
+  - run-scoped kpi issue tables, clean deductions, visits and quarantine
+writes:
+  - one run-scoped kpi table; the runner turns it into a report file
+needs_approval: false
+dry_run: Identical in dry run and live run; it only writes a run-scoped data-store table.
+model_use:
+  uses_model: false
+  purpose: none
+  expected_cost: "0"
+failure_mode: >
+  A missing issue table gives a warning and complete=false; a malformed issue row gives an error issue;
+  issues whose record cannot be placed keep an empty affected list rather than a guessed one.

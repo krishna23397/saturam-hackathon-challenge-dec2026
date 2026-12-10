@@ -1,0 +1,68 @@
+name: extract_terms
+version: "0.1.0"
+summary: >
+  Reads promotion agreement and amendment documents and extracts typed terms (retailer, stores or
+  cluster, products, mechanic, start and end dates, monthly fee in INR, compliance threshold, agreed shelf
+  share, promo code), each with the exact line of the document it came from. Rules-based and offline by
+  default; an optional model path returns validated structured output with bounded repair.
+use_when:
+  - You need contract terms as typed values with field-level evidence (document id and verbatim quote).
+  - Documents vary in wording, layout (letter, numbered clauses, table) and number or date formats.
+  - Ids follow another team's format; retailer, store, cluster and product ids are found by lookup of the master data.
+not_when:
+  - You need the terms in force after amendments (use resolve_amendments on this block's output).
+  - You need to decide whether a deduction is valid; this block only reads documents.
+  - Documents are scanned images (no text layer).
+inputs:
+  documents_table: clean table of documents with doc_id, kind, base_id, amend_no, text_raw (default agreement_documents)
+  retailers_table: clean retailers (default retailers)
+  stores_table: clean stores with cluster (default stores)
+  products_table: clean products (default products)
+  terms_table: clean table to write (default agreement_terms)
+  issues_table: kpi table for quality issues (default issues_extract_terms)
+outputs:
+  documents / base_documents / amendments: counts read
+  complete_documents / missing_terms: base documents with every mandatory term, and terms not readable
+  model_documents / model_fallbacks / model_capped / disagreements: model path accounting
+  complete: false when an input table is missing
+  store tables: "clean.<terms_table> with doc_id, kind, base_id, amend_no, method, terms (per term value, quote, start, end) and missing; kpi.<issues_table>"
+settings:
+  cues:
+    type: mapping of cue-word lists (signed, share, threshold, fee, start, end, promo, mechanics)
+    default: English cue words for Statement 3 agreements
+    description: Words that say which term a line states; mechanic families map words to display, shelf_placement or price_cut.
+  promo_pattern:
+    type: regex or null
+    default: "null"
+    description: Optional pattern for promo codes; when null the code is the first token with a digit after a promo cue.
+  use_model:
+    type: bool
+    default: "false"
+    description: Ask the injected model for the terms as structured output; rules stay the fallback.
+  compare_with_rules:
+    type: bool
+    default: "false"
+    description: When the model path runs, record every term where rules and model disagree.
+  max_repairs:
+    type: int (0 to 5)
+    default: "2"
+    description: Repair requests after a reply fails validation or the quote check.
+  max_model_calls:
+    type: int
+    default: "400"
+    description: Per-run cap on model calls; documents over the cap use the rules result and are counted.
+reads:
+  - run-scoped clean documents, retailers, stores and products
+writes:
+  - run-scoped clean terms table and kpi issues table only; nothing outside the run
+needs_approval: false
+dry_run: Identical in dry run and live run; it only writes run-scoped data-store tables.
+model_use:
+  uses_model: optional (use_model setting, off by default)
+  purpose: read terms from free-form agreement text as structured output with verbatim quotes
+  expected_cost: "0 by default; with the model path about one call per document, plus repairs"
+failure_mode: >
+  A term that is missing, stated twice with different values, or impossible (for example 31 February) is
+  left out, listed in `missing` and reported as an error issue; it is never guessed. Model errors, timeouts,
+  exhausted repairs and the call cap fall back to the rules result. A missing input table gives an error
+  issue and complete=false.

@@ -1,0 +1,41 @@
+name: build_graph
+version: "0.1.0"
+summary: >
+  Builds the business knowledge graph (retailers, stores, clusters, products, agreements and deductions,
+  with typed relations such as covers_store, in_cluster and claims_under) from the clean tables of the
+  prescribed input files, for tools that answer relationship questions.
+use_when:
+  - An agent or later block must answer which stores a cluster or agreement covers, which agreements cover a store, or which agreements a deduction claims under.
+  - The graph must come from the data actually given (never a precomputed graph file).
+not_when:
+  - You need the binding effective terms themselves (read clean.effective_terms).
+  - You need numeric KPIs (use store_observations or promotion_kpis).
+inputs:
+  retailers_table / stores_table / products_table: clean master data (defaults retailers, stores, products)
+  terms_table: clean effective terms (default effective_terms)
+  deductions_table / matches_table: clean deductions and matches (defaults deductions, deduction_matches)
+  summary_table: kpi node counts to write (default graph_summary)
+  issues_table: kpi issues (default issues_build_graph)
+outputs:
+  nodes: count per node kind
+  edges: number of relations added
+  complete: false when a required table is missing
+  graph: the run's injected graph (node ids are kind:id)
+settings:
+  include_deductions:
+    type: bool
+    default: "true"
+    description: Add deduction nodes with cites_store and claims_under relations.
+reads:
+  - run-scoped clean tables
+writes:
+  - the run's injected in-memory graph and kpi tables; nothing outside the run
+needs_approval: false
+dry_run: Identical in dry run and live run; the graph lives only for the run.
+model_use:
+  uses_model: false
+  purpose: none
+  expected_cost: "0"
+failure_mode: >
+  References to unknown nodes are skipped and reported as warnings; missing required tables give an error
+  issue and complete=false. It never raises on bad data.

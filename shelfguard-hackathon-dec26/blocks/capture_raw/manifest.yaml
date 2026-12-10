@@ -1,0 +1,49 @@
+name: capture_raw
+version: "0.1.0"
+summary: >
+  Copies CSV tables, markdown documents and meta.json from the data folder into the run's raw layer
+  exactly as written, adding lineage (source file, record number, row hash) and a verbatim evidence id
+  for every row, so any later value or citation can be traced back to its original text.
+use_when:
+  - You need an immutable, auditable copy of source data before any cleaning.
+  - Later steps must cite source ids that exist exactly as written in the files.
+  - Documents use a base-plus-amendment naming scheme (for example A001, A001_amend_1).
+not_when:
+  - You need typed or validated values; run a standardiser after this block.
+  - The source is a database or API; this block reads only files handed in through the data store.
+inputs:
+  tables: list of table names (reads <name>.csv)
+  document_folders: list of folders holding .md documents
+  include_meta: read meta.json when true
+  documents_table: raw table name for documents (default documents)
+  meta_table: raw table name for meta (default meta)
+  issues_table: kpi table name for issues (default issues_capture_raw)
+outputs:
+  sources: inventory per source (present, records, columns, sha256)
+  documents: number of documents captured
+  amendments: number of amendment documents
+  complete: false when any requested source is missing
+  issues: data-quality issues (missing source, ragged row, missing key column)
+  store tables: raw.<table>, raw.<documents_table>, raw.<meta_table>, kpi.<issues_table>
+settings:
+  amendment_pattern:
+    type: regex with named groups base and n
+    default: "^(?P<base>.+)_amend_(?P<n>\\d+)$"
+    description: Recognises amendment documents; n is parsed as an integer so _amend_10 sorts after _amend_9.
+  id_columns:
+    type: mapping table -> list of key columns
+    default: "{} (first column)"
+    description: Columns joined with | to form the verbatim evidence id (for example week|store_id|product_id).
+reads:
+  - data store raw files (tables, documents, meta.json); never the answer key
+writes:
+  - run-scoped raw layer tables (write-once) and one kpi issues table; nothing outside the run
+needs_approval: false
+dry_run: Identical in dry run and live run; it only writes run-scoped data-store tables.
+model_use:
+  uses_model: false
+  purpose: none
+  expected_cost: "0"
+failure_mode: >
+  A missing table, folder or meta.json becomes an error issue and complete=false; the block never
+  raises on bad data. A second capture of the same raw table raises (raw is write-once).

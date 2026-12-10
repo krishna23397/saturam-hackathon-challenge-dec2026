@@ -1,0 +1,41 @@
+# English rep notes by category (spec 01 DF-R6.4, design D1-4). Written independently of the runtime
+# lexicon (DF-R20): several negatives deliberately use wording the lexicon does not contain.
+positive:
+  - "promotion running as agreed"
+  - "setup done as per plan"
+  - "stock and setup fine"
+  - "customers picking up the offer pack"
+negative_display:
+  - "No end-cap set up today"
+  - "display not set up"
+  - "display missing near billing"
+  - "end-cap area empty, nothing arranged"
+  - "our stand is lying in the store room"
+  - "gondola end given to another brand"
+  - "aisle end has a rival brand stack"
+  - "promo unit still packed in its box"
+  - "no NutriVale fixture anywhere on the floor"
+negative_price:
+  - "Regular price on shelf"
+  - "promo price not applied"
+  - "full price charged at counter"
+  - "shelf tag still shows old rate"
+  - "billing system not updated with offer"
+  - "customers charged without discount"
+  - "till rings up the old rate"
+  - "offer sticker absent, old tag on shelf"
+stock:
+  - "item out of stock"
+  - "no stock on shelf"
+  - "stock finished by afternoon"
+  - "shelf empty, refill pending"
+unrelated:
+  - "manager not available"
+  - "store busy"
+  - "met the floor supervisor"
+  - "rain, few customers today"
+ambiguous:
+  - "display partly done"
+  - "half display only"
+  - "some price tags old"
+  - "setup looks incomplete"

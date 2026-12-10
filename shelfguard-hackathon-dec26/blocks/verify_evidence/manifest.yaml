@@ -1,0 +1,42 @@
+name: verify_evidence
+version: "0.1.0"
+summary: >
+  Checks independently that each evidence pack supports its finding under the Statement 3 citation rules:
+  every cited id exists, every matched agreement is cited, and the reason-specific evidence (earlier
+  deduction, deciding agreement or amendment file, non-complying visit in the period) is present.
+use_when:
+  - Before filing, to confirm a dispute carries the evidence the retailer and the judges expect.
+  - To audit evidence packs produced by any engine or a human.
+not_when:
+  - You need to build packs (use build_evidence_pack) or decide a route (use file_disputes).
+inputs:
+  packs_table: clean evidence packs (default evidence_packs)
+  deductions_table: clean deductions (default deductions)
+  terms_table: clean effective terms with provenance (default effective_terms)
+  documents_table: clean agreement documents (default agreement_documents)
+  visits_table: clean interpreted visits (default visits_interpreted)
+  stores_table: clean stores (default stores)
+  checks_table: clean table to write (default evidence_checks)
+outputs:
+  packs: packs looked at
+  supported / unsupported: checked packs that pass, packs with problems
+  complete: false when the packs table is missing
+  store tables: "clean.<checks_table> rows: deduction_id, checked, supported, problems"
+settings:
+  check_reasons:
+    type: list[str]
+    default: "[duplicate, outside_dates, wrong_stores, over_fee, below_compliance]"
+    description: Invalid or partial reasons whose packs are checked; others are marked unchecked.
+reads:
+  - run-scoped clean evidence packs, deductions, effective terms, documents, visits and stores
+writes:
+  - run-scoped clean evidence checks only; never the outbox
+needs_approval: false
+dry_run: Identical in dry run and live run.
+model_use:
+  uses_model: false
+  purpose: none (deterministic checks)
+  expected_cost: "0"
+failure_mode: >
+  Returns the list of problems per pack and never raises on bad data; an unsupported pack is routed to the
+  analyst by file_disputes. Missing tables are reported in the run record.

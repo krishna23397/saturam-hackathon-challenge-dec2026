@@ -1,0 +1,61 @@
+# Fictional names for master data (spec 01 DF-R3). No real company, person, address or logo.
+manufacturer: NutriVale Foods
+retailers:
+  - MetroBasket
+  - Kaveri Mart
+  - Sahyadri Supermarkets
+  - UrbanCart
+  - Coastal Grocers
+  - Deccan Daily
+  - GreenLeaf Hypermarket
+  - Vindhya Value Mart
+  - Palmyra Fresh
+  - Nilgiri Needs
+regions:
+  North: [DEL, LKO, CHD, JAI]
+  South: [BLR, CHE, MDU, HYD, KOC, CBE]
+  East: [KOL, BBS, PAT, GHY]
+  West: [MUM, PUN, AHD, SUR]
+  Central: [BPL, IDR, NGP, RPR]
+zones: [East, West, North, South, Central, Metro, Outer, Old]
+# List prices are INR. demand = typical units per store per day.
+categories:
+  biscuits: {brands: [NutriVale Crunch, NutriVale Bake], price: [10, 120], demand: [6, 30]}
+  beverages: {brands: [ValeSip, ValeSip Zero], price: [20, 250], demand: [4, 22]}
+  breakfast cereal: {brands: [MornGold], price: [99, 450], demand: [2, 10]}
+  snacks: {brands: [SnackVale, SnackVale Lite], price: [10, 99], demand: [8, 35]}
+  dairy: {brands: [DairyVale], price: [25, 300], demand: [5, 25]}
+  personal care: {brands: [PureVale], price: [45, 399], demand: [2, 12]}
+  spices: {brands: [SpiceVale], price: [30, 250], demand: [3, 14]}
+  home care: {brands: [HomeVale], price: [50, 499], demand: [2, 10]}
+# Real retailer and brand names that must never appear (checked with word boundaries).
+blocklist:
+  - Reliance
+  - DMart
+  - D-Mart
+  - Big Bazaar
+  - More Retail
+  - Spencer
+  - Nature's Basket
+  - Star Bazaar
+  - Ratnadeep
+  - Vishal Mega Mart
+  - Walmart
+  - Flipkart
+  - Amazon
+  - JioMart
+  - BigBasket
+  - Nestle
+  - Britannia
+  - Parle
+  - ITC
+  - Amul
+  - Hindustan Unilever
+  - Dabur
+  - Marico
+  - Tata
+  - Patanjali
+  - PepsiCo
+  - Coca-Cola
+  - Mondelez
+  - Haldiram

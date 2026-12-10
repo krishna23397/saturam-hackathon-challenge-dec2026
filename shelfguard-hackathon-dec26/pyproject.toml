@@ -1,0 +1,39 @@
+[project]
+name = "shelfguard"
+version = "0.1.0"
+description = "ShelfGuard: CPG promotion deduction recovery (Gradient ROIzor hackathon, statement 3)"
+requires-python = ">=3.11"
+# Runtime and dev dependencies are pinned in requirements.txt and requirements-dev.txt.
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+extend-exclude = [".venv", "data/out", "docs", "runs", "outbox"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+# Hand-written test fixture data reads better unwrapped.
+"conftest.py" = ["E501"]
+
+[tool.ruff.format]
+line-ending = "lf"
+
+[tool.mypy]
+python_version = "3.12"
+files = ["contract", "tests", "blocks", "data", "usecase", "research", "conftest.py"]
+warn_unused_configs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+check_untyped_defs = true
+
+[[tool.mypy.overrides]]
+module = ["contract", "contract.*", "blocks", "blocks.*", "data", "data.*"]
+strict = true
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests", "blocks"]
+addopts = "-q --import-mode=importlib -m 'not slow'"
+markers = ["slow: statement-scale performance checks, run with make check-slow"]

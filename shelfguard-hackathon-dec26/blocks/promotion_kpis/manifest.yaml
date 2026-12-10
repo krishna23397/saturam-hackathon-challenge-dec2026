@@ -1,0 +1,60 @@
+name: promotion_kpis
+version: "0.1.0"
+summary: >
+  Computes per agreement and month the field-execution inputs a compliance check needs: store coverage
+  (visited over contracted stores), per-store mechanic successes and stockouts with the strict
+  more-than-half rule, and the compliance rate as exact fractions; plus weekly sales of the agreement's
+  products at its stores across baseline, promotion and post weeks, with lift as supporting evidence.
+use_when:
+  - You must check whether a contracted in-store promotion (display, shelf share, price cut) was executed.
+  - You need exact fractions at the "exactly half" and "equal to threshold" boundaries, without rounding.
+  - "You need citations: visit ids of non-complying stores are listed per agreement-month."
+not_when:
+  - You want the pass or fail decision; this block never compares with thresholds or coverage limits.
+  - Agreements have not been resolved into effective terms yet (run the amendment resolver first).
+inputs:
+  terms_table: effective agreement terms (agreement_id, retailer_id, store_ids, product_ids, mechanic, start_date, end_date, monthly_fee, threshold_pct, agreed_share_pct, promo_code, provenance)
+  terms_layer: layer holding the terms (default clean)
+  visits_table: clean visits with effective flags (default visits_interpreted)
+  deductions_table: clean deductions, used only to add the months they cover (default deductions)
+  panel_table: weekly sales panel from store_observations (default weekly_sales_panel)
+  coverage_table, store_table, compliance_table, weekly_table, summary_table, issues_table: output kpi table names
+outputs:
+  agreements: agreements processed
+  agreement_months: agreement-month rows
+  overlaps: store-months covered by more than one agreement (a data defect)
+  agreements_without_sales: agreements with no sales rows in the window
+  skipped_terms: unusable terms rows
+  complete: false when terms or visits are missing
+  store tables: kpi.promo_coverage, kpi.promo_store_compliance, kpi.promo_compliance, kpi.promo_weekly_sales, kpi.promo_sales_summary, kpi.<issues_table>
+settings:
+  mechanics:
+    type: mapping mechanic -> {kind flag | at_least_term, field, term}
+    default: none (required)
+    description: How a visit shows the agreed mechanic (Statement 3 - display and price_cut use effective flags, shelf_placement compares shelf share with agreed_share_pct).
+  stock_field:
+    type: str
+    default: out_of_stock
+    description: Boolean field counted as an out-of-stock visit (only true is counted).
+  baseline_weeks:
+    type: int
+    default: "8"
+    description: Weeks before the start date counted as baseline for weekly sales and lift.
+  post_weeks:
+    type: int
+    default: "4"
+    description: Weeks after the end date counted as post-promotion.
+reads:
+  - run-scoped clean terms, visits and deductions, and the kpi weekly sales panel
+writes:
+  - run-scoped kpi tables only; nothing outside the run
+needs_approval: false
+dry_run: Identical in dry run and live run; it only writes run-scoped data-store tables.
+model_use:
+  uses_model: false
+  purpose: none
+  expected_cost: "0"
+failure_mode: >
+  Missing terms or visits give an error issue and complete=false; an unusable terms row, an unknown
+  mechanic or a missing agreed share gives an error issue and leaves that agreement's compliance empty
+  (None) rather than guessing; overlapping agreements on one store-month are reported as errors.

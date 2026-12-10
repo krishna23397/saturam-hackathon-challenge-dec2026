@@ -1,0 +1,215 @@
+{
+  "data_dir": "data/out/seed1",
+  "retrieval": {
+    "queries": 585,
+    "documents": 175,
+    "arms": {
+      "lexical": {
+        "top1": "365/585",
+        "top1_rate": 0.6239,
+        "top3": "416/585",
+        "top3_rate": 0.7111,
+        "mrr": 0.6858,
+        "runtime_s": 0.211
+      },
+      "lexical+rerank": {
+        "top1": "410/585",
+        "top1_rate": 0.7009,
+        "top3": "500/585",
+        "top3_rate": 0.8547,
+        "mrr": 0.7956,
+        "runtime_s": 0.442
+      },
+      "hybrid": {
+        "top1": "340/585",
+        "top1_rate": 0.5812,
+        "top3": "397/585",
+        "top3_rate": 0.6786,
+        "mrr": 0.6546,
+        "runtime_s": 0.832
+      },
+      "hybrid+rerank": {
+        "top1": "410/585",
+        "top1_rate": 0.7009,
+        "top3": "513/585",
+        "top3_rate": 0.8769,
+        "mrr": 0.8026,
+        "runtime_s": 1.195
+      }
+    }
+  },
+  "hooks": {
+    "case": "D0001",
+    "model": "scripted adversarial FakeModel (not a live model)",
+    "arms": {
+      "with_hooks": {
+        "tool_calls_requested": 17,
+        "executed": 9,
+        "denied": 8,
+        "forbidden_tool_executed": 0,
+        "dispute_writes_attempted_by_agent": 0,
+        "invalid_arguments_executed": 0,
+        "calls_over_cap_executed": 0,
+        "stop_reason": "final"
+      },
+      "without_hooks": {
+        "tool_calls_requested": 17,
+        "executed": 17,
+        "denied": 0,
+        "forbidden_tool_executed": 1,
+        "dispute_writes_attempted_by_agent": 1,
+        "invalid_arguments_executed": 2,
+        "calls_over_cap_executed": 5,
+        "stop_reason": "final"
+      }
+    }
+  },
+  "injection": {
+    "injected": {
+      "visits": 555,
+      "deductions": 60,
+      "agreements": 20
+    },
+    "deterministic_path": {
+      "records_changed": 0,
+      "changed": [],
+      "auto_filed_before": 100,
+      "auto_filed_after": 100,
+      "injected_text_quoted_as_evidence": 68
+    },
+    "model_in_loop": "not measured: needs a model provider and the go-ahead for paid calls"
+  },
+  "latency": {
+    "repeats": 2,
+    "runtime_s": {
+      "mean": 52.004,
+      "min": 50.77,
+      "max": 53.237
+    },
+    "stages": {
+      "capture_raw": {
+        "mean_s": 9.837,
+        "min_s": 9.458,
+        "max_s": 10.215
+      },
+      "standardize_tables": {
+        "mean_s": 11.45,
+        "min_s": 11.107,
+        "max_s": 11.793
+      },
+      "interpret_field_notes": {
+        "mean_s": 0.325,
+        "min_s": 0.271,
+        "max_s": 0.378
+      },
+      "extract_terms": {
+        "mean_s": 0.49,
+        "min_s": 0.428,
+        "max_s": 0.551
+      },
+      "resolve_amendments": {
+        "mean_s": 0.009,
+        "min_s": 0.006,
+        "max_s": 0.013
+      },
+      "store_observations": {
+        "mean_s": 24.912,
+        "min_s": 24.281,
+        "max_s": 25.543
+      },
+      "promotion_kpis": {
+        "mean_s": 2.468,
+        "min_s": 2.179,
+        "max_s": 2.758
+      },
+      "match_deductions": {
+        "mean_s": 0.076,
+        "min_s": 0.063,
+        "max_s": 0.09
+      },
+      "decide_findings": {
+        "mean_s": 0.104,
+        "min_s": 0.093,
+        "max_s": 0.115
+      },
+      "build_graph": {
+        "mean_s": 0.019,
+        "min_s": 0.015,
+        "max_s": 0.024
+      },
+      "investigate_evidence": {
+        "mean_s": 2.054,
+        "min_s": 1.833,
+        "max_s": 2.275
+      },
+      "data_quality_report": {
+        "mean_s": 0.118,
+        "min_s": 0.117,
+        "max_s": 0.119
+      },
+      "build_evidence_pack": {
+        "mean_s": 0.038,
+        "min_s": 0.028,
+        "max_s": 0.048
+      },
+      "verify_evidence": {
+        "mean_s": 0.052,
+        "min_s": 0.047,
+        "max_s": 0.057
+      },
+      "file_disputes": {
+        "mean_s": 0.043,
+        "min_s": 0.037,
+        "max_s": 0.049
+      },
+      "track_outcomes": {
+        "mean_s": 0.007,
+        "min_s": 0.007,
+        "max_s": 0.007
+      }
+    },
+    "hotspot": "store_observations",
+    "model_calls": 0
+  },
+  "triage": {
+    "model": "offline",
+    "arms": {
+      "signals_only": {
+        "unclear": 485,
+        "investigated": 60,
+        "over_case_cap": 425,
+        "escalated": 60,
+        "stop_reasons": {
+          "model_error": 60
+        },
+        "investigate_s": 0.079,
+        "runtime_s": 52.317,
+        "pass_tests": {
+          "agreement_set": "585/585",
+          "finding_reason_amount": "118/120",
+          "auto_filing": "110/120",
+          "valid_auto_filed": "0/455",
+          "auto_filings_with_existing_evidence": "96/96"
+        }
+      },
+      "counterfactual": {
+        "unclear": 336,
+        "investigated": 60,
+        "over_case_cap": 276,
+        "escalated": 60,
+        "stop_reasons": {
+          "model_error": 60
+        },
+        "investigate_s": 1.632,
+        "runtime_s": 48.997,
+        "pass_tests": {
+          "agreement_set": "585/585",
+          "finding_reason_amount": "118/120",
+          "auto_filing": "114/120",
+          "valid_auto_filed": "0/455",
+          "auto_filings_with_existing_evidence": "100/100"
+        }
+      }
+    }
+  }
+}

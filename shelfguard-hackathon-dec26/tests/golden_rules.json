@@ -1,0 +1,319 @@
+{
+  "about": "Golden cases for the Statement 3 rules (S p2, SCHEMA.md P3-P11). Shared by data/oracle.py (spec 01) and the findings block (spec 04). Each case lists only fields that differ from the defaults. 'agreements' replaces the default list; each entry is merged onto defaults.agreement. Each visits entry expands to one visit per store in 'stores'.",
+  "defaults": {
+    "agreement": {
+      "agreement_id": "A001",
+      "retailer_id": "R001",
+      "store_ids": ["S0001", "S0002", "S0003", "S0004"],
+      "start": "2026-08-01",
+      "end": "2026-08-31",
+      "monthly_fee": 100000,
+      "threshold_pct": 75,
+      "mechanic": "display",
+      "agreed_share_pct": null,
+      "promo_code": "NV-R001-26-0001"
+    },
+    "deduction": {
+      "deduction_id": "D0001",
+      "retailer_id": "R001",
+      "date": "2026-09-15",
+      "period_start": "2026-08-01",
+      "period_end": "2026-08-31",
+      "amount": 100000,
+      "stores_cited": ["S0001", "S0002"],
+      "reference_text": "A001 aug"
+    },
+    "visit": {
+      "date": "2026-08-10",
+      "display_present": true,
+      "shelf_share_pct": null,
+      "promo_price_seen": null,
+      "out_of_stock": false,
+      "negative_display": false,
+      "negative_price": false
+    }
+  },
+  "cases": [
+    {
+      "id": "c01_valid",
+      "visits": [{"stores": ["S0001", "S0002", "S0003", "S0004"]}],
+      "expect": {"D0001": {"finding": "valid", "reason": "", "disputable_amount": 0, "agreement_ids": ["A001"]}}
+    },
+    {
+      "id": "c02_unknown_id_is_no_agreement",
+      "deductions": [{"reference_text": "A999 aug"}],
+      "visits": [{"stores": ["S0001", "S0002", "S0003", "S0004"]}],
+      "expect": {"D0001": {"finding": "no_agreement", "reason": "", "disputable_amount": 0, "agreement_ids": []}}
+    },
+    {
+      "id": "c03_names_nothing_fits_nothing",
+      "deductions": [{"reference_text": "aug end cap", "stores_cited": ["S0009"]}],
+      "expect": {"D0001": {"finding": "no_agreement", "reason": "", "disputable_amount": 0, "agreement_ids": []}}
+    },
+    {
+      "id": "c04_fallback_match_by_stores_and_dates",
+      "deductions": [{"reference_text": "aug end cap"}],
+      "visits": [{"stores": ["S0001", "S0002", "S0003", "S0004"]}],
+      "expect": {"D0001": {"finding": "valid", "reason": "", "disputable_amount": 0, "agreement_ids": ["A001"]}}
+    },
+    {
+      "id": "c05_duplicate_by_later_date",
+      "deductions": [{}, {"deduction_id": "D0002", "date": "2026-09-20"}],
+      "visits": [{"stores": ["S0001", "S0002", "S0003", "S0004"]}],
+      "expect": {
+        "D0001": {"finding": "valid", "reason": "", "disputable_amount": 0, "agreement_ids": ["A001"]},
+        "D0002": {"finding": "invalid", "reason": "duplicate", "disputable_amount": 100000, "agreement_ids": ["A001"]}
+      }
+    },
+    {
+      "id": "c06_duplicate_same_date_higher_id_is_later",
+      "deductions": [{"deduction_id": "D0002"}, {"deduction_id": "D0001"}],
+      "visits": [{"stores": ["S0001", "S0002", "S0003", "S0004"]}],
+      "expect": {
+        "D0001": {"finding": "valid", "reason": "", "disputable_amount": 0, "agreement_ids": ["A001"]},
+        "D0002": {"finding": "invalid", "reason": "duplicate", "disputable_amount": 100000, "agreement_ids": ["A001"]}
+      }
+    },
+    {
+      "id": "c07_duplicate_beats_outside_dates",
+      "deductions": [
+        {"date": "2026-11-10", "period_start": "2026-10-01", "period_end": "2026-10-31"},
+        {"deduction_id": "D0002", "date": "2026-11-12", "period_start": "2026-10-01", "period_end": "2026-10-31"}
+      ],
+      "expect": {
+        "D0001": {"finding": "invalid", "reason": "outside_dates", "disputable_amount": 100000, "agreement_ids": ["A001"]},
+        "D0002": {"finding": "invalid", "reason": "duplicate", "disputable_amount": 100000, "agreement_ids": ["A001"]}
+      }
+    },
+    {
+      "id": "c08_outside_dates_beats_below_compliance",
+      "deductions": [{"date": "2026-11-10", "period_start": "2026-10-01", "period_end": "2026-10-31", "reference_text": "A001 oct"}],
+      "visits": [{"stores": ["S0001", "S0002", "S0003", "S0004"], "date": "2026-10-12", "display_present": false}],
+      "expect": {"D0001": {"finding": "invalid", "reason": "outside_dates", "disputable_amount": 100000, "agreement_ids": ["A001"]}}
+    },
+    {
+      "id": "c09_wrong_stores",
+      "deductions": [{"stores_cited": ["S0001", "S0005"]}],
+      "visits": [{"stores": ["S0001", "S0002", "S0003", "S0004"]}],
+      "expect": {"D0001": {"finding": "invalid", "reason": "wrong_stores", "disputable_amount": 100000, "agreement_ids": ["A001"]}}
+    },
+    {
+      "id": "c10_insufficient_evidence",
+      "visits": [{"stores": ["S0001"]}],
+      "expect": {"D0001": {"finding": "insufficient_evidence", "reason": "", "disputable_amount": 0, "agreement_ids": ["A001"]}}
+    },
+    {
+      "id": "c11_coverage_exactly_half_is_enough",
+      "visits": [{"stores": ["S0001", "S0002"]}],
+      "expect": {"D0001": {"finding": "valid", "reason": "", "disputable_amount": 0, "agreement_ids": ["A001"]}}
+    },
+    {
+      "id": "c12_below_compliance",
+      "visits": [{"stores": ["S0001", "S0002"], "display_present": false}, {"stores": ["S0003", "S0004"]}],
+      "expect": {"D0001": {"finding": "invalid", "reason": "below_compliance", "disputable_amount": 100000, "agreement_ids": ["A001"]}}
+    },
+    {
+      "id": "c13_rate_equal_to_threshold_passes",
+      "visits": [{"stores": ["S0001"], "display_present": false}, {"stores": ["S0002", "S0003", "S0004"]}],
+      "expect": {"D0001": {"finding": "valid", "reason": "", "disputable_amount": 0, "agreement_ids": ["A001"]}}
+    },
+    {
+      "id": "c14_mechanic_on_exactly_half_of_visits_fails_the_store",
+      "agreements": [{"threshold_pct": 100}],
+      "visits": [{"stores": ["S0001"], "display_present": false}, {"stores": ["S0001", "S0002", "S0003", "S0004"]}],
+      "expect": {"D0001": {"finding": "invalid", "reason": "below_compliance", "disputable_amount": 100000, "agreement_ids": ["A001"]}}
+    },
+    {
+      "id": "c15_out_of_stock_on_exactly_half_still_complies",
+      "agreements": [{"threshold_pct": 100}],
+      "visits": [{"stores": ["S0001"], "out_of_stock": true}, {"stores": ["S0001", "S0002", "S0003", "S0004"]}],
+      "expect": {"D0001": {"finding": "valid", "reason": "", "disputable_amount": 0, "agreement_ids": ["A001"]}}
+    },
+    {
+      "id": "c16_out_of_stock_on_more_than_half_fails_the_store",
+      "agreements": [{"threshold_pct": 100}],
+      "visits": [{"stores": ["S0001"], "out_of_stock": true}, {"stores": ["S0002", "S0003", "S0004"]}],
+      "expect": {"D0001": {"finding": "invalid", "reason": "below_compliance", "disputable_amount": 100000, "agreement_ids": ["A001"]}}
+    },
+    {
+      "id": "c17_notes_override_true_checkbox",
+      "visits": [{"stores": ["S0001", "S0002"], "negative_display": true}, {"stores": ["S0003", "S0004"]}],
+      "expect": {"D0001": {"finding": "invalid", "reason": "below_compliance", "disputable_amount": 100000, "agreement_ids": ["A001"], "overridden_visits": 2}}
+    },
+    {
+      "id": "c18_notes_never_turn_false_into_true",
+      "visits": [{"stores": ["S0001", "S0002"], "display_present": false, "negative_display": true}, {"stores": ["S0003", "S0004"]}],
+      "expect": {"D0001": {"finding": "invalid", "reason": "below_compliance", "disputable_amount": 100000, "agreement_ids": ["A001"], "overridden_visits": 0}}
+    },
+    {
+      "id": "c19_override_that_does_not_change_the_result",
+      "visits": [{"stores": ["S0001"], "negative_display": true}, {"stores": ["S0002", "S0003", "S0004"]}],
+      "expect": {"D0001": {"finding": "valid", "reason": "", "disputable_amount": 0, "agreement_ids": ["A001"], "overridden_visits": 1}}
+    },
+    {
+      "id": "c20_empty_mechanic_value_does_not_show_it",
+      "visits": [{"stores": ["S0001", "S0002"], "display_present": null}, {"stores": ["S0003", "S0004"]}],
+      "expect": {"D0001": {"finding": "invalid", "reason": "below_compliance", "disputable_amount": 100000, "agreement_ids": ["A001"]}}
+    },
+    {
+      "id": "c21_shelf_share_equal_to_agreed_shows_it_and_notes_never_override_it",
+      "agreements": [{"mechanic": "shelf_placement", "agreed_share_pct": 30}],
+      "visits": [{"stores": ["S0001", "S0002", "S0003", "S0004"], "display_present": false, "shelf_share_pct": 30, "negative_display": true, "negative_price": true}],
+      "expect": {"D0001": {"finding": "valid", "reason": "", "disputable_amount": 0, "agreement_ids": ["A001"], "overridden_visits": 0}}
+    },
+    {
+      "id": "c22_shelf_share_just_below_agreed",
+      "agreements": [{"mechanic": "shelf_placement", "agreed_share_pct": 30}],
+      "visits": [{"stores": ["S0001", "S0002"], "shelf_share_pct": 29.9}, {"stores": ["S0003", "S0004"], "shelf_share_pct": 45}],
+      "expect": {"D0001": {"finding": "invalid", "reason": "below_compliance", "disputable_amount": 100000, "agreement_ids": ["A001"]}}
+    },
+    {
+      "id": "c23_shelf_share_empty",
+      "agreements": [{"mechanic": "shelf_placement", "agreed_share_pct": 30}],
+      "visits": [{"stores": ["S0001", "S0002"]}, {"stores": ["S0003", "S0004"], "shelf_share_pct": 31}],
+      "expect": {"D0001": {"finding": "invalid", "reason": "below_compliance", "disputable_amount": 100000, "agreement_ids": ["A001"]}}
+    },
+    {
+      "id": "c24_price_cut_notes_override_price",
+      "agreements": [{"mechanic": "price_cut"}],
+      "visits": [{"stores": ["S0001", "S0002"], "promo_price_seen": true, "negative_price": true}, {"stores": ["S0003", "S0004"], "promo_price_seen": true, "display_present": false, "negative_display": true}],
+      "expect": {"D0001": {"finding": "invalid", "reason": "below_compliance", "disputable_amount": 100000, "agreement_ids": ["A001"], "overridden_visits": 2}}
+    },
+    {
+      "id": "c25_over_fee",
+      "deductions": [{"amount": 120000}],
+      "visits": [{"stores": ["S0001", "S0002", "S0003", "S0004"]}],
+      "expect": {"D0001": {"finding": "partial", "reason": "over_fee", "disputable_amount": 20000, "agreement_ids": ["A001"]}}
+    },
+    {
+      "id": "c26_amount_equal_to_fee_is_not_over",
+      "visits": [{"stores": ["S0001", "S0002", "S0003", "S0004"]}],
+      "expect": {"D0001": {"finding": "valid", "reason": "", "disputable_amount": 0, "agreement_ids": ["A001"]}}
+    },
+    {
+      "id": "c27_below_compliance_with_over_fee_disputes_full_amount",
+      "agreements": [{"threshold_pct": 80}],
+      "deductions": [{"amount": 140000}],
+      "visits": [{"stores": ["S0001", "S0002"], "display_present": false}, {"stores": ["S0003", "S0004"]}],
+      "expect": {"D0001": {"finding": "invalid", "reason": "below_compliance", "disputable_amount": 140000, "agreement_ids": ["A001"]}}
+    },
+    {
+      "id": "c28_two_promotions_valid_with_summed_fee",
+      "agreements": [{}, {"agreement_id": "A002", "store_ids": ["S0005", "S0006", "S0007", "S0008"], "monthly_fee": 50000, "promo_code": "NV-R001-26-0002"}],
+      "deductions": [{"reference_text": "A001 and NV-R001-26-0002 aug", "stores_cited": ["S0001", "S0006"], "amount": 150000}],
+      "visits": [{"stores": ["S0001", "S0002", "S0003", "S0004", "S0005", "S0006", "S0007", "S0008"]}],
+      "expect": {"D0001": {"finding": "valid", "reason": "", "disputable_amount": 0, "agreement_ids": ["A001", "A002"]}}
+    },
+    {
+      "id": "c29_two_promotions_one_agreement_fails",
+      "agreements": [{}, {"agreement_id": "A002", "store_ids": ["S0005", "S0006", "S0007", "S0008"], "monthly_fee": 50000, "promo_code": "NV-R001-26-0002"}],
+      "deductions": [{"reference_text": "A001 and NV-R001-26-0002 aug", "stores_cited": ["S0001", "S0006"], "amount": 150000}],
+      "visits": [{"stores": ["S0001", "S0002", "S0003", "S0004"]}, {"stores": ["S0005", "S0006", "S0007", "S0008"], "display_present": false}],
+      "expect": {"D0001": {"finding": "invalid", "reason": "below_compliance", "disputable_amount": 150000, "agreement_ids": ["A001", "A002"]}}
+    },
+    {
+      "id": "c30_two_promotions_over_summed_fee",
+      "agreements": [{}, {"agreement_id": "A002", "store_ids": ["S0005", "S0006", "S0007", "S0008"], "monthly_fee": 50000, "promo_code": "NV-R001-26-0002"}],
+      "deductions": [{"reference_text": "A001 and NV-R001-26-0002 aug", "stores_cited": ["S0001", "S0006"], "amount": 160000}],
+      "visits": [{"stores": ["S0001", "S0002", "S0003", "S0004", "S0005", "S0006", "S0007", "S0008"]}],
+      "expect": {"D0001": {"finding": "partial", "reason": "over_fee", "disputable_amount": 10000, "agreement_ids": ["A001", "A002"]}}
+    },
+    {
+      "id": "c31_two_promotions_one_agreement_insufficient",
+      "agreements": [{}, {"agreement_id": "A002", "store_ids": ["S0005", "S0006", "S0007", "S0008"], "monthly_fee": 50000, "promo_code": "NV-R001-26-0002"}],
+      "deductions": [{"reference_text": "A001 A002 aug", "stores_cited": ["S0001", "S0006"], "amount": 150000}],
+      "visits": [{"stores": ["S0001", "S0002", "S0003", "S0004", "S0005"]}],
+      "expect": {"D0001": {"finding": "insufficient_evidence", "reason": "", "disputable_amount": 0, "agreement_ids": ["A001", "A002"]}}
+    },
+    {
+      "id": "c32_two_promotions_store_outside_both",
+      "agreements": [{}, {"agreement_id": "A002", "store_ids": ["S0005", "S0006", "S0007", "S0008"], "monthly_fee": 50000, "promo_code": "NV-R001-26-0002"}],
+      "deductions": [{"reference_text": "A001 A002 aug", "stores_cited": ["S0001", "S0009"], "amount": 150000}],
+      "visits": [{"stores": ["S0001", "S0002", "S0003", "S0004", "S0005", "S0006", "S0007", "S0008"]}],
+      "expect": {"D0001": {"finding": "invalid", "reason": "wrong_stores", "disputable_amount": 150000, "agreement_ids": ["A001", "A002"]}}
+    },
+    {
+      "id": "c33_another_retailers_id_is_no_agreement",
+      "agreements": [{}, {"agreement_id": "A002", "retailer_id": "R002", "store_ids": ["S0101", "S0102"], "promo_code": "NV-R002-26-0001"}],
+      "deductions": [{"reference_text": "A002 aug"}],
+      "visits": [{"stores": ["S0001", "S0002", "S0003", "S0004"]}],
+      "expect": {"D0001": {"finding": "no_agreement", "reason": "", "disputable_amount": 0, "agreement_ids": []}}
+    },
+    {
+      "id": "c34_noisy_promo_code",
+      "deductions": [{"reference_text": "Re: promo nv r001 26 0001 / Aug-26"}],
+      "visits": [{"stores": ["S0001", "S0002", "S0003", "S0004"]}],
+      "expect": {"D0001": {"finding": "valid", "reason": "", "disputable_amount": 0, "agreement_ids": ["A001"]}}
+    },
+    {
+      "id": "c35_joined_promo_code",
+      "deductions": [{"reference_text": "NVR001260001"}],
+      "visits": [{"stores": ["S0001", "S0002", "S0003", "S0004"]}],
+      "expect": {"D0001": {"finding": "valid", "reason": "", "disputable_amount": 0, "agreement_ids": ["A001"]}}
+    },
+    {
+      "id": "c36_near_miss_code_never_matches",
+      "deductions": [{"reference_text": "NV-R001-26-0011 aug"}],
+      "visits": [{"stores": ["S0001", "S0002", "S0003", "S0004"]}],
+      "expect": {"D0001": {"finding": "no_agreement", "reason": "", "disputable_amount": 0, "agreement_ids": []}}
+    },
+    {
+      "id": "c37_id_followed_by_digits_is_not_an_unknown_id",
+      "deductions": [{"reference_text": "A001 2026-08"}],
+      "visits": [{"stores": ["S0001", "S0002", "S0003", "S0004"]}],
+      "expect": {"D0001": {"finding": "valid", "reason": "", "disputable_amount": 0, "agreement_ids": ["A001"]}}
+    },
+    {
+      "id": "c38_visits_outside_the_month_do_not_count",
+      "visits": [{"stores": ["S0001", "S0002", "S0003", "S0004"], "date": "2026-07-31"}, {"stores": ["S0001"], "date": "2026-08-31"}],
+      "expect": {"D0001": {"finding": "insufficient_evidence", "reason": "", "disputable_amount": 0, "agreement_ids": ["A001"]}}
+    },
+    {
+      "id": "c39_visits_to_other_stores_do_not_count",
+      "visits": [{"stores": ["S0001", "S0005", "S0006", "S0007"]}],
+      "expect": {"D0001": {"finding": "insufficient_evidence", "reason": "", "disputable_amount": 0, "agreement_ids": ["A001"]}}
+    },
+    {
+      "id": "c40_same_agreement_other_period_is_not_duplicate",
+      "agreements": [{"end": "2026-09-30"}],
+      "deductions": [{}, {"deduction_id": "D0002", "date": "2026-10-15", "period_start": "2026-09-01", "period_end": "2026-09-30", "reference_text": "A001 sep"}],
+      "visits": [{"stores": ["S0001", "S0002", "S0003", "S0004"]}, {"stores": ["S0001", "S0002", "S0003", "S0004"], "date": "2026-09-10"}],
+      "expect": {
+        "D0001": {"finding": "valid", "reason": "", "disputable_amount": 0, "agreement_ids": ["A001"]},
+        "D0002": {"finding": "valid", "reason": "", "disputable_amount": 0, "agreement_ids": ["A001"]}
+      }
+    },
+    {
+      "id": "c41_other_agreement_set_is_not_duplicate",
+      "agreements": [{}, {"agreement_id": "A002", "store_ids": ["S0005", "S0006", "S0007", "S0008"], "monthly_fee": 50000, "promo_code": "NV-R001-26-0002"}],
+      "deductions": [{}, {"deduction_id": "D0002", "date": "2026-09-20", "reference_text": "A001 A002 aug", "stores_cited": ["S0001", "S0005"], "amount": 150000}],
+      "visits": [{"stores": ["S0001", "S0002", "S0003", "S0004", "S0005", "S0006", "S0007", "S0008"]}],
+      "expect": {
+        "D0001": {"finding": "valid", "reason": "", "disputable_amount": 0, "agreement_ids": ["A001"]},
+        "D0002": {"finding": "valid", "reason": "", "disputable_amount": 0, "agreement_ids": ["A001", "A002"]}
+      }
+    },
+    {
+      "id": "c42_empty_out_of_stock_is_not_counted",
+      "agreements": [{"threshold_pct": 100}],
+      "visits": [{"stores": ["S0001", "S0002", "S0003", "S0004"], "out_of_stock": null}],
+      "expect": {"D0001": {"finding": "valid", "reason": "", "disputable_amount": 0, "agreement_ids": ["A001"]}}
+    },
+    {
+      "id": "e01_known_and_unknown_code_together",
+      "deductions": [{"reference_text": "A001 A999 aug"}],
+      "expect_error": "ConventionError"
+    },
+    {
+      "id": "e02_fallback_fits_two_agreements",
+      "agreements": [{}, {"agreement_id": "A003", "promo_code": "NV-R001-26-0003"}],
+      "deductions": [{"reference_text": "aug end cap"}],
+      "expect_error": "ConventionError"
+    },
+    {
+      "id": "e03_empty_stores_cited",
+      "deductions": [{"stores_cited": []}],
+      "expect_error": "ConventionError"
+    }
+  ]
+}
