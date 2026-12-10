@@ -24,6 +24,7 @@ from pathlib import Path
 from typing import Any
 
 from contract.scoring import answer_key_present, load_answer_key, ratio, same_set, within_pct
+from usecase.env import load_env, resolve_provider
 from usecase.pipeline import PipelineRun, run_pipeline
 from usecase.results import build_results
 
@@ -116,8 +117,46 @@ def score(results: dict[str, Any], key: dict[str, Any], data_dir: Path, limit: D
     }
 
 
+def _cost_line(run: PipelineRun) -> str:
+    config = getattr(run.ctx.model, "config", None)
+    if run.model_calls == 0:
+        return "Cost: 0 (no model calls were made)."
+    if config is not None and config.prices_verified:
+        return f"Cost: USD {run.cost_usd} (from configured prices per 1M tokens)."
+    return "Cost: unknown (model prices not configured in .env; tokens are measured)."
+
+
 def _pct(n: int, d: int) -> str:
     return f"{n}/{d} ({100 * ratio(n, d):.1f}%)" if d else f"{n}/0 (n/a)"
+
+
+def agent_summary(run: PipelineRun) -> dict[str, Any]:
+    """Run summary of the agent stage (spec 05 AG-R9.1), built from kpi.agent_trace: one row per case."""
+    store = run.ctx.store
+    traces: list[dict[str, Any]] = store.get("kpi", "agent_trace") if store.has("kpi", "agent_trace") else []
+    stage = run.results.get("investigate_evidence")
+    stops: dict[str, int] = {}
+    for t in traces:
+        stops[str(t.get("stop_reason"))] = stops.get(str(t.get("stop_reason")), 0) + 1
+    latencies = sorted(float(t.get("latency_s") or 0.0) for t in traces)
+    costs = [t.get("cost_usd") for t in traces]
+    return {
+        "cases_investigated": len(traces),
+        "model_calls": stage.record.model_calls if stage else 0,
+        "input_tokens": sum(int(t.get("input_tokens") or 0) for t in traces),
+        "output_tokens": sum(int(t.get("output_tokens") or 0) for t in traces),
+        "latency_s_total": round(sum(latencies), 3),
+        "latency_s_max": latencies[-1] if latencies else 0.0,
+        "tool_calls": sum(len(t.get("tool_calls") or []) for t in traces),
+        "tool_failures": sum(len(t.get("tool_failures") or []) for t in traces),
+        "denied_calls": sum(len(t.get("denied") or []) for t in traces),
+        "repairs": sum(int(t.get("repairs") or 0) for t in traces),
+        "stop_reasons": dict(sorted(stops.items())),
+        # None in any case means prices were not verified, so the total is unknown, never a guess.
+        "cost_usd": "unknown"
+        if any(c is None for c in costs)
+        else round(sum(float(c) for c in costs if c is not None), 6),
+    }
 
 
 def buckets(run: PipelineRun) -> dict[str, str]:
@@ -134,7 +173,9 @@ def scorecard(data_dir: Path, results: dict[str, Any], s: dict[str, Any] | None,
         f"model `{run.ctx.model.name}`.",
         f"Measured: runtime {results['runtime_s']} s, model calls {results['model_calls']}, "
         f"complete {results['complete']}, errors {len(results['errors'])}.",
-        "Cost: unknown (model prices not verified; offline runs make no paid calls).",
+        f"Tokens: {sum(r.record.input_tokens for r in run.results.values())} in, "
+        f"{sum(r.record.output_tokens for r in run.results.values())} out.",
+        _cost_line(run),
         "",
     ]
     if s is None:
@@ -158,6 +199,19 @@ def scorecard(data_dir: Path, results: dict[str, Any], s: dict[str, Any] | None,
                 more = " ..." if len(ids) > 20 else ""
                 out.append(f"- misses `{name}` ({len(ids)}): {', '.join(ids[:20])}{more}")
         out.append("")
+    a = agent_summary(run)
+    out += ["## Tracing", "", "| Stage | Seconds |", "|---|---|"]
+    out += [f"| {name} | {secs} |" for name, secs in run.timings.items()]
+    out += [
+        "",
+        f"Agent: {a['cases_investigated']} cases, {a['model_calls']} model calls, "
+        f"{a['input_tokens']} in / {a['output_tokens']} out tokens, latency {a['latency_s_total']} s "
+        f"(max {a['latency_s_max']} s per case), {a['tool_calls']} tool calls, "
+        f"{a['tool_failures']} tool failures, {a['denied_calls']} denied, {a['repairs']} repairs, "
+        f"cost {a['cost_usd'] if a['cases_investigated'] else 0}.",
+        f"Stop reasons: {a['stop_reasons'] or 'none (no case reached the agent)'}.",
+        "",
+    ]
     out += ["## Amounts (INR, dry run)", "", "| Bucket | Amount |", "|---|---|"]
     for bucket, amount in buckets(run).items():
         if bucket != "note":
@@ -176,11 +230,19 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("data_dir", type=Path)
     parser.add_argument("--out", type=Path, default=Path("research/results.json"))
     parser.add_argument("--scorecard", type=Path, default=Path("research/scorecard.md"))
+    parser.add_argument("--provider", default=None, help="azure | bedrock | '' (offline); default from .env")
+    parser.add_argument(
+        "--max-agent-cases", type=int, default=None, help="cap on cases the agent investigates"
+    )
     args = parser.parse_args(argv)
     if not args.data_dir.is_dir():
         print(f"DATA_DIR not found: {args.data_dir}", file=sys.stderr)
         return 2
-    run = run_pipeline(args.data_dir, dry_run=True)
+    env = load_env()
+    provider = resolve_provider(args.provider, env)
+    budgets = {"max_cases": args.max_agent_cases} if args.max_agent_cases is not None else None
+    run = run_pipeline(args.data_dir, dry_run=True, provider=provider, env=env, agent_budgets=budgets)
+    print(f"model: {run.ctx.model.name}")
     results = build_results(run)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(results, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

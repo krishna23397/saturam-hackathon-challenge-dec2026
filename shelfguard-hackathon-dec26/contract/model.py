@@ -100,11 +100,12 @@ class OfflineModel:
 def load_model(provider: str | None, env: Mapping[str, str] | None = None) -> ModelClient:
     """Return the model for a provider name. Only the runner calls this; blocks receive the result.
 
-    Empty provider: offline. `azure` / `bedrock`: a placeholder that reads its settings from `env` and fails
-    every call cleanly until a real adapter is added. Anything else raises ModelUnavailable.
+    Empty provider: offline. `azure`: the Responses API adapter, settings from `env`. `bedrock`: a
+    placeholder that fails every call cleanly. Anything else raises ModelUnavailable.
     """
     if not provider:
         return OfflineModel()
-    from contract.providers import PlaceholderModel, ProviderConfig
+    from contract.providers import build_model
 
-    return PlaceholderModel(ProviderConfig.from_env(provider, env or {}))
+    model: ModelClient = build_model(provider, env or {})
+    return model

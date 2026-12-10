@@ -11,6 +11,7 @@
 from __future__ import annotations
 
 import json
+import os
 from collections.abc import Callable, Sequence
 from datetime import date, timedelta
 from pathlib import Path
@@ -24,6 +25,9 @@ from contract.graph import Graph
 from contract.model import FakeModel
 from contract.outbox import Outbox
 from contract.store import DataStore
+
+# Tests never make paid model calls: an empty MODEL_PROVIDER beats any provider configured in .env files.
+os.environ["MODEL_PROVIDER"] = ""
 
 ROOT = Path(__file__).resolve().parent
 CONFIG_DIR = ROOT / "usecase" / "config"

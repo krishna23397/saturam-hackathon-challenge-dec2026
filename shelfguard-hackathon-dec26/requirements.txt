@@ -1,3 +1,5 @@
 # Runtime dependencies, pinned exactly.
 pydantic==2.14.4
 PyYAML==6.0.4
+# Azure OpenAI Responses API adapter (contract/providers.py); same version as the Desk project.
+openai==3.60.0

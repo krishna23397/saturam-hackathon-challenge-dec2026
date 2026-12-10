@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from contract.scoring import within_pct
-from research.eval import score
+from research.eval import agent_summary, score
 from usecase.pipeline import PipelineRun
 
 
@@ -72,4 +72,5 @@ def full_metrics(
         "routes": s["routes"],
         "misses": s["misses"],
         "timings_s": dict(run.timings),
+        "agent": agent_summary(run),
     }

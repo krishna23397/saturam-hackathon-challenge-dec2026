@@ -111,3 +111,51 @@ def test_decision_note_says_not_measured_without_inputs(tmp_path: Path) -> None:
     text = render(tmp_path)
     assert text.count("not measured") >= 3 and "Hand labels: not collected" in text
     assert "%" not in text  # no measured file, so no rate can appear
+
+
+# ------------------------------------------------------------ spec 05 AG-R9.1 / spec 07 7.1: run summary
+
+
+def test_frac_reports_numerator_denominator_and_no_rate_on_empty() -> None:
+    from research.metrics import frac
+
+    assert frac(3, 4) == {"n": 3, "d": 4, "rate": 0.75}
+    assert frac(0, 0) == {"n": 0, "d": 0, "rate": None}  # never a made-up 0% or 100%
+
+
+def test_agent_summary_totals_the_traces_and_keeps_cost_unknown(s3_small_dir: Path, tmp_path: Path) -> None:
+    from research.eval import agent_summary
+
+    run = run_pipeline(s3_small_dir, dry_run=True, outbox_dir=tmp_path / "outbox")
+    base = {"tool_calls": ["get_visits", "graph_query"], "tool_failures": ["get_sales"], "denied": [],
+            "input_tokens": 100, "output_tokens": 20, "latency_s": 1.5, "repairs": 1}  # fmt: skip
+    traces = [
+        {**base, "stop_reason": "finished", "cost_usd": None},
+        {**base, "stop_reason": "max_steps", "cost_usd": None, "denied": ["file_dispute"], "repairs": 0,
+         "latency_s": 2.0},
+    ]  # fmt: skip
+    run.ctx.store.put("kpi", "agent_trace", traces)
+    a = agent_summary(run)
+    assert a["cases_investigated"] == 2 and a["input_tokens"] == 200 and a["output_tokens"] == 40
+    assert a["tool_calls"] == 4 and a["tool_failures"] == 2 and a["denied_calls"] == 1 and a["repairs"] == 1
+    assert a["latency_s_total"] == 3.5 and a["latency_s_max"] == 2.0
+    assert a["stop_reasons"] == {"finished": 1, "max_steps": 1}
+    assert a["cost_usd"] == "unknown"  # prices not verified: no guessed cost
+    run.ctx.store.put("kpi", "agent_trace", [{**base, "stop_reason": "finished", "cost_usd": 0.25}])
+    assert agent_summary(run)["cost_usd"] == 0.25
+
+
+def test_scorecard_carries_the_tracing_table(s3_small_dir: Path, tmp_path: Path) -> None:
+    from research.eval import main as eval_main
+
+    card = tmp_path / "scorecard.md"
+    assert eval_main([str(s3_small_dir), "--out", str(tmp_path / "r.json"), "--scorecard", str(card)]) == 0
+    text = card.read_text(encoding="utf-8")
+    assert "## Tracing" in text and "| store_observations |" in text and "Stop reasons:" in text
+
+
+def test_compare_writes_one_file_per_data_folder() -> None:
+    from research.compare import default_out
+
+    assert default_out(Path("data/out/seed1")) == Path("research/comparison_seed1.json")
+    assert default_out(Path("data/out/seed2")) != default_out(Path("data/out/seed1"))

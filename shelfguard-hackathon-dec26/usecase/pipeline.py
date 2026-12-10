@@ -11,7 +11,7 @@ calls fail cleanly so every model-assisted step takes its deterministic fallback
 from __future__ import annotations
 
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
@@ -35,7 +35,7 @@ from blocks.file_disputes.block import FileInput, FileSettings
 from blocks.file_disputes.block import run as file_disputes
 from blocks.interpret_field_notes.block import InterpretInput, InterpretSettings
 from blocks.interpret_field_notes.block import run as interpret
-from blocks.investigate_evidence.block import InvestigateInput, InvestigateSettings
+from blocks.investigate_evidence.block import Budgets, InvestigateInput, InvestigateSettings
 from blocks.investigate_evidence.block import run as investigate
 from blocks.match_deductions.block import MatchInput, MatchSettings
 from blocks.match_deductions.block import run as match
@@ -131,8 +131,10 @@ def run_pipeline(
     outbox_dir: str | Path | None = None,
     model: ModelClient | None = None,
     provider: str | None = None,
+    env: Mapping[str, str] | None = None,
     match_strategy: Literal["exact", "fuzzy", "model"] = "exact",
     counterfactual_triage: bool = True,
+    agent_budgets: dict[str, Any] | None = None,
     clock: Callable[[], float] = time.perf_counter,
 ) -> PipelineRun:
     """Run every stage in order. Never raises for a failing stage: the error is recorded instead."""
@@ -142,7 +144,7 @@ def run_pipeline(
     ctx = Context(
         store=DataStore(data_dir),
         graph=Graph(),
-        model=model if model is not None else load_model(provider),
+        model=model if model is not None else load_model(provider, env),
         outbox=outbox,
         dry_run=dry_run,
         run_id=data_dir.name,
@@ -203,7 +205,12 @@ def run_pipeline(
         "investigate_evidence",
         lambda: investigate(
             InvestigateInput(),
-            InvestigateSettings(auto_file_limit_inr=limit, counterfactual_triage=counterfactual_triage),
+            InvestigateSettings(
+                auto_file_limit_inr=limit,
+                counterfactual_triage=counterfactual_triage,
+                prices_verified=bool(getattr(getattr(ctx.model, "config", None), "prices_verified", False)),
+                budgets=Budgets(**(agent_budgets or {})),
+            ),
             ctx,
         ),
     )

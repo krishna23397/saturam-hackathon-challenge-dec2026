@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from usecase.env import load_env, resolve_provider
 from usecase.pipeline import PipelineRun, run_pipeline
 from usecase.results import build_results
 
@@ -59,11 +60,13 @@ def summary(run: PipelineRun, results: dict[str, Any]) -> list[str]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="usecase.demo")
     parser.add_argument("data_dir", type=Path)
+    parser.add_argument("--provider", default=None, help="azure | bedrock | '' (offline); default from .env")
     args = parser.parse_args(argv)
     if not args.data_dir.is_dir():
         print(f"DATA_DIR not found: {args.data_dir}", file=sys.stderr)
         return 2
-    run = run_pipeline(args.data_dir, dry_run=True)
+    env = load_env()
+    run = run_pipeline(args.data_dir, dry_run=True, provider=resolve_provider(args.provider, env), env=env)
     print("\n".join(summary(run, build_results(run))))
     return 0
 

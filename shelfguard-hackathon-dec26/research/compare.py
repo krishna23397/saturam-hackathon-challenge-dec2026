@@ -1,6 +1,7 @@
 """Fair comparison of the three matching strategies on the same DATA_DIR (spec 07 RE-R1).
 
-Usage: python -m research.compare DATA_DIR [--provider NAME] [--repeats 3] [--out research/comparison.json]
+Usage: python -m research.compare DATA_DIR [--provider NAME] [--repeats 3]
+       [--out research/comparison_<dir>.json]
 
 Every run uses identical data and settings; only MatchSettings.strategy changes. All runs are dry. The
 model strategy needs a provider: without one it is reported as "not measured" (the offline fallback is
@@ -15,8 +16,10 @@ import statistics
 from pathlib import Path
 from typing import Any, Literal
 
+from contract.model import load_model
 from contract.scoring import answer_key_present, load_answer_key
 from research.metrics import full_metrics
+from usecase.env import load_env, resolve_provider
 from usecase.pipeline import run_pipeline
 from usecase.results import build_results
 
@@ -34,8 +37,12 @@ HEADLINE = (
 )
 
 
-def one_run(data_dir: Path, strategy: Strategy, provider: str | None) -> dict[str, Any]:
-    run = run_pipeline(data_dir, dry_run=True, provider=provider, match_strategy=strategy)
+def one_run(
+    data_dir: Path, strategy: Strategy, provider: str | None, env: dict[str, str] | None = None
+) -> dict[str, Any]:
+    # The agent stays offline in every arm so only the matching strategy differs between runs.
+    run = run_pipeline(data_dir, dry_run=True, provider=provider, env=env, match_strategy=strategy,
+                       agent_budgets={"max_cases": 0})  # fmt: skip
     results = build_results(run)
     return full_metrics(results, load_answer_key(data_dir), data_dir, run)
 
@@ -49,14 +56,17 @@ def variation(runs: list[dict[str, Any]]) -> dict[str, Any]:
     return out
 
 
-def compare(data_dir: Path, provider: str | None, repeats: int) -> dict[str, Any]:
+def compare(
+    data_dir: Path, provider: str | None, repeats: int, env: dict[str, str] | None = None
+) -> dict[str, Any]:
     report: dict[str, Any] = {"data_dir": str(data_dir), "provider": provider or "none", "strategies": {}}
     deterministic: tuple[Strategy, ...] = ("exact", "fuzzy")
     for strategy in deterministic:
         runs = [one_run(data_dir, strategy, None)]
         report["strategies"][strategy] = {"runs": runs, "repeats": 1, "note": "deterministic: one run"}
-    if provider:
-        runs = [one_run(data_dir, "model", provider) for _ in range(repeats)]
+    ready = bool(provider) and bool(getattr(load_model(provider, env), "ready", False))
+    if ready:
+        runs = [one_run(data_dir, "model", provider, env) for _ in range(repeats)]
         report["strategies"]["model"] = {"runs": runs, "repeats": repeats, "variation": variation(runs)}
     else:
         report["strategies"]["model"] = {
@@ -91,20 +101,29 @@ def table(report: dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def default_out(data_dir: Path) -> Path:
+    """One file per data folder, so comparing seeds 1 to 3 never overwrites an earlier seed."""
+    return Path("research") / f"comparison_{data_dir.resolve().name}.json"
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="research.compare")
     p.add_argument("data_dir", type=Path)
-    p.add_argument("--provider", default=None)
+    p.add_argument("--provider", default=None, help="azure | bedrock | '' (offline); default from .env")
     p.add_argument("--repeats", type=int, default=3, choices=[2, 3])
-    p.add_argument("--out", type=Path, default=Path("research/comparison.json"))
+    p.add_argument(
+        "--out", type=Path, default=None, help="default: research/comparison_<data folder name>.json"
+    )
     args = p.parse_args(argv)
     if not answer_key_present(args.data_dir):
         print("no _key/answer_key.json: the comparison needs the key (results are still made by make eval)")
         return 2
-    report = compare(args.data_dir, args.provider, args.repeats)
-    args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    args.out.with_suffix(".md").write_text(table(report), encoding="utf-8")
+    env = load_env()
+    report = compare(args.data_dir, resolve_provider(args.provider, env), args.repeats, env)
+    out = args.out or default_out(args.data_dir)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    out.with_suffix(".md").write_text(table(report), encoding="utf-8")
     print(table(report))
     return 0
 

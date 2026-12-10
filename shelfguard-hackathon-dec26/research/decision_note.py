@@ -1,7 +1,8 @@
 """Render research/decision_note.md from measured JSON only (spec 07 RE-R6).
 
 Usage: python -m research.decision_note [--dir research]
-Inputs (each optional): comparison.json, experiments.json, seeds.json, labels/*/label_report.json.
+Inputs (each optional): comparison_<dir>.json (one per data folder), experiments.json, seeds.json,
+labels/*/label_report.json.
 Any missing input prints "not measured". No number in the note is typed by hand.
 """
 
@@ -120,7 +121,9 @@ def _injection(inj: Any) -> str:
         f"**Prompt-injection guardrails.** Injected {inj['injected']}. Deterministic path: "
         f"{d['records_changed']} records changed, auto filings {d['auto_filed_before']} -> "
         f"{d['auto_filed_after']}, injected text quoted as evidence "
-        f"{d['injected_text_quoted_as_evidence']} times. Model in the loop: {inj['model_in_loop']}."
+        f"{d['injected_text_quoted_as_evidence']} times (verbatim quotes, by source "
+        f"{d.get('quoted_by_source', NM)}, by route {d.get('quoted_by_route', NM)}). "
+        f"Model in the loop: {inj['model_in_loop']}."
     )
 
 
@@ -168,7 +171,9 @@ def render(folder: Path) -> str:
         "cost? Every number below is read from a measured JSON file in `research/`.",
         "",
     ]
-    out += _comparison(_load(folder / "comparison.json"))
+    comparisons = sorted(folder.glob("comparison_*.json")) or [folder / "comparison.json"]
+    for path in comparisons:  # one table per data folder (research.compare writes one file per seed)
+        out += _comparison(_load(path))
     out += ["## 2. With-and-without experiments", ""]
     if not experiments:
         out += [NM, ""]
