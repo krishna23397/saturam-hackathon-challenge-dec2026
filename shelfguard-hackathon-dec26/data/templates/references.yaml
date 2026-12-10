@@ -1,0 +1,20 @@
+# Deduction reference_text styles (spec 01 DF-R5.3-5.5). Placeholders: $code (promo code, clean),
+# $code_noisy, $id (agreement id, possibly noisy), $ref1/$ref2 (two references), $month, $mech, $place,
+# $invoice, $unknown (an unknown, retired or near-miss code).
+# Rules: never name a planted answer (no "duplicate", "invalid", "over fee", "partial", "wrong", tags),
+# and never write a lone "A" or "NV" next to digits in text that should name nothing.
+month_formats: ["%b %Y", "%b-%y", "%m/%Y", "%B %Y", "%Y-%m", "%b'%y"]
+mechanic_words:
+  display: [end cap, endcap, display, gondola end, floor stack]
+  shelf_placement: [shelf space, eye level shelf, shelf placement, facings]
+  price_cut: [price off, TPR, price drop, promo price]
+styles:
+  clean_code: ["$code", "$code $month", "Promo $code"]
+  noisy_code: ["ref: $code_noisy", "$code_noisy / $month", "RE $code_noisy", "$code_noisy - $month"]
+  id_sentence: ["Promo fee $id for $month", "Agreement $id - $mech $month", "$id $month claim", "As per agmt $id, $month"]
+  two_refs: ["$ref1 + $ref2 $month", "$ref1 and $ref2", "$month: $ref1, $ref2"]
+  free_text: ["$mech fee $month", "$mech $month $place", "$place $mech charges $month", "NutriVale $mech $month"]
+  invoice_note: ["Short pay $invoice - $mech $month", "$invoice adj $mech", "Deducted on $invoice for $month"]
+  unknown_id: ["Promo fee $unknown for $month", "$unknown $month"]
+  retired_code: ["$unknown", "ref $unknown $month"]
+  near_miss: ["$unknown $month", "Promo $unknown"]

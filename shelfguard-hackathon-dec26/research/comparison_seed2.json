@@ -1,0 +1,307 @@
+{
+  "data_dir": "data/out/seed2",
+  "provider": "none",
+  "strategies": {
+    "exact": {
+      "runs": [
+        {
+          "pass_tests": {
+            "agreement_set": {
+              "n": 585,
+              "d": 585,
+              "rate": 1.0
+            },
+            "finding_reason_amount": {
+              "n": 118,
+              "d": 120,
+              "rate": 0.9833
+            },
+            "auto_filing": {
+              "n": 118,
+              "d": 120,
+              "rate": 0.9833
+            },
+            "valid_auto_filed": {
+              "n": 0,
+              "d": 455,
+              "rate": 0.0
+            },
+            "auto_filings_with_existing_evidence": {
+              "n": 104,
+              "d": 104,
+              "rate": 1.0
+            }
+          },
+          "passed": {
+            "agreement_set": true,
+            "finding_reason_amount": true,
+            "auto_filing": true,
+            "valid_auto_filed": true,
+            "auto_filings_with_existing_evidence": true
+          },
+          "exact_agreement_set_all": {
+            "n": 600,
+            "d": 600,
+            "rate": 1.0
+          },
+          "agreement_set_with_agreement": {
+            "n": 585,
+            "d": 585,
+            "rate": 1.0
+          },
+          "finding_and_reason_all": {
+            "n": 598,
+            "d": 600,
+            "rate": 0.9967
+          },
+          "finding_reason_amount_open": {
+            "n": 118,
+            "d": 120,
+            "rate": 0.9833
+          },
+          "disputable_amount_open_within_1pct": {
+            "n": 118,
+            "d": 120,
+            "rate": 0.9833
+          },
+          "disputable_amount_all_within_1pct": {
+            "n": 598,
+            "d": 600,
+            "rate": 0.9967
+          },
+          "correct_auto_filing_open": {
+            "n": 118,
+            "d": 120,
+            "rate": 0.9833
+          },
+          "valid_incorrectly_filed": {
+            "n": 0,
+            "d": 455,
+            "rate": 0.0
+          },
+          "auto_filings_evidence_exists": {
+            "n": 104,
+            "d": 104,
+            "rate": 1.0
+          },
+          "auto_filings_evidence_supports": {
+            "n": 104,
+            "d": 104,
+            "rate": 1.0
+          },
+          "expected_eligible_amount_inr": "10163626",
+          "runtime_s": 67.594,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "routes": {
+            "analyst": 39,
+            "auto_filed": 104,
+            "none": 457
+          },
+          "misses": {
+            "agreement_set": [],
+            "finding_reason_amount": [
+              "D0189",
+              "D0510"
+            ],
+            "auto_filing": [
+              "D0189",
+              "D0510"
+            ],
+            "valid_auto_filed": [],
+            "unsupported_auto_filings": []
+          },
+          "timings_s": {
+            "capture_raw": 17.098,
+            "standardize_tables": 14.7,
+            "interpret_field_notes": 0.893,
+            "extract_terms": 0.653,
+            "resolve_amendments": 0.011,
+            "store_observations": 28.08,
+            "promotion_kpis": 3.666,
+            "match_deductions": 0.098,
+            "decide_findings": 0.146,
+            "build_graph": 0.022,
+            "investigate_evidence": 1.979,
+            "data_quality_report": 0.152,
+            "build_evidence_pack": 0.023,
+            "verify_evidence": 0.039,
+            "file_disputes": 0.03,
+            "track_outcomes": 0.003
+          },
+          "agent": {
+            "cases_investigated": 0,
+            "model_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "latency_s_total": 0,
+            "latency_s_max": 0.0,
+            "tool_calls": 0,
+            "tool_failures": 0,
+            "denied_calls": 0,
+            "repairs": 0,
+            "stop_reasons": {},
+            "cost_usd": 0
+          }
+        }
+      ],
+      "repeats": 1,
+      "note": "deterministic: one run"
+    },
+    "fuzzy": {
+      "runs": [
+        {
+          "pass_tests": {
+            "agreement_set": {
+              "n": 585,
+              "d": 585,
+              "rate": 1.0
+            },
+            "finding_reason_amount": {
+              "n": 118,
+              "d": 120,
+              "rate": 0.9833
+            },
+            "auto_filing": {
+              "n": 118,
+              "d": 120,
+              "rate": 0.9833
+            },
+            "valid_auto_filed": {
+              "n": 0,
+              "d": 455,
+              "rate": 0.0
+            },
+            "auto_filings_with_existing_evidence": {
+              "n": 104,
+              "d": 104,
+              "rate": 1.0
+            }
+          },
+          "passed": {
+            "agreement_set": true,
+            "finding_reason_amount": true,
+            "auto_filing": true,
+            "valid_auto_filed": true,
+            "auto_filings_with_existing_evidence": true
+          },
+          "exact_agreement_set_all": {
+            "n": 600,
+            "d": 600,
+            "rate": 1.0
+          },
+          "agreement_set_with_agreement": {
+            "n": 585,
+            "d": 585,
+            "rate": 1.0
+          },
+          "finding_and_reason_all": {
+            "n": 598,
+            "d": 600,
+            "rate": 0.9967
+          },
+          "finding_reason_amount_open": {
+            "n": 118,
+            "d": 120,
+            "rate": 0.9833
+          },
+          "disputable_amount_open_within_1pct": {
+            "n": 118,
+            "d": 120,
+            "rate": 0.9833
+          },
+          "disputable_amount_all_within_1pct": {
+            "n": 598,
+            "d": 600,
+            "rate": 0.9967
+          },
+          "correct_auto_filing_open": {
+            "n": 118,
+            "d": 120,
+            "rate": 0.9833
+          },
+          "valid_incorrectly_filed": {
+            "n": 0,
+            "d": 455,
+            "rate": 0.0
+          },
+          "auto_filings_evidence_exists": {
+            "n": 104,
+            "d": 104,
+            "rate": 1.0
+          },
+          "auto_filings_evidence_supports": {
+            "n": 104,
+            "d": 104,
+            "rate": 1.0
+          },
+          "expected_eligible_amount_inr": "10163626",
+          "runtime_s": 61.809,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0,
+          "routes": {
+            "analyst": 39,
+            "auto_filed": 104,
+            "none": 457
+          },
+          "misses": {
+            "agreement_set": [],
+            "finding_reason_amount": [
+              "D0189",
+              "D0510"
+            ],
+            "auto_filing": [
+              "D0189",
+              "D0510"
+            ],
+            "valid_auto_filed": [],
+            "unsupported_auto_filings": []
+          },
+          "timings_s": {
+            "capture_raw": 9.936,
+            "standardize_tables": 10.865,
+            "interpret_field_notes": 0.377,
+            "extract_terms": 0.532,
+            "resolve_amendments": 0.019,
+            "store_observations": 30.554,
+            "promotion_kpis": 3.524,
+            "match_deductions": 2.75,
+            "decide_findings": 0.16,
+            "build_graph": 0.024,
+            "investigate_evidence": 2.713,
+            "data_quality_report": 0.143,
+            "build_evidence_pack": 0.032,
+            "verify_evidence": 0.066,
+            "file_disputes": 0.107,
+            "track_outcomes": 0.005
+          },
+          "agent": {
+            "cases_investigated": 0,
+            "model_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "latency_s_total": 0,
+            "latency_s_max": 0.0,
+            "tool_calls": 0,
+            "tool_failures": 0,
+            "denied_calls": 0,
+            "repairs": 0,
+            "stop_reasons": {},
+            "cost_usd": 0
+          }
+        }
+      ],
+      "repeats": 1,
+      "note": "deterministic: one run"
+    },
+    "model": {
+      "runs": [],
+      "repeats": 0,
+      "note": "not measured: no model provider configured (and no go-ahead for paid calls)"
+    }
+  }
+}

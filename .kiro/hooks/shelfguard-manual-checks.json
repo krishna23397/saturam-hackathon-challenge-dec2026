@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "ShelfGuard: manual regression, eval audit, security review",
+      "trigger": "UserPromptSubmit",
+      "description": "Runs only when the chat message contains a keyword: sg:regression (make check + slow tests), sg:eval-audit (answer-key isolation tests + offline dry-run eval to /tmp), sg:security (secret scan, contract check, isolation, UI safety and injection tests). Any other message: does nothing. Offline only; never edits, commits or pushes.",
+      "action": {
+        "type": "command",
+        "command": "wsl.exe -d Ubuntu --cd /home/dell-5520/saturam-hackathon-challenge-dec2026/shelfguard-hackathon-dec26 -- .venv/bin/python scripts/kiro_hooks.py prompt",
+        "timeout": 1800
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+# Generator settings (spec 01 DF-R15). Values tied to Statement 3 are validated in data/config.py and cannot
+# be set below the statement's minimums. All money is INR (whole rupees).
+retailers: 8
+stores: 480
+products: 160
+agreements_target: 175
+window_months: 12
+as_of_months: ["2026-10", "2026-11"]
+baseline_weeks: 10
+deductions: 600
+planted:
+  duplicate: 20
+  outside_dates: 20
+  wrong_stores: 20
+  below_compliance: 20
+  over_fee: 40
+  no_agreement: 15
+  insufficient_evidence: 10
+auto_file_limit_inr: 200000
+# Invalid or partial deductions planted above the limit (they go to the analyst). 14 of 120 leaves 106
+# within the limit (statement minimum 96).
+over_limit:
+  duplicate: 3
+  outside_dates: 3
+  wrong_stores: 2
+  below_compliance: 3
+  over_fee: 3
+min_no_promo_share: 0.30
+min_within_limit_share: 0.80
+visits_min: 3000
+background_cells: 500
+notes_mix: {en: 0.5, mixed: 0.2, broken: 0.2, ta: 0.1}
+notes_missing_share: 0.2
+decisive_notes_languages: [en, mixed, broken, ta]
+two_promotions: 4
+amended_share: 0.12
+dispute_events: false
+pos_daily_raw: promoted_only
+max_attempts: 6

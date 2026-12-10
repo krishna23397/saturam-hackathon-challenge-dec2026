@@ -1,0 +1,61 @@
+name: match_deductions
+version: "0.1.0"
+summary: >
+  Matches each deduction's messy reference text to the agreement or agreements it claims under, using the
+  binding rule: every agreement of the same retailer named by id or promo code; unknown codes mean no
+  agreement; with nothing named, the one agreement whose stores and amended dates cover the claim. The
+  reference can be read by exact keys, fuzzy scoring or a model with a closed code list.
+use_when:
+  - Claim lines cite contracts with inconsistent, noisy or missing references.
+  - You must compare matching methods on accuracy and cost with the same binding rule applied after each.
+  - Open cases must be routed to a person instead of guessed.
+not_when:
+  - You want to decide whether the claim is earned; this block only matches (findings come later).
+  - Candidates are not restricted to the claimant (for example a free search across all contracts).
+inputs:
+  deductions_table: clean deductions with retailer_id, period_start, period_end, stores_cited, reference_text (default deductions)
+  terms_table: clean effective terms from resolve_amendments (default effective_terms)
+  matches_table: clean table to write for the chosen strategy (default deduction_matches)
+  issues_table: kpi table for quality issues (default issues_match_deductions)
+outputs:
+  deductions: number matched
+  strategy: the strategy written to the matches table
+  stats: per strategy, counts by basis (named, fallback, none), needs_analyst, reader fallbacks, blocked violations, model calls, capped calls and cost
+  complete: false when an input table is missing
+  store tables: "clean.<matches_table> and kpi.match_<strategy> rows: deduction_id, agreement_ids, basis, named, unknown, quotes, needs_analyst, reasons, reader, scores, confidence, evidence"
+settings:
+  strategy:
+    type: exact | fuzzy | model
+    default: exact
+    description: How the reference text is read; the binding rule is applied the same way after every reader.
+  compare:
+    type: list of strategies
+    default: "[]"
+    description: Extra strategies to run on the same input, each into kpi.match_<strategy>, for the research comparison.
+  lookalike_patterns:
+    type: list of regex
+    default: "A followed by 3+ digits; NV + letter + 9 digits (compact forms)"
+    description: Extra shapes that count as an id or promo code; codes shaped like any known agreement code also count.
+  fuzzy:
+    type: mapping (max_edits, min_similarity, min_length)
+    default: "1, 0.85, 4"
+    description: Fuzzy reads only malformed runs (no known code shape) within this edit distance; ties go to the analyst.
+  model:
+    type: mapping (max_repairs, max_calls)
+    default: "1, 700"
+    description: Repair attempts and per-run call cap for the model reader; failures fall back to exact keys and are counted.
+reads:
+  - run-scoped clean deductions and effective terms
+writes:
+  - run-scoped clean matches and kpi match and issue tables only; nothing outside the run
+needs_approval: false
+dry_run: Identical in dry run and live run; it only writes run-scoped data-store tables.
+model_use:
+  uses_model: only with strategy model (or model in compare)
+  purpose: read which listed codes a free-text reference names, with verbatim quotes
+  expected_cost: "0 for exact and fuzzy; about one model call per deduction for model"
+failure_mode: >
+  Readers can never break the binding rule: the resolver drops named ids of other retailers and unknown
+  codes that do not look like codes, and counts them. Model errors, invalid replies after repairs and the
+  call cap fall back to exact keys. Open conventions set needs_analyst with a reason. Missing input tables
+  give an error issue and complete=false.

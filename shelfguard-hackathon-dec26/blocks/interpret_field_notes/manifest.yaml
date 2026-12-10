@@ -1,0 +1,65 @@
+name: interpret_field_notes
+version: "0.1.0"
+summary: >
+  Reads free-text field-visit notes (English, Tamil, mixed Tamil-English, broken English) against a
+  versioned lexicon and applies a one-way override: a negative note can turn a TRUE checkbox into an
+  effective false, never the reverse. Original checkboxes and notes are preserved; ambiguous notes are
+  flagged for review instead of guessed.
+use_when:
+  - Field reps record a checkbox and free-text notes, and the notes may contradict the checkbox.
+  - The override must be explainable (matched terms are kept for quoting) and deterministic.
+  - Notes mix languages and scripts.
+not_when:
+  - Notes must override numeric measurements (shelf share) or stock; this block never touches them.
+  - You need open-ended understanding of notes; send flagged (needs-review) notes to an agent instead.
+inputs:
+  visits_table: clean table of typed visits (default visits)
+  output_table: clean table to write (default visits_interpreted)
+  notes_field: notes column; the verbatim <notes_field>_raw is read when present (default rep_notes)
+  id_field: visit id column (default visit_id)
+  issues_table: kpi table for issues (default issues_interpret_field_notes)
+outputs:
+  visits: number of visits interpreted
+  overrides: per effective field, how many TRUE checkboxes were turned false by notes
+  needs_review: notes flagged as ambiguous
+  signals: histogram of note signals
+  lexicon_version: lexicon version used
+  store tables: clean.<output_table> with every original column plus effective fields, note_signals, note_matched_terms, note_language, note_needs_review and contradiction flags
+settings:
+  lexicon:
+    type: NotesLexicon (version, entries of signal/lang/pattern/kind/example, positive_examples)
+    default: none (required)
+    description: Statement 3 uses usecase/config/notes_lexicon.yaml.
+  override_rules:
+    type: list of OverrideRule (checkbox_field, effective_field, negative_signal, positive_signal, contradiction_field)
+    default: none (required)
+    description: Which checkboxes notes may override; for Statement 3 display_present and promo_price_seen.
+  ambiguous_signal:
+    type: str
+    default: ambiguous
+    description: Signal that blocks any override and sets note_needs_review.
+  native_script_ranges:
+    type: list of [start, end] Unicode code points
+    default: "[]"
+    description: Script used for the language guess (Statement 3 uses the Tamil block).
+  native_lang:
+    type: str
+    default: native
+    description: Language label for notes written only in the native script.
+  romanized_lang:
+    type: str
+    default: mixed
+    description: Lexicon language tag that marks romanised mixed-language notes.
+reads:
+  - run-scoped clean visits table
+writes:
+  - run-scoped clean table of interpreted visits and one kpi issues table; nothing outside the run
+needs_approval: false
+dry_run: Identical in dry run and live run; it only writes run-scoped data-store tables.
+model_use:
+  uses_model: false
+  purpose: none (deterministic lexicon); ambiguous notes are flagged for a later agent step
+  expected_cost: "0"
+failure_mode: >
+  A missing visits table becomes an error issue and an empty result; unmatched notes are labelled
+  "unmatched" and never override; conflicting signals are labelled ambiguous and never override.

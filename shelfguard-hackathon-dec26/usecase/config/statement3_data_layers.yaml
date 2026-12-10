@@ -1,0 +1,42 @@
+# Settings for the spec 02 data-layer blocks on Statement 3 data.
+# Field names and mechanic definitions follow the statement (S p2); nothing here is a business finding.
+capture_raw:
+  amendment_pattern: "^(?P<base>.+)_amend_(?P<n>\\d+)$"
+  id_columns:
+    retailers: [retailer_id]
+    stores: [store_id]
+    products: [product_id]
+    deductions: [deduction_id]
+    visits: [visit_id]
+    sales_weekly: [week, store_id, product_id]   # handbook 5.3: key columns joined with |
+
+interpret_field_notes:
+  lexicon_file: notes_lexicon.yaml          # loaded into settings.lexicon by the runner / tests
+  override_rules:                           # S p2: notes can turn a TRUE checkbox false, never the reverse
+    - {checkbox_field: display_present, effective_field: display_effective, negative_signal: negative_display,
+       positive_signal: positive_display, contradiction_field: notes_contradict_display}
+    - {checkbox_field: promo_price_seen, effective_field: price_effective, negative_signal: negative_price,
+       positive_signal: positive_price, contradiction_field: notes_contradict_price}
+  ambiguous_signal: ambiguous
+  native_script_ranges: [[2944, 3071]]      # Tamil Unicode block U+0B80..U+0BFF
+  native_lang: ta
+  romanized_lang: mixed
+
+store_observations:
+  flags:
+    - {name: display_raw, field: display_present}
+    - {name: display_effective, field: display_effective}
+    - {name: price_raw, field: promo_price_seen}
+    - {name: price_effective, field: price_effective}
+    - {name: out_of_stock, field: out_of_stock}
+  values: [shelf_share_pct]
+  count_true_fields: [notes_contradict_display, notes_contradict_price, note_needs_review]
+
+promotion_kpis:
+  mechanics:                                # S p2: what "showing the agreed mechanic" means
+    display: {kind: flag, field: display_effective}
+    shelf_placement: {kind: at_least_term, field: shelf_share_pct, term: agreed_share_pct}
+    price_cut: {kind: flag, field: price_effective}
+  stock_field: out_of_stock
+  baseline_weeks: 8
+  post_weeks: 4

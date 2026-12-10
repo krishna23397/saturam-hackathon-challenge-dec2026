@@ -1,0 +1,80 @@
+# Settings for blocks/standardize_tables on Statement 3 data (spec 02, D2-2).
+# Binding columns and their order follow the statement page 3 exactly (checked by a test).
+# Business situations (duplicates, wrong stores, outside dates, low coverage) are NOT checked here:
+# they are findings for spec 04. Only formats, types and references are validated.
+list_separator: "|"
+true_token: "true"
+false_token: "false"
+documents_table: documents
+documents_source: agreements
+meta:
+  statement: 3
+  required_params: [auto_file_limit_inr]
+  numeric_params: [auto_file_limit_inr]
+
+schemas:
+  retailers:
+    primary_key: [retailer_id]
+    columns:
+      retailer_id: {type: str, required: true, id_like: true}
+      name: {type: text}
+
+  stores:
+    primary_key: [store_id]
+    columns:
+      store_id: {type: str, required: true, id_like: true}
+      retailer_id: {type: str, required: true, id_like: true, ref: retailers.retailer_id}
+      region: {type: str}
+      cluster: {type: str, id_like: true}
+    unique_owner:
+      - {field: cluster, owner: retailer_id, severity: error}   # a cluster value is unique across retailers
+
+  products:
+    primary_key: [product_id]
+    columns:
+      product_id: {type: str, required: true, id_like: true}
+      brand: {type: text}
+      category: {type: text}
+      list_price: {type: decimal, min: 0}
+
+  deductions:
+    primary_key: [deduction_id]
+    columns:
+      deduction_id: {type: str, required: true, id_like: true}
+      retailer_id: {type: str, required: true, id_like: true, ref: retailers.retailer_id}
+      invoice_id: {type: str, id_like: true}
+      date: {type: date, required: true}
+      period_start: {type: date, required: true, month_start: true}
+      period_end: {type: date, required: true, month_end_of: period_start}
+      amount: {type: decimal, required: true, min: 0}
+      stores_cited: {type: list, ref: stores.store_id, ref_severity: warning}
+      reference_text: {type: text}
+    derived_month: {month: period_start}
+    list_owner:
+      - {list_field: stores_cited, owner_field: retailer_id, ref_table: stores, ref_key: store_id,
+         ref_owner: retailer_id, severity: warning}
+    not_after_as_of: [date]
+
+  visits:
+    primary_key: [visit_id]
+    columns:
+      visit_id: {type: str, required: true, id_like: true}
+      store_id: {type: str, required: true, id_like: true, ref: stores.store_id}
+      date: {type: date, required: true}
+      display_present: {type: bool3}
+      shelf_share_pct: {type: decimal, min: 0, max: 100}
+      promo_price_seen: {type: bool3}
+      out_of_stock: {type: bool3, required: true}   # decided 9 Dec: always a boolean
+      rep_notes: {type: text}
+    derived_month: {month: date}
+    not_after_as_of: [date]
+
+  sales_weekly:
+    primary_key: [week, store_id, product_id]
+    columns:
+      week: {type: week, required: true}
+      store_id: {type: str, required: true, id_like: true, ref: stores.store_id}
+      product_id: {type: str, required: true, id_like: true, ref: products.product_id}
+      units: {type: int_or_decimal, min: 0}
+      price: {type: decimal, min: 0}
+    not_after_as_of: [week]

@@ -1,0 +1,39 @@
+name: track_outcomes
+version: "0.1.0"
+summary: >
+  Keeps one dispute ledger row per deduction and separate amount buckets for claimed, disputable,
+  eligible, filed, disputed, settled and recovered, counting recovery only from explicit outcome events.
+use_when:
+  - After filing, to report where money stands without calling a filing a recovery.
+  - When retailer responses arrive as outcome events and the ledger must be updated.
+not_when:
+  - You need to file or route disputes (use file_disputes).
+inputs:
+  packs_table: clean evidence packs (default evidence_packs)
+  routes_table: clean dispute routes (default dispute_routes)
+  audit_table: kpi filing audit (default filing_audit)
+  outcomes_table: optional clean outcome events deduction_id, status, amount_inr (default dispute_outcomes)
+  ledger_table: kpi table to write (default dispute_ledger)
+  summary_table: kpi table to write (default outcome_summary)
+outputs:
+  deductions: ledger rows
+  by_status: counts for none, queued_for_analyst, eligible_planned, filed, disputed, settled, recovered, rejected
+  amounts_inr: the seven buckets, never merged
+  outcome_events / ignored_events: events counted, events ignored (unknown status or dispute never filed)
+  note: states that filed is not recovered
+  complete: false when packs or routes are missing
+  store tables: "kpi.<ledger_table> and kpi.<summary_table>"
+settings: {}
+reads:
+  - run-scoped clean evidence packs, dispute routes, optional outcome events; kpi filing audit
+writes:
+  - run-scoped kpi dispute ledger and outcome summary only; never the outbox
+needs_approval: false
+dry_run: Identical; in dry run nothing is filed, so filed, disputed, settled and recovered stay 0.
+model_use:
+  uses_model: false
+  purpose: none
+  expected_cost: "0"
+failure_mode: >
+  Outcome events for unknown statuses or for disputes that were never filed are ignored and reported.
+  Recovered stays 0 without events; no estimate is ever reported as recovery.

@@ -1,0 +1,60 @@
+name: investigate_evidence
+version: "0.1.0"
+summary: >
+  Sends only unclear deduction findings (open matches, notes the lexicon could not read, decisions that
+  rest on a notes override, compliance one store from the threshold, exactly half coverage) to a bounded
+  tool-using agent that confirms the deterministic result with verified quotes or escalates it to the
+  analyst. It never changes a finding, reason or amount and never files anything.
+use_when:
+  - Deterministic rules decided the money but some evidence needs reading (multilingual notes, open conventions).
+  - You need a quoted, verified explanation or an escalation with the reason the case could not be decided.
+not_when:
+  - You need the finding or amount itself (use decide_findings; this block only reviews it).
+  - No model is available and you cannot accept unclear cases going to the analyst.
+inputs:
+  findings_table: clean findings from decide_findings (default findings)
+  deductions_table / matches_table / terms_table / documents_table / visits_table / stores_table: clean tables
+  weekly_table: optional kpi weekly promotion sales (default promo_weekly_sales)
+  reviewed_table: clean table to write (default findings_reviewed)
+  trace_table: kpi agent trace per case (default agent_trace)
+  issues_table: kpi issues (default issues_investigate_evidence)
+outputs:
+  unclear / investigated / confirmed / escalated / over_case_cap: case counts
+  stop_reasons: count per stop reason (final_verified, invalid_output, max_steps, timeout, cost_budget, repeated_call, model_error, model_timeout)
+  model_calls / cost_usd: cost is null (unknown) until prices are verified
+  store tables: "clean.<reviewed_table> (findings with route possibly set to analyst and an agent section); kpi.<trace_table> (steps, tokens, latency, cost, tool calls, latency per tool, failures, denials, repairs, stop reason, graph use)"
+settings:
+  budgets:
+    type: mapping
+    default: "max_steps 8, max_tokens 12000, timeout_s 60, max_case_cost_usd 0.10, max_run_cost_usd 5.0, max_cases 60, max_tool_calls_per_case 12, max_repairs 1"
+    description: Per-case and per-run limits; any stop other than a verified answer escalates the case.
+  auto_file_limit_inr:
+    type: decimal
+    default: "200000"
+    description: Limit used when the agent's compute_compliance tool re-runs the rules.
+  counterfactual_triage:
+    type: bool
+    default: "true"
+    description: Send a case to the agent only if reading its flagged notes as negative would change the result.
+  prices_verified:
+    type: bool
+    default: "false"
+    description: Report cost in USD only when the model prices are verified; otherwise cost is unknown.
+  allowed_tools:
+    type: list of tool names
+    default: all seven read-only tools
+    description: Permission allow-list checked by the pre-tool hook.
+reads:
+  - run-scoped clean tables, the optional kpi weekly sales table and the run's injected graph
+writes:
+  - run-scoped clean reviewed findings and kpi trace and issue tables; never the outbox
+needs_approval: false
+dry_run: Identical in dry run and live run; it reads and writes only run-scoped tables.
+model_use:
+  uses_model: true (the injected model, one agent loop per unclear case)
+  purpose: read evidence with tools, interpret multilingual notes, and confirm or escalate
+  expected_cost: "unclear cases only; capped per case and per run (defaults 0.10 and 5.00 USD)"
+failure_mode: >
+  Model errors, timeouts, budget stops, repeated calls, invalid or unverifiable answers and the case cap
+  all leave the deterministic finding in place and send the case to the analyst with the stop reason. The
+  run never stops on a model failure.

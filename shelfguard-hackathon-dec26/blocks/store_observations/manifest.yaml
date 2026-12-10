@@ -1,0 +1,84 @@
+name: store_observations
+version: "0.1.0"
+summary: >
+  Builds two agreement-independent KPI tables from clean data: per store and month, counts of visits and
+  of true, false and empty values for configured checkboxes (raw and effective), configured numeric
+  observations and flag counts; and a weekly sales panel per week, store and product with revenue and
+  the days of each week that fall in each month.
+use_when:
+  - You need store-level field-execution measures before any contract is applied.
+  - You need a clean weekly sales panel keyed exactly as the source (week|store|product) for citations.
+  - Later steps must distinguish "no value" from "false" when counting observations.
+not_when:
+  - You need coverage or compliance against a specific agreement (use promotion_kpis).
+  - You want a pass or fail decision; this block only counts and never compares against thresholds.
+inputs:
+  visits_table: clean visits with effective flags (default visits_interpreted)
+  sales_table: clean weekly sales (default sales_weekly)
+  observations_table: kpi table to write (default store_month_observations)
+  panel_table: kpi table to write (default weekly_sales_panel)
+  issues_table: kpi table for issues (default issues_store_observations)
+outputs:
+  store_months: number of store-month rows
+  visits_used / visits_excluded: visits counted, and visits without a store or month
+  panel_rows / sales_excluded: panel rows, and sales rows with a bad week, store or product
+  complete: false when an input table is missing
+  store tables: kpi.<observations_table>, kpi.<panel_table>, kpi.<issues_table>
+settings:
+  flags:
+    type: list of {name, field}
+    default: none (required)
+    description: Checkbox fields to count as <name>_true, <name>_false and <name>_empty per store-month.
+  values:
+    type: list of field names
+    default: "[]"
+    description: Numeric fields whose present values are listed as <field>_values, with <field>_empty counts.
+  count_true_fields:
+    type: list of field names
+    default: "[]"
+    description: Boolean fields counted as <field>_count (for example note contradictions).
+  store_field:
+    type: str
+    default: store_id
+    description: Store column in visits and sales.
+  month_field:
+    type: str
+    default: month
+    description: Month column (YYYY-MM) in visits.
+  date_field:
+    type: str
+    default: date
+    description: Visit date column, used to order visit ids.
+  week_field:
+    type: str
+    default: week
+    description: Week column (Monday date) in sales.
+  week_ok_field:
+    type: str
+    default: week_is_monday
+    description: Flag set by standardize_tables; rows not on a Monday are excluded from the panel.
+  product_field:
+    type: str
+    default: product_id
+    description: Product column in sales.
+  units_field:
+    type: str
+    default: units
+    description: Units column in sales.
+  price_field:
+    type: str
+    default: price
+    description: Price column in sales.
+reads:
+  - run-scoped clean visits and sales tables
+writes:
+  - run-scoped kpi tables only; nothing outside the run
+needs_approval: false
+dry_run: Identical in dry run and live run; it only writes run-scoped data-store tables.
+model_use:
+  uses_model: false
+  purpose: none
+  expected_cost: "0"
+failure_mode: >
+  A missing input table gives an error issue, an empty output table and complete=false; rows that
+  cannot be keyed are left out and counted in an info issue (their defects were reported upstream).

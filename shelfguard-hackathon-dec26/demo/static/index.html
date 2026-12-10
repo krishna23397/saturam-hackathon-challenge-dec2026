@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShelfGuard enterprise intelligence</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header>
+  <h1>ShelfGuard <span class="sub">promotion deduction intelligence</span></h1>
+  <p id="runinfo" class="runinfo" aria-live="polite">Loading the run ...</p>
+</header>
+<nav>
+  <div role="tablist" aria-label="Views" id="tabs">
+    <button role="tab" id="tab-executive" aria-controls="panel" aria-selected="true" data-view="executive">Executive overview</button>
+    <button role="tab" id="tab-analyst" aria-controls="panel" aria-selected="false" tabindex="-1" data-view="analyst">Deductions analyst</button>
+    <button role="tab" id="tab-key_account" aria-controls="panel" aria-selected="false" tabindex="-1" data-view="key_account">Key account manager</button>
+    <button role="tab" id="tab-monitoring" aria-controls="panel" aria-selected="false" tabindex="-1" data-view="monitoring">Promotion monitoring</button>
+    <button role="tab" id="tab-data_quality" aria-controls="panel" aria-selected="false" tabindex="-1" data-view="data_quality">Data quality</button>
+    <button role="tab" id="tab-field" aria-controls="panel" aria-selected="false" tabindex="-1" data-view="field">Field executive form</button>
+    <button role="tab" id="tab-sales" aria-controls="panel" aria-selected="false" tabindex="-1" data-view="sales">Sales intelligence</button>
+    <button role="tab" id="tab-observability" aria-controls="panel" aria-selected="false" tabindex="-1" data-view="observability">AI observability</button>
+  </div>
+</nav>
+<main id="panel" role="tabpanel" tabindex="0" aria-labelledby="tab-executive"></main>
+<footer>Dry run: nothing is sent. Every number is computed from this run's pipeline outputs or measured research files. Text from notes, references and agreements is shown as untrusted data.</footer>
+<script src="/app.js"></script>
+</body>
+</html>

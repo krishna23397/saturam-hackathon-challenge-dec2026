@@ -1,0 +1,88 @@
+# Field-note lexicon for blocks/interpret_field_notes (spec 02, D2-3).
+# Signals: negative_display, positive_display, negative_price, positive_price, stock, ambiguous, unrelated.
+# Languages: en (English), broken (broken English), mixed (romanised Tamil-English), ta (Tamil script).
+# Every entry has an example that must classify to its own signal (checked by tests).
+# Binding use (S p2): a negative display/price signal turns a TRUE checkbox into false; never the reverse.
+version: "2026-12-09.1"
+entries:
+  # --- negative display ------------------------------------------------------------------------------
+  - {signal: negative_display, lang: en, pattern: "no end-cap set up", example: "No end-cap set up today"}  # statement example
+  - {signal: negative_display, lang: en, pattern: "no end cap set up", example: "no end cap set up in aisle 3"}
+  - {signal: negative_display, lang: en, pattern: "no end-cap", example: "no end-cap at entrance"}
+  - {signal: negative_display, lang: en, pattern: "no endcap", example: "No endcap seen"}
+  - {signal: negative_display, lang: en, pattern: "end-cap not set up", example: "end-cap not set up yet"}
+  - {signal: negative_display, lang: en, pattern: "display not set up", example: "Display not set up"}
+  - {signal: negative_display, lang: en, pattern: "no display", example: "no display for NutriVale"}
+  - {signal: negative_display, lang: en, pattern: "display missing", example: "display missing near billing"}
+  - {signal: negative_display, lang: en, pattern: "display not there", example: "display not there"}
+  - {signal: negative_display, lang: en, pattern: "display removed", example: "display removed by store staff"}
+  - {signal: negative_display, lang: en, pattern: "display not installed", example: "display not installed"}
+  - {signal: negative_display, lang: broken, pattern: "display not put", example: "display not put sir"}
+  - {signal: negative_display, lang: broken, pattern: "display not keep", example: "they display not keep"}
+  - {signal: negative_display, lang: broken, pattern: "no display put", example: "no display put this week"}
+  - {signal: negative_display, lang: broken, pattern: "endcap not doing", example: "endcap not doing only"}
+  - {signal: negative_display, lang: mixed, pattern: "display illa", example: "display illa"}
+  - {signal: negative_display, lang: mixed, pattern: "display podala", example: "innum display podala"}
+  - {signal: negative_display, lang: mixed, pattern: "display vekkala", example: "display vekkala sir"}
+  - {signal: negative_display, lang: mixed, pattern: "end cap illa", example: "end cap illa"}
+  - {signal: negative_display, lang: mixed, pattern: "stand illa", example: "NutriVale stand illa"}
+  - {signal: negative_display, lang: ta, pattern: "காட்சி அமைக்கவில்லை", example: "காட்சி அமைக்கவில்லை"}
+  - {signal: negative_display, lang: ta, pattern: "டிஸ்ப்ளே இல்லை", example: "டிஸ்ப்ளே இல்லை"}
+  - {signal: negative_display, lang: ta, pattern: "காட்சி இல்லை", example: "கடையில் காட்சி இல்லை"}
+  # --- positive display ------------------------------------------------------------------------------
+  - {signal: positive_display, lang: en, pattern: "display in place", example: "display in place"}
+  - {signal: positive_display, lang: en, pattern: "end-cap set up", example: "end-cap set up nicely"}
+  - {signal: positive_display, lang: en, pattern: "end-cap ready", example: "end-cap ready"}
+  - {signal: positive_display, lang: en, pattern: "display present", example: "display present"}
+  - {signal: positive_display, lang: broken, pattern: "display is put", example: "display is put correct"}
+  - {signal: positive_display, lang: mixed, pattern: "display irukku", example: "display irukku"}
+  - {signal: positive_display, lang: mixed, pattern: "display vechirukom", example: "display vechirukom"}
+  - {signal: positive_display, lang: ta, pattern: "காட்சி உள்ளது", example: "காட்சி உள்ளது"}
+  # --- negative price --------------------------------------------------------------------------------
+  - {signal: negative_price, lang: en, pattern: "regular price on shelf", example: "Regular price on shelf"}  # statement example
+  - {signal: negative_price, lang: en, pattern: "regular price", example: "billing at regular price"}
+  - {signal: negative_price, lang: en, pattern: "normal price on shelf", example: "normal price on shelf"}
+  - {signal: negative_price, lang: en, pattern: "promo price not applied", example: "promo price not applied"}
+  - {signal: negative_price, lang: en, pattern: "no promo price", example: "no promo price tag"}
+  - {signal: negative_price, lang: en, pattern: "offer price missing", example: "offer price missing"}
+  - {signal: negative_price, lang: en, pattern: "full price charged", example: "full price charged at counter"}
+  - {signal: negative_price, lang: en, pattern: "mrp only", example: "MRP only"}
+  - {signal: negative_price, lang: broken, pattern: "normal price only", example: "normal price only"}
+  - {signal: negative_price, lang: broken, pattern: "offer not give", example: "offer not give customer"}
+  - {signal: negative_price, lang: broken, pattern: "price not reduced", example: "price not reduced"}
+  - {signal: negative_price, lang: mixed, pattern: "price illa", example: "price illa"}
+  - {signal: negative_price, lang: mixed, pattern: "offer price illa", example: "offer price illa"}
+  - {signal: negative_price, lang: mixed, pattern: "offer podala", example: "offer podala"}
+  - {signal: negative_price, lang: mixed, pattern: "discount illa", example: "discount illa"}
+  - {signal: negative_price, lang: ta, pattern: "சலுகை விலை இல்லை", example: "சலுகை விலை இல்லை"}
+  - {signal: negative_price, lang: ta, pattern: "வழக்கமான விலை தான்", example: "வழக்கமான விலை தான்"}
+  # --- positive price --------------------------------------------------------------------------------
+  - {signal: positive_price, lang: en, pattern: "promo price applied", example: "promo price applied"}
+  - {signal: positive_price, lang: en, pattern: "offer price shown", example: "offer price shown"}
+  - {signal: positive_price, lang: mixed, pattern: "offer price irukku", example: "offer price irukku"}
+  - {signal: positive_price, lang: ta, pattern: "சலுகை விலை உள்ளது", example: "சலுகை விலை உள்ளது"}
+  # --- stock (never overrides any checkbox) ----------------------------------------------------------
+  - {signal: stock, lang: en, pattern: "out of stock", example: "item out of stock"}
+  - {signal: stock, lang: en, pattern: "no stock", example: "no stock on shelf"}
+  - {signal: stock, lang: broken, pattern: "stock over", example: "stock over"}
+  - {signal: stock, lang: mixed, pattern: "stock illa", example: "stock illa"}
+  - {signal: stock, lang: ta, pattern: "ஸ்டாக் இல்லை", example: "ஸ்டாக் இல்லை"}
+  # --- ambiguous (never override; flagged for review) ------------------------------------------------
+  - {signal: ambiguous, lang: en, pattern: "display partly done", example: "display partly done"}
+  - {signal: ambiguous, lang: en, pattern: "partly set up", example: "partly set up"}
+  - {signal: ambiguous, lang: en, pattern: "half display", example: "half display only"}
+  - {signal: ambiguous, lang: en, pattern: "some price tags old", example: "some price tags old"}
+  - {signal: ambiguous, lang: mixed, pattern: "konjam display", example: "konjam display"}
+  # --- unrelated -------------------------------------------------------------------------------------
+  - {signal: unrelated, lang: en, pattern: "manager not available", example: "manager not available"}
+  - {signal: unrelated, lang: en, pattern: "store busy", example: "store busy"}
+  - {signal: unrelated, lang: en, pattern: "all good", example: "all good"}
+
+# Phrases that must never produce a negative signal (checked by tests).
+positive_examples:
+  - "display irukku, stock ok"
+  - "end-cap set up and ready"
+  - "promo price applied"
+  - "காட்சி உள்ளது"
+  - "offer price irukku"
+  - "display in place, all good"

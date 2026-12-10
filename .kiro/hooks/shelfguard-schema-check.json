@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "ShelfGuard: schema compatibility on save",
+      "trigger": "PostFileSave",
+      "description": "When a use-case config, a block manifest or data/SCHEMA.md is saved, run the schema, lexicon, data-rules conformance and manifest checks. Offline, read-only.",
+      "matcher": "shelfguard-hackathon-dec26[\\\\/](usecase[\\\\/]config[\\\\/][^\\\\/]+\\.ya?ml|blocks[\\\\/][^\\\\/]+[\\\\/]manifest\\.yaml|data[\\\\/]SCHEMA\\.md)$",
+      "action": {
+        "type": "command",
+        "command": "wsl.exe -d Ubuntu --cd /home/dell-5520/saturam-hackathon-challenge-dec2026/shelfguard-hackathon-dec26 -- .venv/bin/python scripts/kiro_hooks.py schema-check",
+        "timeout": 120
+      }
+    }
+  ]
+}

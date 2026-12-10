@@ -1,0 +1,42 @@
+name: resolve_amendments
+version: "0.1.0"
+summary: >
+  Combines each agreement's base terms with its numbered amendments into the terms in force, applying
+  amendments in ascending number one term at a time (the highest-numbered amendment wins per term),
+  expanding clusters to stores, and recording which document set each term and its quote.
+use_when:
+  - Contract terms can be changed by later numbered amendments and you need the terms in force.
+  - Later steps must cite the exact document (base or amendment) whose term decides an outcome.
+not_when:
+  - Amendments apply only from their issue date onward; this block applies them to every period.
+  - You still need to read the documents (run extract_terms first).
+inputs:
+  terms_table: clean per-document terms from extract_terms (default agreement_terms)
+  stores_table: clean stores with cluster (default stores)
+  effective_table: clean table to write (default effective_terms)
+  issues_table: kpi table for quality issues (default issues_resolve_amendments)
+outputs:
+  agreements / amended_agreements / amendments_applied: counts
+  incomplete_agreements: agreements with a missing mandatory term (still written, listed in incomplete)
+  overlaps: store-months covered by two agreements (reported, never fixed)
+  complete: false when an input table is missing
+  store tables: "clean.<effective_table> (agreement_id, retailer_id, store_ids, product_ids, mechanic, start_date, end_date, monthly_fee, threshold_pct, agreed_share_pct, promo_code, provenance, cluster, base_*, amendments, evidence, incomplete); kpi.<issues_table>"
+settings:
+  check_overlaps:
+    type: bool
+    default: "true"
+    description: Report any store covered by two agreements in the same month.
+reads:
+  - run-scoped clean agreement terms and stores
+writes:
+  - run-scoped clean effective terms and kpi issues only; nothing outside the run
+needs_approval: false
+dry_run: Identical in dry run and live run; it only writes run-scoped data-store tables.
+model_use:
+  uses_model: false
+  purpose: none
+  expected_cost: "0"
+failure_mode: >
+  Orphan amendments, partial-month dates, empty clusters, foreign stores, numbering gaps and overlaps are
+  reported as quality issues; nothing is silently fixed. Missing mandatory terms stay empty and are listed
+  in `incomplete`. A missing input table gives an error issue and complete=false.
