@@ -111,7 +111,11 @@ def _load_terms(
     skipped = 0
     for row in ctx.store.get(inp.terms_layer, inp.terms_table):
         try:
-            terms.append(EffectiveTerms.model_validate(row))
+            # Read only the interface columns: the producer (resolve_amendments) adds lineage columns
+            # (base terms, amendments, evidence) that this block does not use. Missing or invalid
+            # interface values are still rejected below.
+            fields = {k: row[k] for k in EffectiveTerms.model_fields if k in row}
+            terms.append(EffectiveTerms.model_validate(fields))
         except ValidationError as exc:
             skipped += 1
             rid = str(row.get("agreement_id", ""))

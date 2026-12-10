@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "ShelfGuard: ask before editing protected files",
+      "trigger": "PreToolUse",
+      "description": "Before the agent writes a file, ask the user when the target is the starter contract (contract/), the business rules, the answer key (_key/), meta.json, the golden rules or oracle, or a config change touching auto_file_limit_inr.",
+      "matcher": "^(fs_write|str_replace|fs_append|delete_file|smart_relocate|semantic_rename)$",
+      "action": {
+        "type": "command",
+        "command": "wsl.exe -d Ubuntu --cd /home/dell-5520/saturam-hackathon-challenge-dec2026/shelfguard-hackathon-dec26 -- .venv/bin/python scripts/kiro_hooks.py guard",
+        "timeout": 30
+      }
+    }
+  ]
+}

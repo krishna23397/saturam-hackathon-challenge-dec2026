@@ -238,6 +238,22 @@ def test_unusable_inputs_are_reported_not_guessed(
     assert not empty.output.complete
 
 
+def test_extra_lineage_columns_from_resolve_amendments_are_accepted(
+    tmp_path: Path, make_ctx: CtxFactory, settings: PromotionKpisSettings
+) -> None:
+    """Spec 03 task 3.3: the effective_terms table, with its lineage columns, is read unchanged."""
+    ctx = make_ctx(tmp_path)
+    row = term("A1", ("S1",))
+    row.update({"cluster": None, "base_cluster": None, "base_store_ids": ["S1"], "amendments": [],
+                "evidence": {}, "incomplete": [], "base_start_date": row["start_date"],
+                "base_end_date": row["end_date"]})  # fmt: skip
+    setup(ctx, [row], [visit("V1", "S1")])
+    result = run(PromotionKpisInput(), settings, ctx)
+    assert result.output.skipped_terms == 0
+    assert not [i for i in result.output.issues if i.check == "invalid_terms"]
+    assert ctx.store.get("kpi", "promo_compliance")
+
+
 def test_months_between_spans_years() -> None:
     assert months_between(date(2026, 11, 1), date(2027, 2, 28)) == [
         "2026-11",

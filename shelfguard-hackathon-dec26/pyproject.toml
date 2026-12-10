@@ -22,7 +22,7 @@ line-ending = "lf"
 
 [tool.mypy]
 python_version = "3.12"
-files = ["contract", "tests", "blocks", "data", "usecase", "research", "conftest.py"]
+files = ["contract", "tests", "blocks", "data", "usecase", "research", "demo", "conftest.py"]
 warn_unused_configs = true
 warn_redundant_casts = true
 warn_unused_ignores = true

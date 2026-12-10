@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "ShelfGuard: block tests on save",
+      "trigger": "PostFileSave",
+      "description": "When a block's Python file is saved, run only that block's test_block.py plus the contract and manifest checks. Offline, no model calls, no code changes.",
+      "matcher": "shelfguard-hackathon-dec26[\\\\/]blocks[\\\\/][^\\\\/]+[\\\\/][^\\\\/]+\\.py$",
+      "action": {
+        "type": "command",
+        "command": "wsl.exe -d Ubuntu --cd /home/dell-5520/saturam-hackathon-challenge-dec2026/shelfguard-hackathon-dec26 -- .venv/bin/python scripts/kiro_hooks.py block-test",
+        "timeout": 120
+      }
+    }
+  ]
+}

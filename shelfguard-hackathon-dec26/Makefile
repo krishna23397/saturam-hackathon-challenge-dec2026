@@ -4,7 +4,8 @@ SEED ?= 1
 OUT ?= data/out/seed$(SEED)
 DATA_DIR ?= data/out/seed1
 
-.PHONY: setup check check-slow format data validate fixtures eval demo clean
+.PHONY: setup check check-slow format data validate fixtures eval demo dashboard snapshot clean \
+	hook-regression hook-eval-audit hook-security
 
 setup:
 	@if command -v uv >/dev/null 2>&1; then \
@@ -46,6 +47,24 @@ eval:
 
 demo:
 	$(PY) -m usecase.demo $(DATA_DIR)
+
+# Optional enterprise UI (spec 08). Not part of eval: it only reads one dry run's outputs.
+PORT ?= 8765
+dashboard:
+	$(PY) -m demo.server $(DATA_DIR) --port $(PORT)
+
+snapshot:
+	$(PY) -m demo.snapshot $(DATA_DIR)
+
+# Manual hook checks (phase 9), also reachable from chat with sg:regression / sg:eval-audit / sg:security.
+hook-regression:
+	$(PY) scripts/kiro_hooks.py regression
+
+hook-eval-audit:
+	DATA_DIR=$(DATA_DIR) $(PY) scripts/kiro_hooks.py eval-audit
+
+hook-security:
+	$(PY) scripts/kiro_hooks.py security
 
 clean:
 	rm -rf .mypy_cache .ruff_cache .pytest_cache
